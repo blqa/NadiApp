@@ -18,6 +18,7 @@ const SECCIONES = [
   { archivo: "canciones.html", nombre: "Canciones", mas: true },
   { archivo: "ramo.html", nombre: "Un ramo", mas: true },
   { archivo: "suenos.html", nombre: "Sueños", mas: true },
+  { archivo: "../personalidad", nombre: "Personalidad", mas: true },
   { archivo: "numeros.html", nombre: "Números", mas: true },
   { archivo: "hoy.html", nombre: "Pregunta del día", mas: true, privado: true },
   { archivo: "buzon.html", nombre: "Buzón", mas: true, privado: true },
