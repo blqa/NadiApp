@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <script src="sesion.js?v=20261126r"></script>
+  <script src="mascota.js?v=20261127b" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mi Personalidad · NadiApp</title>
+  <meta name="description" content="Tests de personalidad de NadiApp: MBTI, Eneagrama y Big Five.">
+  <meta name="theme-color" content="#fff4f7">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root { --fondo: #fff4f7; --tarjeta: #fff; --tinta: #3a2436; --tinta-2: #84697c; --borde: #f3dfe8; --acento: #c2417a; --acento-2: #8b5cf6; --suave: #fde7ef; --serif: "Fraunces", Georgia, serif; --sans: "Nunito", system-ui, sans-serif; }
+    @media (prefers-color-scheme: dark) { :root { --fondo: #1a1218; --tarjeta: #261b24; --tinta: #f8ecf3; --tinta-2: #c3a9b9; --borde: #3a2a36; --suave: #3a2232; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100dvh; color: var(--tinta); font-family: var(--sans); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+      background: radial-gradient(80% 45% at 10% 0%, color-mix(in srgb, var(--acento) 14%, transparent), transparent 70%), radial-gradient(70% 40% at 100% 10%, color-mix(in srgb, var(--acento-2) 14%, transparent), transparent 70%), var(--fondo); }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    .envoltura { max-width: 34rem; margin: 0 auto; padding: max(1.2rem, env(safe-area-inset-top)) 1.1rem 6rem; }
+    header { display: flex; align-items: center; gap: .8rem; margin-bottom: 1.4rem; }
+    .volver { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 14px; background: var(--tarjeta); border: 1px solid var(--borde); color: var(--tinta); text-decoration: none; font-size: 1.2rem; flex: none; }
+    h1 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 2.1rem; letter-spacing: -.02em; line-height: 1; }
+    h1 em { color: var(--acento); }
+    .sub { margin: .35rem 0 0; color: var(--tinta-2); font-size: .95rem; }
+    h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -.01em; }
+    .tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 26px; padding: 1.2rem; box-shadow: 0 18px 40px -28px #7a1f4a66; }
+    .tests { display: grid; gap: .9rem; }
+    .test { display: grid; grid-template-columns: 3.2rem 1fr auto; gap: .9rem; align-items: center; text-align: left; width: 100%; transition: transform .25s; }
+    .test:active { transform: scale(.98); }
+    .test .ico { width: 3.2rem; height: 3.2rem; border-radius: 18px; display: grid; place-items: center; font-size: 1.5rem; }
+    .test h2 { margin: 0; font-size: 1.25rem; }
+    .test p { margin: .15rem 0 0; font-size: .85rem; color: var(--tinta-2); }
+    .chip { font-size: .7rem; font-weight: 900; padding: .28rem .6rem; border-radius: 999px; white-space: nowrap; background: var(--suave); color: var(--acento); }
+    .chip.hecho { background: color-mix(in srgb, #16a34a 15%, transparent); color: #16a34a; }
+    .seccion { margin: 2rem 0 .8rem; font-size: 1.35rem; }
+    /* Comparación */
+    .comparar { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+    .persona { text-align: center; padding: 1rem .7rem; }
+    .persona .avatar { width: 2.6rem; height: 2.6rem; margin: 0 auto .5rem; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 900; }
+    .persona b { display: block; font-size: 1.05rem; }
+    .dato { margin-top: .7rem; font-size: .78rem; color: var(--tinta-2); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+    .valor { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; color: var(--tinta); text-transform: none; letter-spacing: 0; }
+    .valor small { display: block; font-family: var(--sans); font-size: .78rem; color: var(--tinta-2); font-weight: 700; }
+    .vacio { color: var(--tinta-2); font-size: .85rem; font-style: italic; }
+    .mini-barras { display: grid; gap: .3rem; margin-top: .4rem; text-align: left; }
+    .mini-barras div { display: grid; grid-template-columns: 1.4rem 1fr; gap: .3rem; align-items: center; font-size: .7rem; font-weight: 900; color: var(--tinta-2); }
+    .mini-barras span { height: .45rem; border-radius: 99px; background: color-mix(in srgb, var(--tinta) 9%, transparent); overflow: hidden; }
+    .mini-barras i { display: block; height: 100%; border-radius: 99px; }
+    .nota-comp { margin-top: .8rem; font-size: .9rem; line-height: 1.5; }
+    /* Preguntas */
+    .progreso { height: .5rem; border-radius: 99px; background: color-mix(in srgb, var(--tinta) 8%, transparent); overflow: hidden; margin-bottom: .5rem; }
+    .progreso i { display: block; height: 100%; background: linear-gradient(90deg, var(--acento), var(--acento-2)); border-radius: 99px; transition: width .35s; }
+    .cuenta { display: flex; justify-content: space-between; font-size: .8rem; font-weight: 800; color: var(--tinta-2); margin-bottom: 1.2rem; }
+    .pregunta { font-family: var(--serif); font-size: 1.45rem; line-height: 1.3; font-weight: 600; margin: .2rem 0 1.4rem; min-height: 4.2rem; animation: entra .35s cubic-bezier(.2,.8,.2,1); }
+    @keyframes entra { from { opacity: 0; transform: translateY(10px); } }
+    .opciones { display: grid; gap: .65rem; }
+    .opcion { text-align: left; width: 100%; padding: 1rem 1.1rem; border-radius: 18px; border: 1.5px solid var(--borde); background: var(--tarjeta); font-weight: 800; font-size: 1rem; transition: border-color .2s, transform .15s, background .2s; }
+    .opcion small { display: block; font-weight: 600; font-size: .85rem; color: var(--tinta-2); margin-top: .15rem; }
+    .opcion:active { transform: scale(.98); }
+    .opcion.elegida { border-color: var(--acento); background: var(--suave); }
+    .escala { display: grid; grid-template-columns: repeat(5, 1fr); gap: .45rem; }
+    .escala .opcion { text-align: center; padding: .85rem .2rem; font-size: .8rem; }
+    .escala .opcion span { display: block; font-size: 1.4rem; margin-bottom: .2rem; }
+    .extremos { display: flex; justify-content: space-between; font-size: .75rem; color: var(--tinta-2); font-weight: 800; margin-top: .5rem; }
+    .abajo { display: flex; justify-content: space-between; margin-top: 1.6rem; }
+    .enlace { background: none; border: 0; color: var(--tinta-2); font-weight: 800; padding: .5rem 0; }
+    .btn { border: 0; border-radius: 16px; padding: .9rem 1.3rem; font-weight: 900; background: linear-gradient(135deg, var(--acento), var(--acento-2)); color: #fff; box-shadow: 0 12px 26px -14px var(--acento); }
+    .btn.claro { background: var(--tarjeta); color: var(--tinta); border: 1px solid var(--borde); box-shadow: none; }
+    /* Resultado */
+    .resultado { text-align: center; animation: entra .5s cubic-bezier(.2,.8,.2,1); }
+    .resultado .grande { font-family: var(--serif); font-size: 3.4rem; font-weight: 700; letter-spacing: .02em; line-height: 1; margin: .4rem 0 .2rem;
+      background: linear-gradient(120deg, var(--acento), var(--acento-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .resultado h2 { margin: .2rem 0 .8rem; font-size: 1.4rem; }
+    .resultado p { line-height: 1.55; text-align: left; }
+    .ejes { display: grid; gap: .7rem; margin: 1.2rem 0; text-align: left; }
+    .eje { font-size: .82rem; font-weight: 800; }
+    .eje .lados { display: flex; justify-content: space-between; color: var(--tinta-2); margin-bottom: .25rem; }
+    .eje .lados b { color: var(--tinta); }
+    .eje .barra { position: relative; height: .6rem; border-radius: 99px; background: color-mix(in srgb, var(--tinta) 8%, transparent); overflow: hidden; }
+    .eje .barra i { position: absolute; top: 0; bottom: 0; border-radius: 99px; background: linear-gradient(90deg, var(--acento), var(--acento-2)); }
+    .caja-lista { text-align: left; background: var(--suave); border-radius: 18px; padding: .9rem 1rem; margin-top: .8rem; }
+    .caja-lista b { display: block; margin-bottom: .2rem; }
+    .caja-lista p { margin: 0; font-size: .92rem; }
+    .acciones { display: grid; gap: .6rem; margin-top: 1.4rem; }
+    .aviso { position: fixed; left: 50%; bottom: 1.4rem; transform: translateX(-50%); background: var(--tinta); color: var(--fondo); padding: .7rem 1.1rem; border-radius: 14px; font-weight: 800; font-size: .9rem; z-index: 50; box-shadow: 0 12px 30px -10px #0007; }
+    .pie { margin-top: 2rem; font-size: .78rem; color: var(--tinta-2); text-align: center; line-height: 1.5; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="envoltura" id="app"></div>
+
+  <script type="module">
+    const $app = document.getElementById("app");
+    const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const yo = () => (window.Sesion && Sesion.nombre) || "Nadia";
+    const otro = () => (yo() === "Luis" ? "Nadia" : "Luis");
+    const COLORES = { Nadia: "#e11d48", Luis: "#7c3aed" };
+
+    /* ===================== PREGUNTAS ===================== */
+
+    // MBTI: cada pregunta tiene dos opciones; la primera suma a la letra izquierda del eje.
+    const MBTI = [
+      ["EI", "Después de un día pesado, ¿qué te recarga más?", ["Salir o platicar con gente", "Ver a mis amigos, hacer planes"], ["Estar en mi espacio", "Tranquilidad, poca gente"]],
+      ["SN", "Cuando aprendes algo nuevo, ¿cómo te gusta más?", ["Paso a paso", "Con ejemplos concretos"], ["La idea general", "Entender el porqué y lo que se puede hacer"]],
+      ["TF", "Al tomar una decisión importante, ¿qué pesa más?", ["Lo lógico", "Pros, contras y lo que es justo"], ["Lo que siento", "Y cómo les afecta a los demás"]],
+      ["JP", "¿Cómo prefieres llevar tus días?", ["Con plan", "Saber qué voy a hacer"], ["Sobre la marcha", "Ver qué sale"]],
+      ["EI", "En una reunión con gente que casi no conoces…", ["Hablo y conozco a varios", "Me sale fácil"], ["Observo primero", "Hablo con una o dos personas"]],
+      ["SN", "¿En qué te fijas más?", ["En los detalles", "Lo que pasa, lo que veo"], ["En el significado", "Lo que hay detrás o lo que podría pasar"]],
+      ["TF", "Una amiga te cuenta un problema. ¿Qué haces primero?", ["Le doy soluciones", "Le digo qué haría yo"], ["La escucho", "Primero la apoyo y la entiendo"]],
+      ["JP", "Si te cambian los planes a último momento…", ["Me molesta", "Ya tenía todo pensado"], ["Me adapto", "Hasta puede salir mejor"]],
+      ["EI", "Cuando piensas un problema, se te aclara más…", ["Hablándolo", "En voz alta con alguien"], ["En mi cabeza", "Lo digo cuando ya lo tengo armado"]],
+      ["SN", "¿Qué prefieres?", ["Lo práctico y probado", "Lo que ya sé que funciona"], ["Lo nuevo", "Imaginar cosas que todavía no existen"]],
+      ["TF", "¿Qué te parece peor?", ["Ser injusta(o)", "Aunque sea con buena intención"], ["Ser fría(o)", "Aunque tenga la razón"]],
+      ["JP", "Con una fecha de entrega…", ["Lo termino con tiempo", "Para estar tranquila(o)"], ["Lo hago al último", "La presión me activa"]],
+      ["EI", "Un fin de semana ideal es…", ["Con planes y gente", "Fiesta, reunión, salir"], ["Tranquilo", "Casa, series, poca gente"]],
+      ["SN", "Tu mente se va más…", ["Al presente", "Lo que tengo enfrente"], ["Al futuro", "Ideas, sueños, posibilidades"]],
+      ["TF", "Si alguien critica lo que hiciste, ¿qué te importa más?", ["Si tiene razón", "Quiero ver sus argumentos"], ["Cómo me lo dijo", "Me afecta el tono"]],
+      ["JP", "Tus cosas (cuarto, bolsa, celular) normalmente están…", ["Ordenadas", "Cada cosa en su lugar"], ["En caos controlado", "Pero sé dónde está todo"]],
+      ["EI", "La gente que acabas de conocer te ve…", ["Platicadora(or) y abierta(o)", "Me conocen rápido"], ["Reservada(o)", "Me abro cuando hay confianza"]],
+      ["SN", "En una película o serie, ¿qué te gusta más?", ["La historia y la acción", "Que sea clara y se sienta real"], ["Los mensajes ocultos", "Las teorías y qué quiso decir"]],
+      ["TF", "En una discusión con tu pareja, ¿qué buscas?", ["Aclarar las cosas", "Ver quién tiene la razón"], ["Que estemos bien", "Aunque yo ceda"]],
+      ["JP", "Antes de un viaje…", ["Hago itinerario", "Lugares, horarios, todo"], ["Voy viendo allá", "Lo mejor sale improvisado"]],
+      ["EI", "¿Qué te cansa más?", ["Estar mucho tiempo sola(o)", "Me aburro"], ["Estar mucho con gente", "Necesito mi espacio después"]],
+      ["SN", "Al explicar algo, tú…", ["Das los pasos exactos", "En orden y con detalles"], ["Das la idea", "Con comparaciones o metáforas"]],
+      ["TF", "Te describen más como…", ["Directa(o) y objetiva(o)", "Digo las cosas como son"], ["Cálida(o) y empática(o)", "Cuido cómo se sienten"]],
+      ["JP", "Te sientes mejor cuando…", ["Ya está todo decidido", "Me da paz cerrar pendientes"], ["Hay opciones abiertas", "No me gusta amarrarme"]],
+    ];
+
+    const TIPOS_MBTI = {
+      INTJ: ["El Arquitecto", "Estratega y visionaria(o). Ve a dónde quiere llegar y arma el plan para lograrlo. Independiente, exigente y muy capaz.", "Visión, planeación y determinación.", "Puede parecer fría(o) o perfeccionista."],
+      INTP: ["El Lógico", "Curiosa(o) y analítica(o). Quiere entender cómo funciona todo y siempre tiene ideas nuevas. Piensa mucho por dentro.", "Creatividad, lógica y aprender sola(o).", "Empezar muchas cosas y no terminarlas."],
+      ENTJ: ["El Comandante", "Líder nata(o), segura(o) y directa(o). Le encanta organizar, decidir y lograr metas grandes.", "Liderazgo, decisión y eficiencia.", "Puede ser impaciente o mandona(ón)."],
+      ENTP: ["El Innovador", "Ingeniosa(o), rápida(o) y debatidora(or). Le encantan los retos mentales y las ideas locas.", "Ingenio, creatividad y carisma.", "Aburrirse rápido y discutir por deporte."],
+      INFJ: ["El Consejero", "Profunda(o), intuitiva(o) e idealista. Entiende a la gente por dentro y quiere hacer del mundo un lugar mejor.", "Empatía, visión y lealtad.", "Cargar con todo sola(o) y agotarse."],
+      INFP: ["El Mediador", "Soñadora(or), sensible y auténtica(o). Se guía por sus valores y tiene un mundo interior enorme.", "Creatividad, empatía y autenticidad.", "Idealizar las cosas y guardarse lo que siente."],
+      ENFJ: ["El Protagonista", "Cálida(o), inspiradora(or) y entregada(o). Saca lo mejor de los demás y los une.", "Carisma, empatía y motivar a otros.", "Olvidarse de sí misma(o) por ayudar."],
+      ENFP: ["El Activista", "Alegre, creativa(o) y llena(o) de energía. Ve posibilidades en todo y contagia entusiasmo.", "Entusiasmo, imaginación y conectar con la gente.", "Dispersarse y dejar cosas a medias."],
+      ISTJ: ["El Inspector", "Responsable, seria(o) y confiable. Cumple lo que promete y hace las cosas bien y en orden.", "Responsabilidad, constancia y orden.", "Cuesta salirse de la rutina."],
+      ISFJ: ["El Defensor", "Cariñosa(o), atenta(o) y protectora(or). Recuerda los detalles de la gente que quiere y siempre está ahí.", "Lealtad, cuidado y paciencia.", "Decir que sí a todo y no pedir ayuda."],
+      ESTJ: ["El Ejecutivo", "Práctica(o), organizada(o) y firme. Pone orden y hace que las cosas pasen.", "Organización, liderazgo y claridad.", "Puede ser rígida(o) con las reglas."],
+      ESFJ: ["El Cónsul", "Sociable, atenta(o) y servicial. Le importa que todos estén bien y en armonía.", "Calidez, apoyo y trabajo en equipo.", "Preocuparse mucho por lo que piensan los demás."],
+      ISTP: ["El Virtuoso", "Tranquila(o), práctica(o) y hábil. Resuelve problemas con las manos y con calma.", "Calma bajo presión y resolver cosas.", "Guardarse las emociones."],
+      ISFP: ["El Aventurero", "Sensible, artística(o) y libre. Vive el momento y expresa lo que siente con lo que crea.", "Sensibilidad, estética y autenticidad.", "Evitar los conflictos y los planes a largo plazo."],
+      ESTP: ["El Emprendedor", "Atrevida(o), energética(o) y de acción. Le gusta el riesgo y resolver en el momento.", "Valentía, energía y adaptarse rápido.", "Actuar sin pensar en las consecuencias."],
+      ESFP: ["El Animador", "Divertida(o), espontánea(o) y cálida(o). Llena de vida cualquier lugar.", "Alegría, carisma y disfrutar la vida.", "Aburrirse con lo serio o lo rutinario."],
+    };
+
+    // Eneagrama: 3 frases por tipo, se responde de 1 a 5.
+    const ENE_FRASES = {
+      1: ["Me molesta cuando las cosas no se hacen bien.", "Soy muy exigente conmigo misma(o).", "Tengo una vocecita que me dice qué está bien y qué está mal."],
+      2: ["Me nace ayudar a los demás aunque no me lo pidan.", "Me duele cuando no valoran lo que hago por ellos.", "Me cuesta decir que no o pedir ayuda."],
+      3: ["Me importa mucho lograr mis metas y destacar.", "Me adapto para dar una buena impresión.", "Me siento mal cuando siento que no avanzo."],
+      4: ["Siento que soy diferente a los demás.", "Mis emociones son muy intensas y profundas.", "Me atrae lo auténtico, lo artístico y hasta lo melancólico."],
+      5: ["Necesito tiempo a solas para recargarme.", "Antes de actuar prefiero entender bien las cosas.", "Me cuesta mostrar lo que siento."],
+      6: ["Pienso en lo que podría salir mal para estar preparada(o).", "Me cuesta confiar hasta conocer bien a alguien.", "Me da mucha seguridad tener a alguien de confianza."],
+      7: ["Me aburro fácil y busco cosas nuevas.", "Prefiero ver el lado bonito y evitar lo triste.", "Tengo muchos planes e ideas al mismo tiempo."],
+      8: ["Digo lo que pienso aunque incomode.", "No me gusta que me controlen.", "Defiendo con todo a los que quiero."],
+      9: ["Evito los conflictos y las peleas.", "Me adapto a lo que quieren los demás.", "Me cuesta saber qué quiero yo."],
+    };
+    const ENE = [];
+    for (let r = 0; r < 3; r++) for (const t of [1, 5, 2, 7, 4, 9, 3, 6, 8]) ENE.push([t, ENE_FRASES[t][r]]);
+
+    const TIPOS_ENE = {
+      1: ["El Perfeccionista", "Busca hacer las cosas bien y ser una buena persona. Tiene principios firmes y mejora todo lo que toca.", "Le da miedo equivocarse o ser mala(o).", "Aprender que los errores también están bien."],
+      2: ["El Ayudador", "Cariñosa(o) y generosa(o). Se siente bien cuando ayuda y cuando la gente la(o) necesita.", "Le da miedo no ser querida(o).", "Cuidarse a sí misma(o) igual que cuida a otros."],
+      3: ["El Triunfador", "Ambiciosa(o) y trabajadora(or). Quiere lograr cosas, salir adelante y ser valiosa(o).", "Le da miedo fracasar o no valer.", "Saber que vale por quien es, no solo por lo que logra."],
+      4: ["El Individualista", "Sensible, creativa(o) y auténtica(o). Busca su identidad y vive las emociones a fondo.", "Le da miedo no tener identidad o no ser especial.", "Ver lo bonito que ya tiene en lugar de lo que le falta."],
+      5: ["El Investigador", "Observadora(or) y curiosa(o). Necesita entender el mundo y cuida mucho su energía y su espacio.", "Le da miedo ser inútil o incapaz.", "Salir de la cabeza y compartir lo que siente."],
+      6: ["El Leal", "Fiel, responsable y protectora(or). Piensa en todo para que nada salga mal.", "Le da miedo quedarse sin apoyo.", "Confiar más en sí misma(o)."],
+      7: ["El Entusiasta", "Alegre, aventurera(o) y llena(o) de planes. Quiere disfrutar la vida al máximo.", "Le da miedo sufrir o perderse algo.", "Quedarse con lo difícil en vez de escapar."],
+      8: ["El Desafiador", "Fuerte, directa(o) y protectora(or). Toma el control y defiende a los suyos.", "Le da miedo ser controlada(o) o lastimada(o).", "Dejarse ver vulnerable con quien quiere."],
+      9: ["El Pacificador", "Tranquila(o), amable y fácil de querer. Busca paz y armonía con todos.", "Le da miedo el conflicto y la separación.", "Decir lo que quiere sin miedo a molestar."],
+    };
+
+    // Big Five: 4 frases por rasgo; las marcadas con true se cuentan al revés.
+    const BIG = [
+      ["O", "Me encanta imaginar y pensar en ideas nuevas.", false],
+      ["C", "Cumplo lo que prometo.", false],
+      ["E", "Me da energía estar con mucha gente.", false],
+      ["A", "Me importa que los demás estén bien.", false],
+      ["N", "Me preocupo con facilidad.", false],
+      ["O", "Disfruto mucho el arte, la música o la poesía.", false],
+      ["C", "Tengo mis cosas y mi tiempo en orden.", false],
+      ["E", "Me gusta ser el centro de atención.", false],
+      ["A", "Confío en la gente.", false],
+      ["N", "Me cambia mucho el humor.", false],
+      ["O", "Prefiero la rutina a probar cosas nuevas.", true],
+      ["C", "Dejo las cosas para después.", true],
+      ["E", "Prefiero la calma y el silencio.", true],
+      ["A", "Me cuesta perdonar.", true],
+      ["N", "Me afectan mucho las críticas.", false],
+      ["O", "Me gusta probar comidas, lugares y experiencias nuevas.", false],
+      ["C", "Trabajo duro hasta terminar lo que empiezo.", false],
+      ["E", "Hago amigos con facilidad.", false],
+      ["A", "Evito pelear y busco llegar a acuerdos.", false],
+      ["N", "Casi siempre me siento en calma.", true],
+    ];
+    const RASGOS = {
+      O: ["Apertura", "#f59e0b", "Curiosidad, imaginación y gusto por lo nuevo.", ["Prefieres lo conocido y práctico.", "Te gusta lo nuevo, pero también lo conocido.", "Eres muy curiosa(o), creativa(o) e imaginativa(o)."]],
+      C: ["Responsabilidad", "#16a34a", "Orden, disciplina y cumplir metas.", ["Eres flexible y espontánea(o); el orden no es lo tuyo.", "Cumples, aunque a veces te cuesta el orden.", "Eres muy organizada(o), constante y confiable."]],
+      E: ["Extroversión", "#e11d48", "Energía social y gusto por estar con gente.", ["Eres introvertida(o): te recargas a solas.", "Disfrutas la gente, pero también tu espacio.", "Eres muy sociable y te llenas de energía con otros."]],
+      A: ["Amabilidad", "#8b5cf6", "Empatía, confianza y cooperación.", ["Eres directa(o) y no te dejas.", "Eres amable, pero sabes poner límites.", "Eres muy empática(o), confiada(o) y generosa(o)."]],
+      N: ["Sensibilidad emocional", "#0ea5e9", "Qué tanto te afectan el estrés y las emociones.", ["Eres muy estable y tranquila(o).", "A veces te estresas, pero te recuperas bien.", "Sientes todo muy intenso y te preocupas fácil."]],
+    };
+    const ESCALA = [["😶", "Nada"], ["🙂", "Poco"], ["😌", "Más o menos"], ["😊", "Bastante"], ["😍", "Mucho"]];
+
+    const TESTS = {
+      mbti: { nombre: "MBTI", titulo: "Tu tipo de personalidad", desc: "24 preguntas · 16 tipos", ico: "🧩", fondo: "linear-gradient(135deg,#fda4af,#c084fc)", preguntas: MBTI.length },
+      ene:  { nombre: "Eneagrama", titulo: "Lo que te motiva por dentro", desc: "27 frases · 9 tipos", ico: "🌀", fondo: "linear-gradient(135deg,#fcd34d,#fb7185)", preguntas: ENE.length },
+      big:  { nombre: "Big Five", titulo: "Tus 5 grandes rasgos", desc: "20 frases · el que usan los psicólogos", ico: "🌈", fondo: "linear-gradient(135deg,#93c5fd,#a78bfa)", preguntas: BIG.length },
+    };
+
+    /* ===================== CÁLCULOS ===================== */
+    function calcMbti(r) {
+      const s = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+      MBTI.forEach(([eje], i) => { if (r[i] != null) s[eje[r[i]]]++; });
+      const pct = {}; let tipo = "";
+      for (const eje of ["EI", "SN", "TF", "JP"]) {
+        const a = s[eje[0]], b = s[eje[1]];
+        pct[eje] = Math.round((a / (a + b || 1)) * 100);
+        tipo += a > b ? eje[0] : b > a ? eje[1] : (eje === "EI" ? "I" : eje === "SN" ? "N" : eje === "TF" ? "F" : "P");
+      }
+      return { tipo, pct };
+    }
+    function calcEne(r) {
+      const s = {}; for (let t = 1; t <= 9; t++) s[t] = 0;
+      ENE.forEach(([t], i) => { s[t] += (r[i] ?? 2) + 1; });
+      const tipo = +Object.keys(s).sort((a, b) => s[b] - s[a])[0];
+      const izq = tipo === 1 ? 9 : tipo - 1, der = tipo === 9 ? 1 : tipo + 1;
+      const ala = s[izq] >= s[der] ? izq : der;
+      const pct = {}; for (const t in s) pct[t] = Math.round(((s[t] - 3) / 12) * 100);
+      return { tipo, ala, pct };
+    }
+    function calcBig(r) {
+      const s = { O: 0, C: 0, E: 0, A: 0, N: 0 };
+      BIG.forEach(([k, , inv], i) => { const v = (r[i] ?? 2) + 1; s[k] += inv ? 6 - v : v; });
+      const pct = {}; for (const k in s) pct[k] = Math.round(((s[k] - 4) / 16) * 100);
+      return { pct };
+    }
+    const nivel = p => (p < 35 ? 0 : p < 65 ? 1 : 2);
+    const NIVEL_TXT = ["Bajo", "Medio", "Alto"];
+
+    // Texto con (o) / (a) según quién es
+    function g(t, nombre = yo()) {
+      const fem = nombre !== "Luis";
+      return String(t).replace(/(\p{L}+)\((\p{L}+)\)/gu, (m, a, b) => {
+        if (fem) return a;
+        // a = forma femenina, b = terminación masculina
+        if (b === "o" && a.endsWith("a")) return a.slice(0, -1) + "o";
+        if (b === "or" && a.endsWith("ora")) return a.slice(0, -1);
+        if (b === "ón" && a.endsWith("ona")) return a.slice(0, -3) + "ón";
+        return a;
+      });
+    }
+
+    /* ===================== DATOS (Firebase + respaldo local) ===================== */
+    const LLAVE = "nadiapp-personalidad";
+    const leerLocal = () => { try { return JSON.parse(localStorage.getItem(LLAVE)) || {}; } catch (e) { return {}; } };
+    const guardarLocal = d => { try { localStorage.setItem(LLAVE, JSON.stringify(d)); } catch (e) {} };
+
+    // Resultado de Luis del chat del 28 nov 2026, por si todavía no hace el test aquí.
+    const LUIS_INICIAL = {
+      mbti: { tipo: "INTP", pct: { EI: 15, SN: 25, TF: 60, JP: 35 } },
+      ene: { tipo: 3, ala: 4, pct: { 1: 30, 2: 30, 3: 85, 4: 60, 5: 75, 6: 35, 7: 40, 8: 45, 9: 35 } },
+      big: { pct: { O: 60, C: 40, E: 10, A: 50, N: 35 } },
+    };
+
+    let datos = leerLocal(); // { Nadia: {mbti, ene, big}, Luis: {...} }
+    let fb = null;
+    function firebase() {
+      if (fb) return fb;
+      fb = (async () => {
+        if (window.Sesion) await window.Sesion.listo;
+        const SDK = "https://www.gstatic.com/firebasejs/11.6.1/";
+        const [appMod, F] = await Promise.all([import(SDK + "firebase-app.js"), import(SDK + "firebase-firestore.js")]);
+        const app = appMod.getApps().length ? appMod.getApp() : null;
+        if (!app) throw new Error("sin app");
+        let db; try { db = F.getFirestore(app); } catch (e) { db = F.initializeFirestore(app, {}); }
+        return { db, F };
+      })();
+      fb.catch(() => { fb = null; });
+      return fb;
+    }
+    const ref = (F, db, n) => F.doc(db, "artifacts", "personalidad", "public", "data", "resultados", n);
+
+    async function traer() {
+      try {
+        const { db, F } = await firebase();
+        for (const n of ["Nadia", "Luis"]) {
+          const s = await F.getDoc(ref(F, db, n));
+          if (s.exists()) datos[n] = { ...(datos[n] || {}), ...s.data() };
+        }
+        guardarLocal(datos);
+        if (pantalla === "inicio") inicio();
+      } catch (e) {}
+    }
+    async function subir(test, res) {
+      const n = yo();
+      datos[n] = { ...(datos[n] || {}), [test]: { ...res, fecha: Date.now() } };
+      guardarLocal(datos);
+      try {
+        const { db, F } = await firebase();
+        await F.setDoc(ref(F, db, n), { [test]: datos[n][test] }, { merge: true });
+      } catch (e) { aviso("Se guardó en este celular. Se sube cuando haya internet."); }
+    }
+    const de = n => ({ ...(n === "Luis" ? LUIS_INICIAL : {}), ...(datos[n] || {}) });
+
+    /* ===================== PANTALLAS ===================== */
+    let pantalla = "inicio", actual = null, paso = 0, respuestas = [];
+
+    function aviso(t) { document.querySelectorAll(".aviso").forEach(a => a.remove()); const a = document.createElement("div"); a.className = "aviso"; a.setAttribute("role", "status"); a.textContent = t; document.body.append(a); setTimeout(() => a.remove(), 3000); }
+    const arriba = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+    function encabezado(titulo, sub, volver) {
+      return `<header>
+        ${volver ? `<button class="volver" type="button" id="atras" aria-label="Volver">←</button>` : `<a class="volver" href="./" aria-label="Volver al menú">←</a>`}
+        <div><h1>${titulo}</h1>${sub ? `<p class="sub">${sub}</p>` : ""}</div>
+      </header>`;
+    }
+
+    function resumenPersona(n) {
+      const d = de(n);
+      const m = d.mbti, e = d.ene, b = d.big;
+      return `<div class="tarjeta persona">
+        <div class="avatar" style="background:${COLORES[n]}">${n[0]}</div>
+        <b>${n}${n === yo() ? " (tú)" : ""}</b>
+        <div class="dato">MBTI<div class="valor">${m ? `${m.tipo}<small>${TIPOS_MBTI[m.tipo][0]}</small>` : `<span class="vacio">Falta hacerlo</span>`}</div></div>
+        <div class="dato">Eneagrama<div class="valor">${e ? `${e.tipo}w${e.ala}<small>${TIPOS_ENE[e.tipo][0]}</small>` : `<span class="vacio">Falta hacerlo</span>`}</div></div>
+        <div class="dato">Big Five${b ? `<div class="mini-barras">${Object.keys(RASGOS).map(k => `<div>${k}<span><i style="width:${b.pct[k]}%;background:${RASGOS[k][1]}"></i></span></div>`).join("")}</div>` : `<div class="valor"><span class="vacio">Falta hacerlo</span></div>`}</div>
+      </div>`;
+    }
+
+    function comparacion() {
+      const a = de("Nadia"), b = de("Luis");
+      const frases = [];
+      if (a.mbti && b.mbti) {
+        const igual = [...a.mbti.tipo].filter((l, i) => l === b.mbti.tipo[i]).length;
+        if (a.mbti.tipo === b.mbti.tipo) frases.push("Tienen el mismo tipo MBTI: se entienden casi sin hablar.");
+        else if (igual >= 3) frases.push(`En MBTI se parecen mucho (${igual} de 4 letras iguales).`);
+        else if (igual === 2) frases.push("En MBTI son mitad iguales y mitad distintos: se complementan.");
+        else frases.push("En MBTI son bastante opuestos: lo que a uno le cuesta, al otro le sale natural.");
+        if (a.mbti.tipo[0] === "I" && b.mbti.tipo[0] === "I") frases.push("Los dos son introvertidos: disfrutan más los planes tranquilos juntos.");
+        if (a.mbti.tipo[2] !== b.mbti.tipo[2]) frases.push("Uno decide más con la cabeza y el otro con el corazón: cuando discutan, eso ayuda a ver los dos lados.");
+      }
+      if (a.big && b.big) {
+        const k = Object.keys(RASGOS).sort((x, y) => Math.abs(a.big.pct[x] - b.big.pct[x]) - Math.abs(a.big.pct[y] - b.big.pct[y]));
+        frases.push(`Donde más se parecen es en ${RASGOS[k[0]][0].toLowerCase()}, y donde más diferentes son es en ${RASGOS[k[4]][0].toLowerCase()}.`);
+      }
+      if (!frases.length) return "";
+      return `<div class="tarjeta nota-comp">💞 ${frases.join(" ")}</div>`;
+    }
+
+    function inicio() {
+      pantalla = "inicio";
+      const mios = datos[yo()] || {};
+      $app.innerHTML = `${encabezado(`Mi <em>Personalidad</em>`, "Tres tests para conocerte mejor")}
+        <div class="tests">
+          ${Object.entries(TESTS).map(([k, t]) => `<button class="tarjeta test" type="button" data-test="${k}">
+            <span class="ico" style="background:${t.fondo}">${t.ico}</span>
+            <span><h2>${t.nombre}</h2><p>${t.titulo} · ${t.desc}</p></span>
+            <span class="chip ${mios[k] ? "hecho" : ""}">${mios[k] ? "✓ Hecho" : "Empezar"}</span>
+          </button>`).join("")}
+        </div>
+        <h2 class="seccion">Nuestros resultados</h2>
+        <div class="comparar">${resumenPersona("Nadia")}${resumenPersona("Luis")}</div>
+        ${comparacion()}
+        <p class="pie">Contesta como eres de verdad, no como te gustaría ser.<br>Estos tests sirven para conocerse, no son un diagnóstico.</p>`;
+      $app.querySelectorAll("[data-test]").forEach(b => b.addEventListener("click", () => {
+        const k = b.dataset.test;
+        if (mios[k]) return resultado(k, mios[k]);
+        empezar(k);
+      }));
+    }
+
+    function empezar(k) { actual = k; paso = 0; respuestas = []; pregunta(); arriba(); }
+
+    function pregunta() {
+      pantalla = "pregunta";
+      const t = TESTS[actual], total = t.preguntas;
+      let html = "";
+      if (actual === "mbti") {
+        const [, txt, a, b] = MBTI[paso];
+        html = `<p class="pregunta">${esc(g(txt))}</p><div class="opciones">
+          ${[a, b].map((o, i) => `<button class="opcion ${respuestas[paso] === i ? "elegida" : ""}" type="button" data-v="${i}">${esc(g(o[0]))}<small>${esc(g(o[1]))}</small></button>`).join("")}</div>`;
+      } else {
+        const txt = actual === "ene" ? ENE[paso][1] : BIG[paso][1];
+        html = `<p class="cuenta" style="margin:0 0 .3rem">¿Qué tanto se parece a ti?</p><p class="pregunta">“${esc(g(txt))}”</p>
+          <div class="escala">${ESCALA.map(([e, n], i) => `<button class="opcion ${respuestas[paso] === i ? "elegida" : ""}" type="button" data-v="${i}"><span>${e}</span>${n}</button>`).join("")}</div>`;
+      }
+      $app.innerHTML = `${encabezado(t.nombre, t.titulo, true)}
+        <div class="tarjeta">
+          <div class="progreso"><i style="width:${(paso / total) * 100}%"></i></div>
+          <div class="cuenta"><span>Pregunta ${paso + 1} de ${total}</span><span>${Math.round((paso / total) * 100)}%</span></div>
+          ${html}
+          <div class="abajo">
+            <button class="enlace" type="button" id="anterior" ${paso === 0 ? "style='visibility:hidden'" : ""}>← Anterior</button>
+          </div>
+        </div>`;
+      document.getElementById("atras").onclick = () => { if (paso === 0 || confirmarSalir()) inicio(); };
+      document.getElementById("anterior").onclick = () => { paso--; pregunta(); };
+      $app.querySelectorAll("[data-v]").forEach(b => b.addEventListener("click", () => {
+        respuestas[paso] = +b.dataset.v;
+        b.classList.add("elegida");
+        setTimeout(() => {
+          if (paso < total - 1) { paso++; pregunta(); }
+          else terminar();
+        }, 220);
+      }));
+    }
+    let avisoSalir = false;
+    function confirmarSalir() {
+      if (avisoSalir) { avisoSalir = false; return true; }
+      avisoSalir = true; aviso("Si sales se pierden tus respuestas. Toca ← otra vez para salir.");
+      setTimeout(() => (avisoSalir = false), 3000);
+      return false;
+    }
+
+    async function terminar() {
+      const res = actual === "mbti" ? calcMbti(respuestas) : actual === "ene" ? calcEne(respuestas) : calcBig(respuestas);
+      resultado(actual, res, true);
+      await subir(actual, res);
+    }
+
+    function resultado(k, res, nuevo) {
+      pantalla = "resultado"; actual = k;
+      const t = TESTS[k];
+      let cuerpo = "";
+      if (k === "mbti") {
+        const [nombre, desc, fuerza, reto] = TIPOS_MBTI[res.tipo];
+        const ejes = [["EI", "Extrovertida(o)", "Introvertida(o)"], ["SN", "Sensorial", "Intuitiva(o)"], ["TF", "Pensamiento", "Sentimiento"], ["JP", "Planeadora(or)", "Espontánea(o)"]];
+        cuerpo = `<p class="dato">Tu tipo es</p><div class="grande">${res.tipo}</div><h2>${nombre}</h2>
+          <p>${esc(g(desc))}</p>
+          <div class="ejes">${ejes.map(([e, a, b]) => {
+            const p = res.pct[e], izq = p >= 50;
+            return `<div class="eje"><div class="lados"><span>${izq ? `<b>${esc(g(a))} ${p}%</b>` : esc(g(a))}</span><span>${!izq ? `<b>${esc(g(b))} ${100 - p}%</b>` : esc(g(b))}</span></div>
+              <div class="barra"><i style="${izq ? `left:0;width:${p}%` : `right:0;width:${100 - p}%`}"></i></div></div>`;
+          }).join("")}</div>
+          <div class="caja-lista"><b>💪 Tu fuerza</b><p>${esc(g(fuerza))}</p></div>
+          <div class="caja-lista"><b>🌱 A cuidar</b><p>${esc(g(reto))}</p></div>`;
+      } else if (k === "ene") {
+        const [nombre, desc, miedo, crecer] = TIPOS_ENE[res.tipo];
+        const top = Object.keys(res.pct).sort((a, b) => res.pct[b] - res.pct[a]).slice(0, 3);
+        cuerpo = `<p class="dato">Tu tipo es</p><div class="grande">${res.tipo}w${res.ala}</div><h2>${nombre}</h2>
+          <p>${esc(g(desc))} Con ala ${res.ala} (${TIPOS_ENE[res.ala][0].toLowerCase()}), también tienes algo de: ${esc(g(TIPOS_ENE[res.ala][1].split(".")[0].toLowerCase()))}.</p>
+          <div class="caja-lista"><b>😨 En el fondo</b><p>${esc(g(miedo))}</p></div>
+          <div class="caja-lista"><b>🌱 Para crecer</b><p>${esc(g(crecer))}</p></div>
+          <div class="ejes">${top.map(n => `<div class="eje"><div class="lados"><b>${n} · ${TIPOS_ENE[n][0]}</b><span>${Math.max(0, res.pct[n])}%</span></div><div class="barra"><i style="left:0;width:${Math.max(3, res.pct[n])}%"></i></div></div>`).join("")}</div>`;
+      } else {
+        cuerpo = `<p class="dato">Tus 5 grandes rasgos</p><h2 style="margin-top:.4rem">${t.titulo}</h2>
+          <div class="ejes">${Object.entries(RASGOS).map(([r, [nombre, color, que, txt]]) => {
+            const p = res.pct[r];
+            return `<div class="eje"><div class="lados"><b>${nombre}</b><span>${NIVEL_TXT[nivel(p)]} · ${p}%</span></div>
+              <div class="barra"><i style="left:0;width:${Math.max(3, p)}%;background:${color}"></i></div>
+              <p style="margin:.35rem 0 0;font-weight:600;color:var(--tinta-2);font-size:.86rem">${esc(g(txt[nivel(p)]))}</p></div>`;
+          }).join("")}</div>`;
+      }
+      $app.innerHTML = `${encabezado(t.nombre, nuevo ? "¡Listo! Este es tu resultado" : "Tu resultado", true)}
+        <div class="tarjeta resultado">${cuerpo}
+          <div class="acciones">
+            <button class="btn" type="button" id="siguiente">${siguienteTest() ? `Siguiente: ${TESTS[siguienteTest()].nombre} →` : "Ver nuestros resultados 💞"}</button>
+            <button class="btn claro" type="button" id="repetir">Repetir este test</button>
+          </div>
+        </div>`;
+      document.getElementById("atras").onclick = inicio;
+      document.getElementById("repetir").onclick = () => empezar(k);
+      document.getElementById("siguiente").onclick = () => { const s = siguienteTest(); s ? empezar(s) : (inicio(), arriba()); };
+      arriba();
+    }
+    function siguienteTest() {
+      const mios = datos[yo()] || {};
+      return Object.keys(TESTS).find(k => k !== actual && !mios[k]) || null;
+    }
+
+    inicio();
+    if (window.Sesion) Sesion.listo.then(() => { inicio(); traer(); });
+  </script>
+</body>
+</html>

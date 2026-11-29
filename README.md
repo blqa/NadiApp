@@ -8,6 +8,7 @@ Todo lo de Nadia y Luis en un solo sitio.
 |---|---|---|
 | `/` | Menú de NadiApp | — |
 | `/lunad` | Lunad: rastreador de ciclo | — |
+| `/personalidad` | Mi Personalidad: tests MBTI, Eneagrama y Big Five (guarda en `artifacts/personalidad/public/data/resultados`) | — |
 | `/nadinero` | FinaNad: finanzas personales | — |
 | `/peliculas`, `/pelitest` | Mis Películas: tracker y comunidad | — |
 | `/cumple28`, `/invite` | Páginas de cumpleaños e invitación | — |
