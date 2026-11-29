@@ -50,6 +50,13 @@
     .mini-barras span { height: .45rem; border-radius: 99px; background: color-mix(in srgb, var(--tinta) 9%, transparent); overflow: hidden; }
     .mini-barras i { display: block; height: 100%; border-radius: 99px; }
     .nota-comp { margin-top: .8rem; font-size: .9rem; line-height: 1.5; }
+    .rel { margin-top: .8rem; }
+    .rel h3 { margin: 0 0 .6rem; font-family: var(--serif); font-weight: 600; font-size: 1.15rem; }
+    .rel-def { margin: 0 0 .6rem; color: var(--tinta-2); font-size: .88rem; font-style: italic; }
+    .rel-p { margin: 0 0 .6rem; font-size: .92rem; line-height: 1.5; }
+    .rel-p b { display: block; font-size: .85rem; }
+    .rel-mini { display: block; margin-top: .3rem; font-size: .86rem; color: var(--tinta-2); }
+    .rel-nota { background: var(--suave); border-radius: 14px; padding: .75rem .9rem; font-size: .92rem; line-height: 1.5; }
     /* Preguntas */
     .progreso { height: .5rem; border-radius: 99px; background: color-mix(in srgb, var(--tinta) 8%, transparent); overflow: hidden; margin-bottom: .5rem; }
     .progreso i { display: block; height: 100%; background: linear-gradient(90deg, var(--acento), var(--acento-2)); border-radius: 99px; transition: width .35s; }
@@ -354,6 +361,117 @@
       return `<div class="tarjeta nota-comp">💞 ${frases.join(" ")}</div>`;
     }
 
+    /* ===================== QUÉ SIGNIFICA PARA LA RELACIÓN ===================== */
+    const EJES_REL = {
+      EI: { nombre: "Energía: ¿de dónde sacan energía?",
+        E: ["Extrovertida(o)", "Se recarga estando con gente. Piensa hablando y le gusta salir y convivir."],
+        I: ["Introvertida(o)", "Se recarga a solas o en calma. Piensa por dentro antes de hablar y prefiere poca gente."],
+        igual: { E: "Los dos se llenan de energía con la gente, así que les va a gustar salir, ver amigos y hacer planes juntos. Hay que cuidar que no se les olvide tener tiempo a solas como pareja, solo ustedes dos.",
+                 I: "Los dos se recargan en calma. Sus mejores planes son tranquilos: en casa, series, juegos, comida o salidas con poca gente, y se entienden cuando el otro necesita su espacio. Hay que cuidar que no se encierren demasiado y que no se guarden lo que piensan; sí hay que decirlo en voz alta." },
+        dif: "Uno se recarga con gente y el otro en calma. Lo bueno es que el extrovertido ayuda al otro a salir y vivir cosas nuevas, y el introvertido le enseña a disfrutar la tranquilidad. Hay que cuidar no tomarlo personal cuando uno quiere salir y el otro quedarse en casa; pueden turnarse los planes." },
+      SN: { nombre: "Información: ¿en qué se fijan?",
+        S: ["Sensorial", "Se fija en lo concreto: los detalles, lo que ve y lo que ya pasó. Es práctica(o) y aterrizada(o)."],
+        N: ["Intuitiva(o)", "Se fija en las ideas: el significado, lo que podría pasar y el futuro. Es soñadora(or) e imaginativa(o)."],
+        igual: { S: "Los dos son prácticos y aterrizados, así que se organizan fácil en el día a día y hablan el mismo idioma. Hay que cuidar que no todo se vuelva rutina; dense tiempo para soñar juntos.",
+                 N: "Los dos son soñadores, así que pueden platicar horas de ideas, planes, teorías y del futuro juntos. Hay que aterrizar esos planes y no olvidar lo práctico, como pagos, fechas y pendientes." },
+        dif: "Uno ve los detalles y el otro el panorama completo. Lo bueno es que juntos ven todo: uno sueña y el otro lo hace realidad. A veces van a sentir que hablan idiomas distintos; el intuitivo puede explicar con ejemplos y el sensorial tener paciencia con las ideas." },
+      TF: { nombre: "Decisiones: ¿con qué deciden?",
+        T: ["Pensamiento", "Decide con lógica, busca lo justo y dice las cosas directo."],
+        F: ["Sentimiento", "Decide pensando en cómo se sienten las personas y busca la armonía."],
+        igual: { T: "Los dos son lógicos, así que resuelven los problemas rápido y sin mucho drama. Hay que cuidar no olvidar el cariño: las palabras bonitas y preguntar cómo se siente el otro, aunque parezca obvio.",
+                 F: "Los dos son muy cariñosos y empáticos, así que se cuidan mucho y se sienten entendidos. Hay que cuidar no guardarse las cosas por no lastimar; también hay que decir lo que molesta." },
+        dif: "Uno decide con la cabeza y el otro con el corazón. Lo bueno es que juntos toman decisiones completas, lógicas y humanas a la vez. En las peleas, el lógico debe cuidar el tono y primero validar lo que siente el otro, y el sentimental decir claro qué necesita." },
+      JP: { nombre: "Estilo: ¿cómo llevan la vida?",
+        J: ["Planeadora(or)", "Le gusta el orden, decidir pronto y tener todo planeado."],
+        P: ["Espontánea(o)", "Le gusta improvisar, adaptarse y dejar opciones abiertas."],
+        igual: { J: "Los dos son organizados, así que los planes salen a tiempo y se cumplen. Hay que cuidar no pelear por quién manda en el plan y dejar espacio para las sorpresas.",
+                 P: "Los dos son espontáneos, así que la relación se siente libre y divertida, con planes de último momento. Hay que cuidar que lo importante (dinero, fechas, mudarse) no se quede para después; pónganle fecha juntos." },
+        dif: "Uno planea y el otro improvisa. Lo bueno es que el planeador da estructura y el espontáneo da aventura. Hay que cuidar que el planeador no presione de más y que el espontáneo respete los planes importantes." },
+    };
+
+    const ENE_REL = {
+      1: ["Responsabilidad, honestidad y ganas de mejorar juntos.", "Que le digan que lo está haciendo bien y le recuerden que no todo tiene que ser perfecto."],
+      2: ["Mucho cariño, detalles y apoyo incondicional.", "Que le demuestren que la(o) quieren de vuelta y que valoren lo que hace."],
+      3: ["Motivación, metas y ganas de construir un futuro juntos.", "Que la(o) apoyen en sus metas y la(o) quieran por quien es, no solo por lo que logra."],
+      4: ["Profundidad, romanticismo y una conexión emocional muy fuerte.", "Sentirse entendida(o) y especial, y que no minimicen lo que siente."],
+      5: ["Calma, inteligencia y una lealtad tranquila.", "Su espacio y su tiempo a solas, y que no la(o) presionen a hablar antes de estar lista(o)."],
+      6: ["Lealtad total y compromiso.", "Seguridad: que le cumplan, le hablen claro y la(o) tranquilicen."],
+      7: ["Alegría, aventuras y planes divertidos.", "Libertad, no sentirse atrapada(o) y que la(o) acompañen en lo difícil sin juzgar."],
+      8: ["Protección, fuerza y honestidad directa.", "Confianza total y poder bajar la guardia sin miedo a que la(o) lastimen."],
+      9: ["Paz, paciencia y aceptación.", "Que le pregunten qué quiere, la(o) animen a decirlo y le hablen sin gritos."],
+    };
+
+    const BIG_REL = {
+      O: ["Qué tan curiosa es la persona con las ideas, el arte y las cosas nuevas.",
+        ["Los dos disfrutan lo conocido, así que tienen rutinas estables y cómodas. Hay que cuidar no aburrirse; prueben algo nuevo de vez en cuando.",
+         "Los dos tienen un equilibrio parecido entre lo nuevo y lo conocido, así que les es fácil ponerse de acuerdo en los planes.",
+         "Los dos son muy curiosos, así que siempre van a tener de qué platicar y cosas nuevas por probar juntos."],
+        "Uno busca más novedad que el otro. Lo bueno es que el más curioso abre el mundo del otro. Hay que cuidar que no lo presione, y el otro puede animarse un poco a probar."],
+      C: ["Qué tan ordenada, disciplinada y cumplida es la persona.",
+        ["Los dos son relajados con el orden, así que no se presionan entre sí, pero los pendientes se pueden acumular. Repártanse las tareas y pongan recordatorios.",
+         "Los dos tienen un nivel de orden parecido, así que no van a chocar mucho por los pendientes.",
+         "Los dos son cumplidos, así que pueden confiar en que el otro hará lo que dice. Les va a ir bien en metas grandes, como ahorrar o vivir juntos."],
+        "Uno es más ordenado que el otro, y esta es de las diferencias que más peleas causan en pareja (tareas, puntualidad, dinero). Lo bueno es que el ordenado ayuda a cumplir metas. Hay que poner reglas claras juntos en vez de reclamarse."],
+      E: ["Cuánta energía le da estar con gente.",
+        ["Los dos son de pocos amigos y planes tranquilos, y eso los une. Hay que cuidar no aislarse del resto del mundo.",
+         "Los dos disfrutan tanto salir como estar en casa, así que se adaptan fácil.",
+         "Los dos son muy sociables, así que van a tener una vida llena de amigos y planes. Hay que guardar tiempo solo para ustedes."],
+        "Uno es más social que el otro. Pónganse de acuerdo con las salidas y los tiempos a solas; ninguno de los dos está mal, solo se recargan distinto."],
+      A: ["Qué tan empática, confiada y conciliadora es la persona.",
+        ["Los dos son directos y no se dejan, así que hay mucha honestidad, pero las discusiones pueden subir de tono. Cuiden las palabras cuando estén enojados.",
+         "Los dos son amables pero saben poner límites, y ese es un buen equilibrio.",
+         "Los dos son muy amables y buscan acuerdos, así que tendrán pocas peleas fuertes. Hay que cuidar no callarse las cosas por evitar el conflicto."],
+        "Uno cede más fácil que el otro. Hay que cuidar que no sea siempre el mismo quien pide perdón o se aguanta; equilibren."],
+      N: ["Qué tanto le afectan el estrés, las preocupaciones y las emociones.",
+        ["Los dos son estables, así que la relación se siente tranquila y segura.",
+         "Los dos se estresan a veces pero se recuperan bien, y pueden apoyarse por turnos.",
+         "Los dos sienten todo muy intenso, así que cuando uno se estresa el otro se puede contagiar. Aprendan a calmarse juntos y a hablar las cosas cuando ya estén tranquilos."],
+        "Uno se estresa más que el otro. Lo bueno es que el más tranquilo puede ser el apoyo y la calma. Hay que cuidar no minimizar lo que siente el otro (\"no es para tanto\"); mejor escuchar."],
+    };
+
+    function relacion() {
+      const a = de("Nadia"), b = de("Luis");
+      const bloque = (titulo, html) => `<div class="tarjeta rel"><h3>${titulo}</h3>${html}</div>`;
+      const persona = (n, letra, txt) => `<p class="rel-p"><b style="color:${COLORES[n]}">${n} · ${esc(letra)}</b> ${esc(txt)}</p>`;
+      const falta = t => `<p class="vacio">Cuando los dos terminen el ${t}, aquí aparece qué significa para ustedes.</p>`;
+      let html = `<h2 class="seccion">Qué significa para nosotros</h2>
+        <p class="sub" style="margin:-.4rem 0 1rem">Cada resultado explicado tal cual, y cómo ayuda o afecta a la relación.</p>`;
+
+      // MBTI
+      if (a.mbti && b.mbti) {
+        html += Object.entries(EJES_REL).map(([eje, d], i) => {
+          const la = a.mbti.tipo[i], lb = b.mbti.tipo[i];
+          return bloque(d.nombre,
+            persona("Nadia", `${la} · ${g(d[la][0], "Nadia")}`, g(d[la][1], "Nadia")) +
+            persona("Luis", `${lb} · ${g(d[lb][0], "Luis")}`, g(d[lb][1], "Luis")) +
+            `<div class="rel-nota">💞 ${esc(la === lb ? d.igual[la] : d.dif)}</div>`);
+        }).join("");
+      } else html += bloque("MBTI", falta("MBTI"));
+
+      // Eneagrama
+      if (a.ene && b.ene) {
+        const p = (n, e) => `<p class="rel-p"><b style="color:${COLORES[n]}">${n} · ${e.tipo}w${e.ala} ${TIPOS_ENE[e.tipo][0]}</b>
+            ${esc(g(TIPOS_ENE[e.tipo][1], n))}<br><span class="rel-mini">✨ A la relación le aporta: ${esc(g(ENE_REL[e.tipo][0], n))}</span>
+            <span class="rel-mini">🫶 Necesita de su pareja: ${esc(g(ENE_REL[e.tipo][1], n))}</span></p>`;
+        const mismo = a.ene.tipo === b.ene.tipo;
+        html += bloque("Eneagrama: lo que los mueve por dentro", p("Nadia", a.ene) + p("Luis", b.ene) +
+          `<div class="rel-nota">💞 ${mismo ? "Tienen el mismo tipo: se entienden muy bien porque los mueve lo mismo, pero también comparten los mismos puntos débiles. Ayúdense a crecer en eso." :
+            "Son tipos distintos, así que cada quien necesita cosas diferentes para sentirse querido. Lean qué necesita el otro y dénselo, aunque a ustedes no les haga falta lo mismo."}</div>`);
+      } else html += bloque("Eneagrama", falta("Eneagrama"));
+
+      // Big Five
+      if (a.big && b.big) {
+        html += Object.entries(BIG_REL).map(([k, [def, iguales, dif]]) => {
+          const pa = a.big.pct[k], pb = b.big.pct[k];
+          const nota = Math.abs(pa - pb) < 25 ? iguales[nivel((pa + pb) / 2)] : dif;
+          const fila = (n, p) => `<p class="rel-p"><b style="color:${COLORES[n]}">${n} · ${NIVEL_TXT[nivel(p)]} (${p}%)</b> ${esc(g(RASGOS[k][3][nivel(p)], n))}</p>`;
+          return bloque(`${RASGOS[k][0]}`, `<p class="rel-def">${def}</p>` + fila("Nadia", pa) + fila("Luis", pb) + `<div class="rel-nota">💞 ${esc(nota)}</div>`);
+        }).join("");
+      } else html += bloque("Big Five", falta("Big Five"));
+
+      return html + `<p class="pie">Ningún tipo es mejor que otro, y ninguna combinación está "condenada". Esto sirve para entenderse, no para etiquetarse.</p>`;
+    }
+
     function inicio() {
       pantalla = "inicio";
       const mios = datos[yo()] || {};
@@ -368,6 +486,7 @@
         <h2 class="seccion">Nuestros resultados</h2>
         <div class="comparar">${resumenPersona("Nadia")}${resumenPersona("Luis")}</div>
         ${comparacion()}
+        ${relacion()}
         <p class="pie">Contesta como eres de verdad, no como te gustaría ser.<br>Estos tests sirven para conocerse, no son un diagnóstico.</p>`;
       $app.querySelectorAll("[data-test]").forEach(b => b.addEventListener("click", () => {
         const k = b.dataset.test;
