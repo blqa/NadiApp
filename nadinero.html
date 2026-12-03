@@ -5,17 +5,17 @@
 <script src="sesion.js?v=20261126r"></script>
 <script src="mascota.js?v=20261127b" defer data-alto="92"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FinaNad · NadiApp</title>
-<meta name="description" content="FinaNad: mis créditos, mis gastos fijos y mis quincenas.">
+<title>NaDinero · NadiApp</title>
+<meta name="description" content="NaDinero: mis créditos, mis gastos fijos y mis quincenas.">
 <meta name="theme-color" content="#fdf6f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="FinaNad">
+<meta name="apple-mobile-web-app-title" content="NaDinero">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <!--
-  FinaNad: las mismas funciones que la hoja "Mis pagos" de Nadia.
+  NaDinero: las mismas funciones que la hoja "Mis pagos" de Nadia.
   Todo se guarda en Firestore en artifacts/finanad/public/data/estado/nadia
   (un solo documento). La hoja de Google se puede mantener al día con
   el script finanad/sincronizar-hoja.gs.
@@ -134,7 +134,7 @@ nav.tabs button.on{color:var(--p)}
 </style>
 </head>
 <body>
-<div class="wrap" id="app"><div class="loading">Cargando FinaNad…</div></div>
+<div class="wrap" id="app"><div class="loading">Cargando NaDinero…</div></div>
 
 <button class="fab" id="fab" hidden aria-label="Agregar">+</button>
 
@@ -413,8 +413,8 @@ function vMeses(){
 }
 
 function vAjustes(){
-  return cab("Ajustes", "Cómo funciona mi FinaNad") +
-  `<div class="card"><label class="l" style="margin-top:0">Color de mi FinaNad</label>
+  return cab("Ajustes", "Cómo funciona mi NaDinero") +
+  `<div class="card"><label class="l" style="margin-top:0">Color de mi NaDinero</label>
     <div class="themes">${Object.entries(TEMAS).map(([n,c])=>`<button data-tema="${n}" class="${S.tema===n?"on":""}" style="background:${c[0]}">${n}</button>`).join("")}</div>
     <label class="l">Mes en que empieza mi plan</label><input class="f" type="month" id="aInicio" value="${S.inicio}">
     <label class="l">Mi sueldo normal al mes</label><input class="f" inputmode="decimal" id="aSueldo" value="${S.sueldoBase}">
@@ -502,14 +502,14 @@ function editarMes(k){
   };
 }
 function guia(){
-  abrir(`<h3>Cómo uso FinaNad</h3><div class="guide">
+  abrir(`<h3>Cómo uso NaDinero</h3><div class="guide">
   <p><b>Inicio:</b> veo lo que me queda este mes y lo que pago en los próximos 30 días. Entre más cerca está un pago, más se pinta: 4 días amarillo clarito, 3 amarillo, 2 naranja claro, 1 naranja y el día del pago naranja fuerte.</p>
   <p><b>Créditos:</b> toco un crédito para poner lo que pago cada mes, lo que debo y su día de pago. Con el + agrego uno. Si por ahora no lo voy a pagar, lo pauso y deja de contar en todo.</p>
   <p><b>Gastos fijos:</b> en la misma pestaña, arriba elijo "Gastos fijos". Si les pongo día de pago, salen en la lista de próximos pagos.</p>
   <p><b>Quincenas:</b> me pagan los 5 y 20; si cae en fin de semana o festivo, el siguiente día hábil. Cada pago lo cubro con la quincena que me cae antes. Si en una quincena me llega un extra, lo escribo ahí.</p>
   <p><b>Mes por mes:</b> toco un mes para cambiar mi sueldo o poner un extra. "Acumulado" es lo que juntaría si guardo lo que me sobra.</p>
   <p><b>Ajustes:</b> el color, el mes en que empieza mi plan, mis créditos en pausa y los días festivos.</p>
-  <p>Todo se guarda solo y Luis lo ve igual desde su celular.</p></div>
+  <p>Todo se guarda solo, aunque cierre la app o cambie de celular.</p></div>
   <div class="acts"><button class="btn" id="gx">Entendido</button></div>`);
   $("#gx").onclick = cerrar;
 }
