@@ -37,7 +37,7 @@ estando dentro de la sesión.
 | LuNad | `artifacts/…/users/{uid}/…` (ciclos, registros, ajustes) |
 | Mis Películas | `artifacts/…/users/{uid}/ratings` y `artifacts/…/public/data/community_ratings` |
 | Mi Personalidad | `artifacts/personalidad/public/data/resultados/{Nadia o Luis}` |
-| FinaNad | `artifacts/…/public/data/` (cuentas, metas, movimientos, compartidos) |
+| FinaNad | `artifacts/finanad/public/data/estado/nadia` (un solo documento con créditos, gastos fijos, sueldos, extras, festivos y color) |
 | Nadia y Luis | `buzon`, `pienso`, `respuestas`, `compartido/suenos`, `compartido/dedicadas` |
 | Granjita | `granjita/estado` (+ `parcelas`, `cofre`, `encargos`, `jugadores`) y `granjita/mascota` |
 | Hijitos (y el que pasea en todas las páginas) | `hijitos/{id}` |
