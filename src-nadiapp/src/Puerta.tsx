@@ -28,7 +28,7 @@ export function Puerta({ esperando }: { esperando: boolean }) {
       <Mirador dias={diasJuntos().total} doradas={estrellas} alto="100%" quieto>
         <h1>{conocido ? `Hola, ${conocido}` : "NadiApp"}</h1>
       </Mirador>
-      <motion.div className="umbral" layout transition={{ type: "spring", damping: 30, stiffness: 320 }}>
+      <div className="umbral">
         <AnimatePresence mode="popLayout" initial={false}>
           {esperando ? (
             <motion.div key="e" className="espera" exit={{ opacity: 0 }} role="status" aria-label="Abriendo"><i /><i /><i /></motion.div>
@@ -59,7 +59,7 @@ export function Puerta({ esperando }: { esperando: boolean }) {
             </motion.form>
           )}
         </AnimatePresence>
-      </motion.div>
+      </div>
     </main>
   );
 }

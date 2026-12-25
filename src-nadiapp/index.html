@@ -20,8 +20,10 @@
     /* El tema (día o noche) se pone antes de pintar nada, para que no parpadee */
     (function () {
       try {
-        var m = localStorage.getItem("nadiapp-tema") || "auto", h = new Date().getHours();
-        document.documentElement.dataset.tema = m === "auto" ? (h >= 19 || h < 6 ? "noche" : "dia") : m;
+        // a qué hora oscurece y amanece en la ciudad, mes por mes
+        var m = localStorage.getItem("nadiapp-tema") || "auto", d = new Date(), h = d.getHours() + d.getMinutes() / 60, n = d.getMonth();
+        var cae = [18.7, 18.9, 19.05, 19.2, 19.4, 19.65, 19.65, 19.35, 18.9, 18.45, 18.25, 18.35][n], sale = [6.85, 6.7, 6.3, 5.85, 5.6, 5.6, 5.75, 5.9, 6, 6.05, 6.3, 6.65][n];
+        document.documentElement.dataset.tema = m === "auto" ? (h >= cae || h < sale ? "noche" : "dia") : m;
       } catch (e) {}
     })();
   </script>

@@ -46,6 +46,13 @@ export const libros = () => window.LIBROS!;
 /** Las fotos de imgur se piden en tamaño de teléfono (l = 640, h = 1024) para que no pesen tanto */
 export function foto(url: string, tam: "l" | "h" = "l") {
   const m = /^https:\/\/i\.imgur\.com\/(\w{5,7})\.(png|jpe?g|webp)$/i.exec(url);
-  return m ? `https://i.imgur.com/${m[1]}${tam}.jpg` : url;
+  if (!m) return url;
+  const chica = `https://i.imgur.com/${m[1]}${tam}.jpg`; originales.set(chica, url); return chica;
 }
+/* Si la versión chica no carga, se pone la foto original antes de darla por perdida */
+const originales = new Map<string, string>();
+document.addEventListener("error", e => {
+  const i = e.target as HTMLImageElement, o = i?.tagName === "IMG" ? originales.get(i.src) : undefined;
+  if (o) { e.stopImmediatePropagation(); i.src = o; }
+}, true);
 export const fotosDe = (h: { foto?: string | string[] }) => (h.foto ? ([] as string[]).concat(h.foto) : []);

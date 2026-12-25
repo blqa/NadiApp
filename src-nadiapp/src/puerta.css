@@ -1,7 +1,7 @@
 .puerta { position: relative; height: 100dvh; min-height: 34rem; overflow: hidden; display: grid; grid-template-rows: 1fr auto; background: var(--fondo); }
 .puerta .mirador .saluda { text-align: center; top: calc(var(--seguro-arriba) + 11vh); }
 .puerta .mirador .saluda h1 { max-width: none; font-size: clamp(3.6rem, 18vw, 5rem); }
-.puerta .umbral { position: relative; z-index: 5; margin-top: -1.2rem; padding: 1rem var(--lado) calc(var(--seguro-abajo) + 1.6rem + var(--teclado, 0px)); background: var(--fondo); transition: background-color .7s; }
+.puerta .umbral { min-height: calc(12.900rem + var(--seguro-abajo)); position: relative; z-index: 5; margin-top: -1.2rem; padding: 1rem var(--lado) calc(var(--seguro-abajo) + 1.6rem + var(--teclado, 0px)); background: var(--fondo); transition: background-color .7s; }
 .puerta .umbral h2 { font-size: 1.9rem; }
 .puerta .personas { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: 1rem; }
 .puerta .personas button { display: grid; justify-items: center; gap: .55rem; padding: 1.15rem .5rem 1rem; background: var(--hoja); font-weight: 650; font-size: 1.1rem; box-shadow: var(--sombra); transition: transform .2s var(--resorte); }
@@ -16,7 +16,7 @@
 .puerta .clave .redondo { position: absolute; right: .3rem; top: .32rem; color: var(--tinta-2); }
 .puerta .mal { min-height: 1.6rem; padding: .3rem .2rem; font-size: .92rem; font-weight: 560; color: #c0304a; }
 :root[data-tema="noche"] .puerta .mal { color: #ff8c9d; }
-.puerta .espera { display: flex; justify-content: center; gap: .5rem; padding: 2.2rem 0; }
+.puerta .espera { display: flex; justify-content: center; align-items: center; gap: .5rem; height: 9.500rem; }
 .puerta .espera i { width: .7rem; height: .7rem; border-radius: 50%; background: var(--yo); animation: brinca 1s infinite; }
 .puerta .espera i:nth-child(2) { animation-delay: .14s; } .puerta .espera i:nth-child(3) { animation-delay: .28s; }
 @keyframes brinca { 40% { transform: translateY(-.6rem); opacity: .5; } }

@@ -12,7 +12,7 @@ export const buscarPelis = async (q: string) => ((await pedir("search/movie", { 
 export const GENEROS: [string, string, Record<string, string>][] = [["", "Lo que sea", {}], ["amor", "De amor", { with_genres: "10749" }], ["risa", "Para reír", { with_genres: "35" }], ["miedo", "De miedo", { with_genres: "27" }], ["anim", "Animadas", { with_genres: "16" }], ["accion", "De acción", { with_genres: "28" }], ["misterio", "De misterio", { with_genres: "9648" }], ["llorar", "Para llorar", { with_genres: "18", "vote_average.gte": "7.5" }], ["mx", "Mexicanas", { with_origin_country: "MX", "vote_count.gte": "30" }]];
 export async function descubrir(g: string, pag: number) {
   const x = GENEROS.find(y => y[0] === g)?.[2] ?? {}, r = await pedir("discover/movie", { sort_by: "popularity.desc", "vote_count.gte": 400, include_adult: "false", ...x, page: pag });
-  return { pelis: ((r.results ?? []) as any[]).map(aPeli).filter(m => m.p), hay: pag < (r.total_pages ?? 1) };
+  return { pelis: ((r.results ?? []) as any[]).filter(m => !m.softcore && !m.adult).map(aPeli).filter(m => m.p), hay: pag < (r.total_pages ?? 1) };
 }
 export async function detalle(id: number) {
   const r = await pedir(`movie/${id}`); return { min: r.runtime as number, generos: ((r.genres ?? []) as any[]).map(g => g.name as string), texto: (r.overview as string) || "" };
