@@ -28,7 +28,7 @@ function volar(p: string, a: Element | null | undefined) {
 }
 export default function Match() {
   const yo = useYo(), { mio, suyo, mias, votar: guardar, olvidar, cargando } = useCorazones(), pc = usePC(), notas = useCol<{ movieId: number; userId: string }>("artifacts/nadiapp-b44ae/public/data/community_ratings").valor;
-  const [g, setG] = useState(""), [mazo, setMazo] = useState<Peli[]>([]), [mal, setMal] = useState(false), [fin, setFin] = useState(false), [match, setMatch] = useState<Peli | null>(null), [ult, setUlt] = useState<{ m: Peli; match: boolean } | null>(null), [lista, setLista] = useState(false), pag = useRef(0), pidiendo = useRef(false), vistos = useRef(new Set<number>());
+  const [g, setG] = useState(""), [mazo, setMazo] = useState<Peli[]>([]), [mal, setMal] = useState(false), [fin, setFin] = useState(false), [match, setMatch] = useState<Peli | null>(null), [ult, setUlt] = useState<Peli | null>(null), [lista, setLista] = useState(false), pag = useRef(0), pidiendo = useRef(false), vistos = useRef(new Set<number>());
   const datos = useRef({ mio, suyo, notas }); datos.current = { mio, suyo, notas };
   const listo = !cargando && notas !== undefined;
   const pedir = useCallback(async (gen: string) => {
@@ -45,11 +45,11 @@ export default function Match() {
   useEffect(() => { if (listo && mazo.length && mazo.length < 5 && !fin) pedir(g); }, [mazo.length]); // eslint-disable-line
 
   function votar(m: Peli, si: boolean) {
-    const [p, coinciden] = guardar(m, si); intentar(p); setMazo(v => v.filter(x => x.id !== m.id)); setUlt({ m, match: coinciden }); toque(si ? [10, 30, 12] : 6);
+    const [p, coinciden] = guardar(m, si); intentar(p); setMazo(v => v.filter(x => x.id !== m.id)); setUlt(m); toque(si ? [10, 30, 12] : 6);
     if (coinciden) { setMatch(m); setTimeout(() => fiesta(10), 250); }
     else if (si) { volar(m.p, document.querySelector(pc === "grande" ? ".coinciden ul, .coinciden p" : ".juntos")); if (!yaDijo && pc !== "grande") { yaDijo = true; avisar("Se guardó en tus corazones", { texto: "Ver", hacer: () => (rutaActual() === "match" ? setLista(true) : ir("pelis")) }); } }
   }
-  function deshacer() { if (!ult) return; const { m, match } = ult; setUlt(null); setMazo(v => [m, ...v]); intentar(olvidar(m.id, match)); }
+  function deshacer() { if (!ult) return; const m = ult; setUlt(null); setMazo(v => [m, ...v]); intentar(olvidar(m.id)); }
   const arriba = mazo.slice(0, 3), voto = (n: 1 | -1) => document.dispatchEvent(new CustomEvent("voto", { detail: n }));
   useTeclas(k => { if (match) { if (k === "Escape" || k === "Enter") setMatch(null); return; } if (k === "ArrowRight") voto(1); else if (k === "ArrowLeft") voto(-1); else if (k === "Backspace") deshacer(); });
   return (

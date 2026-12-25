@@ -25,15 +25,15 @@ const PUB = "artifacts/nadiapp-b44ae/public/data/community_ratings", PRI = () =>
 const Estrella = ({ si }: { si: boolean }) => <svg viewBox="0 0 24 24" className={si ? "si" : ""} aria-hidden="true"><path d="M12 2.600l2.850 5.900 6.500.900-4.700 4.500 1.150 6.450L12 17.250l-5.800 3.100 1.150-6.450-4.700-4.500 6.500-.9Z" /></svg>;
 
 export default function Pelis() {
-  const yo = useYo(), { valor, cargando } = useCol<Nota>(PUB), ver = useCol<PorVer>(COLA).valor ?? [], { mio, suyo, mias, cargando: cargaMt } = useCorazones();
+  const yo = useYo(), { valor, cargando } = useCol<Nota>(PUB), { mio, suyo, mias, porVer, cargando: cargaMt } = useCorazones();
   const [q, setQ] = useState(""), [res, setRes] = useState<Peli[] | null | "mal">(null), [abre, setAbre] = useState<Peli | null>(null), [ult, setUlt] = useState<Peli | null>(null), [de, setDe] = useState("ambos"), tira = useRef<HTMLDivElement>(null), tira2 = useRef<HTMLDivElement>(null), [moda, setModa] = useState<Peli[]>([]);
-  useEffect(marcarMatch, [ver.length]); // ya vio en cuáles coincidieron
+  useEffect(marcarMatch, [porVer.length]); // ya vio en cuáles coincidieron
   useEffect(() => { if (abre) setUlt(abre); }, [abre]);
   useEffect(() => { const t = q.trim(); if (t.length < 2) { setRes(null); return; } let v = true; const k = setTimeout(() => buscarPelis(t).then(r => v && setRes(r), () => v && setRes("mal")), 350); return () => { v = false; clearTimeout(k); }; }, [q]);
   const nombre = (n: Nota) => (/luis/i.test(n.username) ? "Luis" : /nadia/i.test(n.username) ? "Nadia" : n.username);
   const vistas = useMemo(() => { const m = new Map<number, { m: Peli; n: Record<string, Nota>; ts: number }>(); (valor ?? []).forEach(n => { const x = m.get(n.movieId) ?? { m: { id: n.movieId, t: n.title, p: n.posterUrl, y: n.year }, n: {}, ts: 0 }; x.n[nombre(n)] = n; x.ts = Math.max(x.ts, n.timestamp ?? 0); m.set(n.movieId, x); }); return [...m.values()].sort((a, b) => b.ts - a.ts); }, [valor]);
-  const juntos = vistas.filter(v => v.n.Nadia && v.n.Luis), igual = juntos.filter(v => Math.abs(v.n.Nadia.rating - v.n.Luis.rating) <= 1).length, l = de === "ambos" ? vistas : vistas.filter(v => v.n[de]), cola = [...ver].sort((a, b) => b.creado - a.creado);
-  const faltan = useMemo(() => Object.keys(suyo?.si ?? {}).filter(k => !mio?.si?.[k] && !mio?.no?.[k]).length, [mio, suyo]), solas = mias.filter(m => !ver.some(x => +x.id === m.id));
+  const juntos = vistas.filter(v => v.n.Nadia && v.n.Luis), igual = juntos.filter(v => Math.abs(v.n.Nadia.rating - v.n.Luis.rating) <= 1).length, l = de === "ambos" ? vistas : vistas.filter(v => v.n[de]), yaVi = (id: number) => vistas.some(v => v.m.id === id && v.n[yo.nombre]), cola = porVer.filter(m => m.por !== "match" || !yaVi(+m.id));
+  const faltan = useMemo(() => Object.keys(suyo?.si ?? {}).filter(k => !mio?.si?.[k] && !mio?.no?.[k]).length, [mio, suyo]), solas = mias.filter(m => !m.juntos && !porVer.some(x => +x.id === m.id) && !yaVi(m.id));
   const mano = [...new Map([...cola.map(m => ({ ...m, id: +m.id })), ...mias, ...vistas.map(v => v.m)].filter(m => m.p).map(m => [m.id, m])).values()].slice(0, 3), pocas = !cargando && !cargaMt && mano.length < 3;
   useEffect(() => { if (pocas) descubrir("", 1).then(r => setModa(r.pelis.slice(0, 3)), () => {}); }, [pocas]);
   return (
@@ -59,18 +59,18 @@ export default function Pelis() {
 }
 
 function UnaPeli({ m, notas, listo }: { m: Peli; notas: Record<string, Nota>; listo: () => void }) {
-  const yo = useYo(), mia = notas[yo.nombre], suya = notas[yo.otro], [r, setR] = useState(mia?.rating ?? 0), [t, setT] = useState(mia?.review ?? ""), [d, setD] = useState<Awaited<ReturnType<typeof detalle>> | null>(null), [va, setVa] = useState(false), cola = useDoc<PorVer>(`${COLA}/${m.id}`).valor, { mio, votar, olvidar } = useCorazones(), late = !!mio?.si?.[m.id];
+  const yo = useYo(), mia = notas[yo.nombre], suya = notas[yo.otro], [r, setR] = useState(mia?.rating ?? 0), [t, setT] = useState(mia?.review ?? ""), [d, setD] = useState<Awaited<ReturnType<typeof detalle>> | null>(null), [va, setVa] = useState(false), cola = useDoc<PorVer>(`${COLA}/${m.id}`).valor, { mio, porVer, votar, olvidar } = useCorazones(), late = !!mio?.si?.[m.id], enFila = porVer.some(x => x.id === String(m.id));
   const corazon = (e: React.MouseEvent) => { toque(8); if (late) { intentar(olvidar(m.id), "Se quitó de tus corazones"); return; } const [p, juntos] = votar(m, true); chispasEn(e.currentTarget as HTMLElement, { cuantas: 10 }); if (juntos) fiesta(8); intentar(p, juntos ? `A ${yo.otro} también le late. Ya está en “Por ver”` : "Se guardó en tus corazones"); };
   useEffect(() => { let v = true; detalle(m.id).then(x => v && setD(x), () => {}); return () => { v = false; }; }, [m.id]);
   async function guardar() {
     setVa(true); let bien = false; const x = { movieId: m.id, title: m.t, posterUrl: m.p.replace("/w342/", "/w200/"), year: m.y, rating: r, review: t.trim(), timestamp: Date.now() };
-    await intentar(Promise.all([poner(`${PRI()}/${m.id}`, x, false), poner(`${PUB}/${m.id}_${yo.uid}`, { ...x, userId: yo.uid, username: yo.nombre }, false), ...(cola ? [quitar(`${COLA}/${m.id}`)] : [])]).then(() => { bien = true; }), "Guardado"); setVa(false); if (bien) listo();
+    await intentar(Promise.all([poner(`${PRI()}/${m.id}`, x, false), poner(`${PUB}/${m.id}_${yo.uid}`, { ...x, userId: yo.uid, username: yo.nombre }, false), ...(cola ? [quitar(`${COLA}/${m.id}`)] : []), ...(late ? [olvidar(m.id)] : [])]).then(() => { bien = true; }), "Guardado"); setVa(false); if (bien) listo();
   }
   const borrar = () => { intentar(Promise.all([quitar(`${PRI()}/${m.id}`), quitar(`${PUB}/${m.id}_${yo.uid}`)]), "Se quitó tu calificación"); listo(); };
-  const guardarla = () => { toque(8); if (cola) intentar(quitar(`${COLA}/${m.id}`), "Ya no está en la lista"); else intentar(poner(`${COLA}/${m.id}`, { t: m.t, p: m.p, y: m.y, por: yo.nombre, creado: Date.now() }), "Guardada para verla juntos"); };
+  const guardarla = () => { toque(8); if (enFila) intentar(Promise.all([cola && quitar(`${COLA}/${m.id}`), late && olvidar(m.id)]), "Ya no está en la lista"); else intentar(poner(`${COLA}/${m.id}`, { t: m.t, p: m.p, y: m.y, por: yo.nombre, creado: Date.now() }), "Guardada para verla juntos"); };
   return (
     <div className="una-peli">
-      <div className="arriba-p"><div className="p-img"><Poster m={m} /></div><div><p className="tenue">{[m.y, d && duracion(d.min)].filter(Boolean).join(", ")}</p><p>{d?.generos.slice(0, 3).join(", ")}</p><button type="button" className="boton suave chiquito" aria-pressed={!!cola} onClick={guardarla}>{cola ? <Check /> : <BookmarkPlus />}{cola ? "Por ver" : "Para verla luego"}</button><button type="button" className="boton suave chiquito me-late" aria-pressed={late} onClick={corazon}><Corazon lleno={late} />{late ? "En tus corazones" : "Me late"}</button></div></div>
+      <div className="arriba-p"><div className="p-img"><Poster m={m} /></div><div><p className="tenue">{[m.y, d && duracion(d.min)].filter(Boolean).join(", ")}</p><p>{d?.generos.slice(0, 3).join(", ")}</p><button type="button" className="boton suave chiquito" aria-pressed={enFila} onClick={guardarla}>{enFila ? <Check /> : <BookmarkPlus />}{enFila ? "Por ver" : "Para verla luego"}</button><button type="button" className="boton suave chiquito me-late" aria-pressed={late} onClick={corazon}><Corazon lleno={late} />{late ? "En tus corazones" : "Me late"}</button></div></div>
       {(m.r || d?.texto) && <p className="sinopsis">{m.r || d?.texto}</p>}
       {suya && <div className="su-nota"><Quien n={yo.otro} /><div><span className="estrellitas chicas" aria-label={`${suya.rating} de 5`}>{[1, 2, 3, 4, 5].map(i => <Estrella key={i} si={i <= suya.rating} />)}</span>{suya.review && <p>“{suya.review}”</p>}</div></div>}
       <h3>{mia ? "Lo que opinaste" : "¿Ya la viste? ¿Qué te pareció?"}</h3>
