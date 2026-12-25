@@ -3,24 +3,32 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, useTransform } from "motion/react";
 import { ChevronLeft, Undo2, X } from "lucide-react";
-import { nada, NUESTRO, poner, useCol } from "@/nube";
+import { useCol } from "@/nube";
 import { useYo } from "@/nube/sesion";
-import { atras, ir } from "@/ruta";
+import { atras, ir, rutaActual } from "@/ruta";
 import { Cargando, Corazon, Quien } from "@/piezas/comunes";
-import { intentar } from "@/piezas/avisos";
+import { Hoja } from "@/piezas/Hoja";
+import { avisar, intentar } from "@/piezas/avisos";
 import { fiesta } from "@/piezas/chispas";
 import { revolver } from "@/util/azar";
-import { toque } from "@/util/toque";
+import { sinMovimiento, toque } from "@/util/toque";
 import { usePC, useTeclas } from "@/util/pc";
-import { Poster } from "./Pelis";
+import { useCorazones } from "./corazones";
+import { Corazones } from "./Corazones";
+import { Poster } from "./Poster";
 import { descubrir, detalle, duracion, GENEROS, type Peli } from "./tmdb";
 import "./pelis.css";
 
-interface Voto { id: string; si?: Record<string, { t: string; p: string; y: string }>; no?: Record<string, number | true> }
+let yaDijo = false; // la primera vez de cada visita se dice dónde quedó guardada
+/** El póster vuela hasta donde se guarda */
+function volar(p: string, a: Element | null | undefined) {
+  const de = document.querySelector(".mazo")?.getBoundingClientRect(), q = a?.getBoundingClientRect(); if (!p || !de || !q || sinMovimiento()) return;
+  const e = document.createElement("img"), x = de.left + de.width / 2, y = de.top + de.height / 2; e.src = p; e.alt = ""; e.className = "vuela-p"; e.style.left = `${x}px`; e.style.top = `${y}px`; document.body.append(e);
+  e.animate([{ transform: "translate(-50%, -50%) scale(1.250) rotate(7deg)", opacity: 0 }, { transform: "translate(-50%, -50%) scale(1) rotate(-3deg)", opacity: 1, offset: .22 }, { transform: `translate(-50%, -50%) translate(${q.left + q.width / 2 - x}px, ${q.top + Math.min(q.height, 90) / 2 - y}px) scale(.200) rotate(12deg)`, opacity: .85 }], { duration: 640, easing: "cubic-bezier(.45, 0, .25, 1)" }).finished.catch(() => {}).finally(() => e.remove());
+}
 export default function Match() {
-  const yo = useYo(), { valor, cargando } = useCol<Voto>(`${NUESTRO}/pelis_match`), notas = useCol<{ movieId: number; userId: string }>("artifacts/nadiapp-b44ae/public/data/community_ratings").valor;
-  const [g, setG] = useState(""), [mazo, setMazo] = useState<Peli[]>([]), [mal, setMal] = useState(false), [fin, setFin] = useState(false), [match, setMatch] = useState<Peli | null>(null), [ult, setUlt] = useState<Peli | null>(null), pag = useRef(0), pidiendo = useRef(false), vistos = useRef(new Set<number>());
-  const mio = valor?.find(v => v.id === yo.nombre), suyo = valor?.find(v => v.id === yo.otro), juntos = Object.keys(mio?.si ?? {}).filter(k => suyo?.si?.[k]);
+  const yo = useYo(), { mio, suyo, mias, votar: guardar, olvidar, cargando } = useCorazones(), pc = usePC(), notas = useCol<{ movieId: number; userId: string }>("artifacts/nadiapp-b44ae/public/data/community_ratings").valor;
+  const [g, setG] = useState(""), [mazo, setMazo] = useState<Peli[]>([]), [mal, setMal] = useState(false), [fin, setFin] = useState(false), [match, setMatch] = useState<Peli | null>(null), [ult, setUlt] = useState<{ m: Peli; match: boolean } | null>(null), [lista, setLista] = useState(false), pag = useRef(0), pidiendo = useRef(false), vistos = useRef(new Set<number>());
   const datos = useRef({ mio, suyo, notas }); datos.current = { mio, suyo, notas };
   const listo = !cargando && notas !== undefined;
   const pedir = useCallback(async (gen: string) => {
@@ -37,23 +45,24 @@ export default function Match() {
   useEffect(() => { if (listo && mazo.length && mazo.length < 5 && !fin) pedir(g); }, [mazo.length]); // eslint-disable-line
 
   function votar(m: Peli, si: boolean) {
-    setMazo(v => v.filter(x => x.id !== m.id)); setUlt(m); toque(si ? [10, 30, 12] : 6);
-    const d = { t: m.t, p: m.p, y: m.y }; intentar(poner(`${NUESTRO}/pelis_match/${yo.nombre}`, si ? { si: { [m.id]: d } } : { no: { [m.id]: Date.now() } }));
-    if (si && suyo?.si?.[m.id]) { setMatch(m); setTimeout(() => fiesta(10), 250); intentar(poner(`${NUESTRO}/pelis_ver/${m.id}`, { ...d, por: "match", creado: Date.now() })); }
+    const [p, coinciden] = guardar(m, si); intentar(p); setMazo(v => v.filter(x => x.id !== m.id)); setUlt({ m, match: coinciden }); toque(si ? [10, 30, 12] : 6);
+    if (coinciden) { setMatch(m); setTimeout(() => fiesta(10), 250); }
+    else if (si) { volar(m.p, document.querySelector(pc === "grande" ? ".coinciden ul, .coinciden p" : ".juntos")); if (!yaDijo && pc !== "grande") { yaDijo = true; avisar("Se guardó en tus corazones", { texto: "Ver", hacer: () => (rutaActual() === "match" ? setLista(true) : ir("pelis")) }); } }
   }
-  function deshacer() { if (!ult) return; const m = ult; setUlt(null); setMazo(v => [m, ...v]); intentar(poner(`${NUESTRO}/pelis_match/${yo.nombre}`, { si: { [m.id]: nada() }, no: { [m.id]: nada() } })); }
-  const arriba = mazo.slice(0, 3), pc = usePC(), voto = (n: 1 | -1) => document.dispatchEvent(new CustomEvent("voto", { detail: n }));
+  function deshacer() { if (!ult) return; const { m, match } = ult; setUlt(null); setMazo(v => [m, ...v]); intentar(olvidar(m.id, match)); }
+  const arriba = mazo.slice(0, 3), voto = (n: 1 | -1) => document.dispatchEvent(new CustomEvent("voto", { detail: n }));
   useTeclas(k => { if (match) { if (k === "Escape" || k === "Enter") setMatch(null); return; } if (k === "ArrowRight") voto(1); else if (k === "ArrowLeft") voto(-1); else if (k === "Backspace") deshacer(); });
   return (
     <main className="match">
-      <header><button type="button" className="redondo" onClick={() => atras("pelis")} aria-label="Regresar"><ChevronLeft strokeWidth={2.4} /></button><h1>¿Qué vemos hoy?</h1><button type="button" className="juntos" onClick={() => ir("pelis")} aria-label={`${juntos.length} coincidencias`}><Corazon />{juntos.length}</button></header>
+      <header><button type="button" className="redondo" onClick={() => atras("pelis")} aria-label="Regresar"><ChevronLeft strokeWidth={2.4} /></button><h1>¿Qué vemos hoy?</h1><button type="button" className="juntos" onClick={() => setLista(true)} aria-label={`Tus corazones: ${mias.length}`}><Corazon /><b key={mias.length}>{mias.length}</b></button></header>
       <div className="fichas corre">{GENEROS.map(([k, n]) => <button key={k} type="button" className="ficha" aria-pressed={g === k} onClick={() => setG(k)}>{n}</button>)}</div>
       <div className="mazo">
         {!listo || (!mazo.length && !mal && !fin) ? <Cargando /> : mal && !mazo.length ? <div className="vacio"><p>No se pudieron traer las películas. Revisa tu internet.</p><button type="button" className="boton suave" onClick={() => pedir(g)}>Reintentar</button></div> : fin && !mazo.length ? <div className="vacio"><p>Ya viste todas las de este tipo. Prueba con otro.</p></div>
           : <AnimatePresence>{arriba.map((m, i) => <Carta key={m.id} m={m} i={i} votar={votar} />).reverse()}</AnimatePresence>}
       </div>
       <div className="botones-m"><button type="button" className="no" disabled={!mazo.length} onClick={() => document.dispatchEvent(new CustomEvent("voto", { detail: -1 }))} aria-label="No"><X strokeWidth={2.8} /></button><button type="button" className="otra-vez" disabled={!ult} onClick={deshacer} aria-label="Regresar la última"><Undo2 /></button><button type="button" className="si" disabled={!mazo.length} onClick={() => document.dispatchEvent(new CustomEvent("voto", { detail: 1 }))} aria-label="Sí"><Corazon /></button></div>
-      {pc === "grande" && <aside className="coinciden"><h2>{juntos.length ? "En las que coinciden" : "Todavía no coinciden"}</h2>{juntos.length ? <ul>{juntos.map(k => { const m = mio!.si![k]; return <li key={k}><Poster m={m} /><span><b>{m.t}</b><small>{m.y}</small></span></li>; })}</ul> : <p className="tenue">Cuando a los dos les guste la misma, aparece aquí y en “Por ver”.</p>}<p className="tenue chico">También con el teclado: ← es no y → es sí.</p></aside>}
+      {pc === "grande" ? <aside className="coinciden"><h2>Tus corazones{mias.length > 0 && <small>{mias.length}</small>}</h2><Corazones /><p className="tenue chico">También con el teclado: ← es no y → es sí.</p></aside>
+        : <Hoja abierta={lista} cerrar={() => setLista(false)} titulo="Tus corazones"><Corazones /></Hoja>}
       <AnimatePresence>{match && (
         <motion.div className="es-match" role="dialog" aria-modal="true" aria-label="Coincidieron" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
           <motion.div className="m-poster" initial={{ scale: .5, rotate: -14 }} animate={{ scale: 1, rotate: -3 }} transition={{ type: "spring", damping: 12, stiffness: 160 }}><Poster m={match} /></motion.div>

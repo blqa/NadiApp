@@ -9,3 +9,4 @@
 .pin .con-foto img { width: 100%; height: 100%; object-fit: cover; transform: rotate(45deg) scale(1.42); }
 .pin i { position: absolute; right: -4px; top: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--jacaranda); color: var(--sobre-color); font: 700 12px/20px var(--letra); text-align: center; }
 .pin.elegido { z-index: 900 !important; } .pin.elegido svg, .pin.elegido .con-foto { box-shadow: 0 0 0 4px var(--cempa-vivo); } .pin.elegido svg { box-shadow: none; }
+.leaflet-container img.leaflet-tile { width: 256.700px !important; height: 256.700px !important; } /* sin rayitas entre cuadros cuando la pantalla no mide números cerrados */

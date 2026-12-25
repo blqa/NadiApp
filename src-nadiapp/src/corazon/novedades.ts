@@ -17,7 +17,10 @@ let version = 0; const oyentes = new Set<() => void>();
 const cambio = () => { version++; oyentes.forEach(f => f()); };
 const useVersion = () => useSyncExternalStore(f => { oyentes.add(f); return () => oyentes.delete(f); }, () => version);
 const leer = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
-const VISTO = "nyl-buzon-visto", LEIDAS = "nadiapp-cartas-leidas";
+const VISTO = "nyl-buzon-visto", LEIDAS = "nadiapp-cartas-leidas", MATCH = "nadiapp-match-visto";
+interface EnFila { t: string; por?: string; quien?: string; creado: number }
+const useFila = () => useCol<EnFila>(`${NUESTRO}/pelis_ver`);
+export const marcarMatch = () => { try { localStorage.setItem(MATCH, String(Date.now())); } catch { /* nada */ } cambio(); };
 export const buzonVisto = () => Number(leer(VISTO)) || 0;
 export const marcarBuzon = () => { try { localStorage.setItem(VISTO, String(Date.now())); } catch { /* nada */ } cambio(); };
 export const leidas = (): string[] => { try { return JSON.parse(leer(LEIDAS) ?? "[]"); } catch { return []; } };
@@ -26,18 +29,25 @@ export const msDe = (t: any): number => (typeof t === "number" ? t : t?.toMillis
 export const sePuedeAbrir = (c: Carta) => !c.abre || c.abre <= idDia();
 
 export function useNovedades() {
-  const yo = useYo(), notas = useNotas().valor, cartas = useCartas().valor; useVersion();
-  const v = buzonVisto(), l = leidas();
+  const yo = useYo(), notas = useNotas().valor, cartas = useCartas().valor, fila = useFila().valor; useVersion();
+  const v = buzonVisto(), l = leidas(), vm = Number(leer(MATCH)) || 0;
   return {
     buzon: !!notas?.some(n => n.uid !== yo.uid && msDe(n.creado) > v),
     cartas: !!cartas?.some(c => c.de !== yo.nombre && sePuedeAbrir(c) && !l.includes(c.id)),
+    pelis: !!fila?.some(m => m.por === "match" && m.quien && m.quien !== yo.nombre && m.creado > vm),
     hoy: false,
   };
 }
 /** Avisa en vivo si llega algo con la app abierta */
 export function useEnVivo() {
   const yo = useYo(), pienso = useCol<{ nombre?: string; n?: number; fuerza?: number }>("pienso").valor, notas = useNotas().valor;
-  const antes = useRef<number | null>(null), nota = useRef<string | null>(null);
+  const antes = useRef<number | null>(null), nota = useRef<string | null>(null), fila = useFila().valor, enFila = useRef<Set<string> | null>(null);
+  useEffect(() => {
+    if (!fila) return;
+    const n = enFila.current && fila.find(m => !enFila.current!.has(m.id) && m.por === "match" && m.quien === yo.otro && m.creado > Date.now() - 60e3);
+    if (n) avisar(`A ${yo.otro} también le late ${n.t}`, { texto: "Ver", hacer: () => ir("pelis") });
+    enFila.current = new Set(fila.map(m => m.id));
+  }, [fila, yo.otro]);
   useEffect(() => {
     const o = pienso?.find(p => p.id !== yo.uid); if (!pienso) return;
     const n = o?.n ?? 0;

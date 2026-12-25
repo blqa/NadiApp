@@ -39,7 +39,7 @@ export function Barra({ tab }: { tab: string }) {
         <T id="nosotros" nombre="Nosotros" punto={nuevo.cartas}><Nosotros on={tab === "nosotros"} /></T>
         <button ref={b} type="button" className="corazon" aria-label={`Mandarle algo a ${yo.otro}`} onClick={() => { toque(10); setMandar(true); }}><Corazon />{nuevo.buzon && <i className="punto" style={{ top: 2, left: "auto", right: 2 }} aria-label="Hay notas nuevas" />}</button>
         <T id="jugar" nombre="Jugar"><Jugar on={tab === "jugar"} /></T>
-        <T id="yo" nombre={yo.nombre}><Quien n={yo.nombre} tam="1.72rem" /></T>
+        <T id="yo" nombre={yo.nombre} punto={nuevo.pelis}><Quien n={yo.nombre} tam="1.72rem" /></T>
       </nav>
       <Mandar abierta={mandar} cerrar={() => setMandar(false)} />
     </>

@@ -1,0 +1,1 @@
+export const Poster = ({ m }: { m: { t: string; p: string } }) => (m.p && !m.p.includes("placehold.co") ? <img src={m.p.replace("/w200/", "/w342/")} alt="" loading="lazy" draggable={false} onError={e => e.currentTarget.classList.add("rota")} /> : <span className="sin-poster">{m.t}</span>);

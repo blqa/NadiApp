@@ -22,7 +22,7 @@ export function Menu({ ruta }: { ruta: string }) {
     { id: "yo", n: "Tu cuarto", i: () => <Quien n={yo.nombre} tam="1.700rem" />, subs: [...(yo.esLuis ? [] : [["luna", "LuNad"] as [string, string]]), ["nadinero", "NaDinero"], ["diario", "Diario"], ["pelis", "Películas"], ["deseos", "Deseos"], ["ajustes", "Ajustes"]] },
   ];
   const abierto = G.find(g => g.id === n || g.subs.some(s => s[0] === n))?.id ?? "hoy";
-  const punto: Record<string, boolean> = { buzon: nuevo.buzon, cartas: nuevo.cartas };
+  const punto: Record<string, boolean> = { buzon: nuevo.buzon, cartas: nuevo.cartas, pelis: nuevo.pelis };
   const va = (r: string) => ir(r, { paso: "tab" });
   return (
     <>
