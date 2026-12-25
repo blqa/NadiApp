@@ -36,6 +36,11 @@
 .mirador .saluda { z-index: 6; left: var(--lado); right: var(--lado); top: calc(var(--seguro-arriba) + 1.15rem); pointer-events: none; text-shadow: 0 1px 18px color-mix(in srgb, var(--s-c1) 70%, transparent); transition: opacity .3s; }
 .mirador .saluda h1 { font-size: clamp(2.6rem, 12.4vw, 3.3rem); line-height: .96; max-width: 8.5em; }
 .mirador .saluda p { margin-top: .6rem; max-width: 23ch; font-size: 1.05rem; line-height: 1.36; font-weight: 520; text-wrap: pretty; }
+/* Ventana ancha y bajita (una laptop, el teléfono acostado): un solo renglón, para no caer sobre los volcanes */
+@media (min-width: 28rem) and (max-height: 46rem) {
+  .mirador .saluda h1 { max-width: none; font-size: clamp(2.2rem, 9.200vw, 2.750rem); white-space: nowrap; }
+  .mirador .saluda p { max-width: 19.500rem; margin-top: .45rem; }
+}
 .mirador.moviendo .saluda { opacity: 0; }
 .mirador .hora { z-index: 7; left: 50%; top: calc(var(--seguro-arriba) + 1.1rem); transform: translateX(-50%); font-family: var(--rotulo); font-weight: 600; font-size: 2rem; opacity: 0; transition: opacity .25s; pointer-events: none; white-space: nowrap; text-shadow: 0 2px 20px #0004; }
 .mirador.moviendo .hora { opacity: 1; }

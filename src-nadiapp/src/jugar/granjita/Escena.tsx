@@ -30,7 +30,7 @@ export function Escena({ mundo, ocupadas, pendientesCofre, abrir, tocar }: { mun
       <div className="g-cielo" aria-hidden="true" style={{ background: `linear-gradient(${p.c1}, ${p.c2} 45%, ${p.c3} 80%)` }}>
         <svg viewBox="0 0 390 260" preserveAspectRatio="xMidYMax slice">
           {noche && luciernagas.map((l, i) => <circle key={i} cx={l.x * 3.9} cy={l.y * 1.1} r={1 + (i % 3) * .3} fill="#fff" opacity=".8" />)}
-          <circle cx={noche ? 70 : 318} cy={noche ? 66 : 74} r={noche ? 17 : 21} fill={noche ? "#fff6d8" : "#ffe08a"} />
+          <circle cx="339" cy="134" r={noche ? 15 : 17} fill={noche ? "#fff6d8" : "#ffe08a"} />
           <path d="M170 214C214 190 236 150 254 118L286 116C304 150 340 190 400 210V260H170Z" fill={p.popo} /><path d="M254 118L286 116L296 136L286 131L279 142L271 131L262 143L255 131L246 134Z" fill={p.nieve} />
           <path d="M-10 214C10 190 30 176 50 178C70 160 92 158 112 172C140 172 170 196 220 214V260H-10Z" fill={p.monte} /><path d="M50 178C70 160 92 158 112 172L102 176L94 171L86 181L76 173L66 183Z" fill={p.nieve} />
           <path d="M-10 214Q90 176 190 204T400 192V262H-10Z" className="g-loma-1" /><path d="M-10 236Q110 208 230 228T400 218V262H-10Z" className="g-loma-2" />

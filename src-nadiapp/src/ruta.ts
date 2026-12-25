@@ -22,9 +22,23 @@ history.replaceState({ i: indice }, "");
 export const useRuta = () => useSyncExternalStore(f => { oyentes.add(f); return () => oyentes.delete(f); }, () => actual);
 export const rutaActual = () => actual;
 
-function pintar(paso: Paso, fn: () => void) {
+/** Se acomoda a la altura  y . Si la pantalla todavía está creciendo la va alcanzando,
+    a menos que la persona ya esté moviendo algo. */
+let dejar = () => {};
+function acomodar(y: number) {
+  dejar(); scrollTo(0, y);
+  if (Math.abs(scrollY - y) < 2) return;
+  const fin = Date.now() + 1500; let cuadro = 0;
+  const paso = () => { scrollTo(0, y); if (Math.abs(scrollY - y) < 2 || Date.now() > fin) dejar(); else cuadro = requestAnimationFrame(paso); };
+  const evs = ["touchstart", "wheel", "keydown", "pointerdown"] as const;
+  dejar = () => { cancelAnimationFrame(cuadro); evs.forEach(e => removeEventListener(e, dejar)); dejar = () => {}; };
+  evs.forEach(e => addEventListener(e, dejar, { passive: true }));
+  cuadro = requestAnimationFrame(paso);
+}
+/* La altura se cambia junto con la pantalla: antes sería sobre la anterior, que puede ser más corta */
+function pintar(paso: Paso, fn: () => void, y?: number) {
   const raiz = document.documentElement, doc = document as any;
-  const todo = () => flushSync(() => { fn(); oyentes.forEach(f => f()); });
+  const todo = () => { flushSync(() => { fn(); oyentes.forEach(f => f()); }); if (y != null) acomodar(y); };
   if (paso === "nada" || !doc.startViewTransition || document.hidden || sinMovimiento()) return todo();
   raiz.dataset.paso = paso;
   const t = doc.startViewTransition(todo);
@@ -61,8 +75,7 @@ export async function ir(ruta: string, op: { paso?: Paso; reemplazar?: boolean }
   await lista(ruta);
   if (op.reemplazar) history.replaceState({ i: indice }, "", "#/" + ruta);
   else { indice++; history.pushState({ i: indice }, "", "#/" + ruta); }
-  pintar(op.paso ?? "adelante", () => { actual = ruta; });
-  scrollTo(0, 0);
+  pintar(op.paso ?? "adelante", () => { actual = ruta; }, 0);
 }
 /** Regresa a donde estaba; si no había nada antes, va a  casa  */
 export function atras(casa = "hoy") {
@@ -74,7 +87,8 @@ let orilla = 0; // el gesto de regresar del iPhone ya trae su propia animación
 addEventListener("touchstart", e => { const x = e.touches[0]?.clientX ?? 99; if (x < 28 || x > innerWidth - 28) orilla = Date.now(); }, { passive: true });
 
 addEventListener("popstate", async e => {
-  const st = (e.state ?? {}) as { i?: number; capa?: number };
+  if (!e.state) { scrolls.delete(indice + 1); history.replaceState({ i: indice + 1 }, ""); } // dirección escrita a mano o un enlace normal: empieza arriba
+  const st = (e.state ?? { i: indice + 1 }) as { i?: number; capa?: number };
   const queda = st.capa ?? 0;
   saliendo = false;
   while (capas.length > queda) capas.pop()!.cerrar();
@@ -84,8 +98,7 @@ addEventListener("popstate", async e => {
     scrolls.set(indice, scrollY); indice = i;
     await lista(nueva);
     const propio = (e as any).hasUAVisualTransition || Date.now() - orilla < 1400;
-    pintar(propio ? "nada" : paso, () => { actual = nueva; });
-    scrollTo(0, scrolls.get(i) ?? 0);
+    pintar(propio ? "nada" : paso, () => { actual = nueva; }, scrolls.get(i) ?? 0);
   }
   if (despues) {
     if (capas.length) { saliendo = true; history.go(-capas.length); }

@@ -60,7 +60,7 @@ export default function Deseos({ partes }: { partes: string[] }) {
     </main>
   );
 }
-const Imagen = ({ d, grande }: { d: Deseo; grande?: boolean }) => { const u = segura(d.image); return d.mini || u ? (grande && d.foto ? <FotoNube f={{ id: d.foto, mini: d.mini }} ya /> : <img src={d.mini || u} alt="" loading="lazy" onError={e => e.currentTarget.classList.add("rota")} />) : <DibujoDeseo c={d.category} />; };
+const Imagen = ({ d, grande }: { d: Deseo; grande?: boolean }) => { const u = segura(d.image); return d.mini || u ? (grande && d.foto ? <FotoNube f={{ id: d.foto, mini: d.mini }} ya /> : <img src={d.mini || u} alt="" loading="lazy" onError={e => e.currentTarget.classList.add("rota")} />) : <DibujoDeseo c={d.category} t={d.title} />; };
 
 function Etiqueta({ d, secreto, abrir }: { d: Con<Deseo>; secreto?: string; abrir: () => void }) {
   return (

@@ -33,7 +33,7 @@ export function cuando(t: unknown): string {
   if (n === 0) return `hoy, ${hora}`;
   if (n === 1) return `ayer, ${hora}`;
   if (n < 7) return `el ${DIAS[d.getDay()]}`;
-  return fechaLarga(d);
+  return `el ${fechaLarga(d)}`;
 }
 
 export function faltan(n: number) {
