@@ -40,7 +40,7 @@ export default function Ruleta() {
           <circle r="103" fill="#3a2f63" />{l.ops.map((o, i) => { const c = n % TONOS.length === 1 && i === n - 1 ? 3 : i % TONOS.length, m = ((i + .5) / n) * 360 - 90; return <g key={i}><path d={cuna(i, n, 97)} fill={TONOS[c]} /><text x="91" y="0" textAnchor="end" dominantBaseline="central" fontSize={Math.min(tam, 58 / (Math.min(21, o.length) * .53))} fontWeight="640" fill={CLARO[c]} transform={`rotate(${m})`}>{o.length > 21 ? o.slice(0, 20) + "…" : o}</text></g>; })}
           {Array.from({ length: n }, (_, i) => <circle key={i} r="2.4" cx={100 * Math.cos((i / n) * 2 * Math.PI - Math.PI / 2)} cy={100 * Math.sin((i / n) * 2 * Math.PI - Math.PI / 2)} fill="#ffe7a8" />)}
         </motion.svg>
-        <i ref={aguja as any} className="aguja" /><button type="button" onClick={e => { e.stopPropagation(); }} onPointerDown={e => e.stopPropagation()} onPointerUp={e => { e.stopPropagation(); girar(1.2); }} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") girar(1.2); }} disabled={rueda}>Girar</button>
+        <i ref={aguja as any} className="aguja" /><button type="button" onClick={e => { e.stopPropagation(); girar(1.2); }} onPointerDown={e => e.stopPropagation()} onPointerUp={e => e.stopPropagation()} disabled={rueda}>Girar</button>
       </div>
       <Hoja abierta={edita} cerrar={() => setEdita(false)} titulo="Opciones"><Editar key={l.id} l={l} cambiar={cambiaL} quitar={ls.length > 1 ? () => { const v = ls; guardar(ls.filter(x => x.id !== l.id)); setEdita(false); setCual(ls[0].id); avisar("Ruleta quitada", { texto: "Deshacer", hacer: () => guardar(v) }); } : undefined} /></Hoja>
     </main>

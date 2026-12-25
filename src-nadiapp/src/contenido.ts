@@ -52,7 +52,9 @@ export function foto(url: string, tam: "l" | "h" = "l") {
 /* Si la versión chica no carga, se pone la foto original antes de darla por perdida */
 const originales = new Map<string, string>();
 document.addEventListener("error", e => {
-  const i = e.target as HTMLImageElement, o = i?.tagName === "IMG" ? originales.get(i.src) : undefined;
-  if (o) { e.stopImmediatePropagation(); i.src = o; }
+  const i = e.target as HTMLImageElement; if (i?.tagName !== "IMG") return;
+  const o = originales.get(i.src);
+  if (o) { e.stopImmediatePropagation(); i.src = o; } else i.classList.add("rota"); // sin internet: que no salga el cuadrito roto
 }, true);
+document.addEventListener("load", e => { const i = e.target as HTMLImageElement; if (i?.tagName === "IMG") i.classList.remove("rota"); }, true);
 export const fotosDe = (h: { foto?: string | string[] }) => (h.foto ? ([] as string[]).concat(h.foto) : []);

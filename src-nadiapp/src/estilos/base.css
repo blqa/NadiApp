@@ -141,6 +141,7 @@ a { color: inherit; }
 
 /* ---------- Página ---------- */
 .pagina { padding: calc(var(--seguro-arriba) + .9rem) var(--lado) calc(var(--barra) + var(--seguro-abajo) + 5.5rem); min-height: 100dvh; }
+img.rota { visibility: hidden; }
 .pagina.sin-barra { padding-bottom: calc(var(--seguro-abajo) + 3rem); }
 .cabeza { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .6rem; margin: 0 0 1.1rem -.45rem; min-height: 2.75rem; }
 .cabeza > .hueco { min-width: 0; }

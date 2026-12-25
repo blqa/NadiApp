@@ -1,5 +1,5 @@
 .historia .fichas { margin-bottom: .6rem; }
-.ano > h2 { position: sticky; top: calc(var(--seguro-arriba) + .5rem); z-index: 3; width: max-content; margin: 1.800rem 0 1.200rem -.2rem; padding: .3rem .95rem .38rem; border-radius: 99px 99px 99px 10px; background: var(--cempa-vivo); color: #3a2400; font-size: 1.350rem; box-shadow: 0 8px 16px -10px #0006; }
+.ano > h2 { position: relative; z-index: 1; width: max-content; margin: 1.800rem 0 1.200rem -.2rem; padding: .3rem .95rem .38rem; border-radius: 99px 99px 99px 10px; background: var(--cempa-vivo); color: #3a2400; font-size: 1.350rem; box-shadow: 0 8px 16px -10px #0006; }
 .hilo { position: relative; padding-left: 2.100rem; }
 .hilo::before { content: ""; position: absolute; left: .72rem; top: .8rem; bottom: -1rem; width: 2px; background: linear-gradient(var(--cempa-vivo), var(--cempa-vivo)); opacity: .5; }
 .momento { position: relative; padding-bottom: 2.700rem; scroll-margin: 6rem; }
