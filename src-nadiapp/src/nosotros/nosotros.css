@@ -28,3 +28,25 @@
 .repisa em { position: absolute; left: 66%; top: 1.150rem; width: 1rem; height: 1rem; border-radius: 50%; background: var(--yo); box-shadow: 0 0 0 4px var(--fondo); }
 .tita-lenta { animation: foco 2.900s ease-in-out infinite; }
 :root[data-tema="noche"] .repisa .objeto svg { filter: brightness(.92); }
+
+/* ---------- En la computadora: el hilo de lado a lado y dos repisas largas ---------- */
+:root[data-pc] {
+  --orilla: calc((100% - (100vw - var(--menu))) / 2);
+  .nosotros-tab .titulo { margin-top: 0; }
+  .marco-tendedero { position: relative; margin: .4rem var(--orilla) 0; }
+  .tendedero { margin: 0; cursor: grab; }
+  .tendedero > div { gap: 1.500rem; min-width: 100%; padding: 1.300rem max(var(--lado), calc((100% - var(--ancho)) / 2)) 2.300rem; }
+  .colgada { width: 10.800rem; padding: .6rem .6rem .75rem; }
+  .colgada img, .colgada.sin::before, .colgada.nueva b { height: 11.400rem; }
+  .colgada:hover { z-index: 3; transform: rotate(0) scale(1.060); transition-duration: .35s; }
+  .a-historia { width: max-content; padding: .1rem 0; }
+  .a-historia:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .16em; }
+  .repisas { gap: 2.200rem; margin-top: 2.300rem; }
+  .repisa { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 1rem; } .repisa button { grid-template-columns: minmax(0, 1fr); }
+  .repisa::before { left: var(--orilla); right: var(--orilla); top: 8.900rem; height: .95rem; }
+  .repisa .objeto { height: 8.950rem; width: 10.400rem; margin-bottom: 1.650rem; }
+  .repisa button:hover .objeto { transform: translateY(-7px) rotate(-2.500deg) scale(1.040); }
+  .repisa button:hover strong { color: var(--yo); }
+  .repisa strong { font-size: 1.400rem; } .repisa small { font-size: .93rem; }
+}
+:root[data-pc="media"] .repisa em { top: 2.900rem; }

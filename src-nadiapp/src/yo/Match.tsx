@@ -11,6 +11,7 @@ import { intentar } from "@/piezas/avisos";
 import { fiesta } from "@/piezas/chispas";
 import { revolver } from "@/util/azar";
 import { toque } from "@/util/toque";
+import { usePC, useTeclas } from "@/util/pc";
 import { Poster } from "./Pelis";
 import { descubrir, detalle, duracion, GENEROS, type Peli } from "./tmdb";
 import "./pelis.css";
@@ -41,7 +42,8 @@ export default function Match() {
     if (si && suyo?.si?.[m.id]) { setMatch(m); setTimeout(() => fiesta(10), 250); intentar(poner(`${NUESTRO}/pelis_ver/${m.id}`, { ...d, por: "match", creado: Date.now() })); }
   }
   function deshacer() { if (!ult) return; const m = ult; setUlt(null); setMazo(v => [m, ...v]); intentar(poner(`${NUESTRO}/pelis_match/${yo.nombre}`, { si: { [m.id]: nada() }, no: { [m.id]: nada() } })); }
-  const arriba = mazo.slice(0, 3);
+  const arriba = mazo.slice(0, 3), pc = usePC(), voto = (n: 1 | -1) => document.dispatchEvent(new CustomEvent("voto", { detail: n }));
+  useTeclas(k => { if (match) { if (k === "Escape" || k === "Enter") setMatch(null); return; } if (k === "ArrowRight") voto(1); else if (k === "ArrowLeft") voto(-1); else if (k === "Backspace") deshacer(); });
   return (
     <main className="match">
       <header><button type="button" className="redondo" onClick={() => atras("pelis")} aria-label="Regresar"><ChevronLeft strokeWidth={2.4} /></button><h1>¿Qué vemos hoy?</h1><button type="button" className="juntos" onClick={() => ir("pelis")} aria-label={`${juntos.length} coincidencias`}><Corazon />{juntos.length}</button></header>
@@ -51,6 +53,7 @@ export default function Match() {
           : <AnimatePresence>{arriba.map((m, i) => <Carta key={m.id} m={m} i={i} votar={votar} />).reverse()}</AnimatePresence>}
       </div>
       <div className="botones-m"><button type="button" className="no" disabled={!mazo.length} onClick={() => document.dispatchEvent(new CustomEvent("voto", { detail: -1 }))} aria-label="No"><X strokeWidth={2.8} /></button><button type="button" className="otra-vez" disabled={!ult} onClick={deshacer} aria-label="Regresar la última"><Undo2 /></button><button type="button" className="si" disabled={!mazo.length} onClick={() => document.dispatchEvent(new CustomEvent("voto", { detail: 1 }))} aria-label="Sí"><Corazon /></button></div>
+      {pc === "grande" && <aside className="coinciden"><h2>{juntos.length ? "En las que coinciden" : "Todavía no coinciden"}</h2>{juntos.length ? <ul>{juntos.map(k => { const m = mio!.si![k]; return <li key={k}><Poster m={m} /><span><b>{m.t}</b><small>{m.y}</small></span></li>; })}</ul> : <p className="tenue">Cuando a los dos les guste la misma, aparece aquí y en “Por ver”.</p>}<p className="tenue chico">También con el teclado: ← es no y → es sí.</p></aside>}
       <AnimatePresence>{match && (
         <motion.div className="es-match" role="dialog" aria-modal="true" aria-label="Coincidieron" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
           <motion.div className="m-poster" initial={{ scale: .5, rotate: -14 }} animate={{ scale: 1, rotate: -3 }} transition={{ type: "spring", damping: 12, stiffness: 160 }}><Poster m={match} /></motion.div>

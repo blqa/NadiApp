@@ -14,3 +14,18 @@
 .adoptar { padding: calc(var(--seguro-arriba) + 5.500rem) var(--lado) calc(var(--barra) + var(--seguro-abajo) + 2.500rem); display: grid; gap: 1.100rem; text-align: center; } .adoptar h1 { font-size: 2.200rem; } .muestra { width: 9.500rem; height: 9.800rem; margin: .4rem auto; }
 .colores-h { display: grid; grid-template-columns: repeat(6, 1fr); } .colores-h button { height: 3rem; display: grid; place-items: center; } .colores-h button::before { content: ""; width: 2.200rem; height: 2.200rem; border-radius: 50%; background: var(--c); transition: transform .2s var(--resorte), box-shadow .2s; } .colores-h [aria-checked="true"]::before { transform: scale(1.12); box-shadow: 0 0 0 3px var(--fondo), 0 0 0 6px var(--tinta); }
 .adoptar .hj-feliz .hj-cuerpo-todo, .muestra .hj-feliz .hj-cuerpo-todo { animation-iteration-count: 1; }
+
+/* ---------- En la computadora: su cuarto a la izquierda y lo demás a la derecha ---------- */
+:root[data-pc="grande"] {
+  .hijitos { height: max(100dvh, 32rem); overflow: clip; }
+  .cuarto:not(.adoptar) { display: grid; grid-template-columns: 1.280fr 1fr; padding: 0; height: 100dvh; min-height: 32rem; }
+  .escena-h { height: 100%; }
+  .el-hijo { width: min(17rem, 40svh); height: auto; aspect-ratio: 105 / 108; bottom: 8.500%; } .el-hijo:hover { filter: brightness(1.030); } .el-hijo .globito { font-size: 1.150rem; }
+  .pelota { width: 4.600rem; height: 4.600rem; right: calc(50% - 16rem); bottom: 6.500%; } .pelota:hover svg { transform: rotate(25deg); } .pelota svg { transition: transform .3s var(--resorte); }
+  .datos-h { align-content: center; gap: 1.150rem; padding: 2rem clamp(2rem, 4vw, 4.500rem); overflow-y: auto; } .nombre-h h1 { font-size: 3.400rem; }
+  .datos-h .comidas button { padding: 1.100rem .3rem .9rem; } .datos-h .comidas svg { width: 3.800rem; height: 3.800rem; }
+  .hijitos .arriba-h { right: auto; padding: 1.600rem 0 0 var(--lado); } .arriba-h .cabeza { position: static; }
+  .adoptar { padding: 4rem var(--lado); width: 100%; } .adoptar > * { width: min(100%, 27rem); margin-inline: auto; } .adoptar .muestra { width: 13rem; height: 13.400rem; }
+}
+:root[data-pc] { .caritas button:hover { background: #fff; } .comidas button:hover { transform: translateY(-4px); } .colores-h button:hover::before { transform: scale(1.080); } }
+:root[data-pc="media"] { .hijitos .cabeza { position: static; } .escena-h { height: 52svh; } .datos-h { max-width: 34rem; margin: 0 auto; } .adoptar > * { width: min(100%, 27rem); margin-inline: auto; } }

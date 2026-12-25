@@ -22,11 +22,13 @@ export default function Pregunta() {
   return (
     <main className="pagina pregunta">
       <Cabeza casa="hoy" />
-      <section className="de-hoy">
-        <small>{mayus(fechaConDia(deId(hoy)))}</small>
-        <h1>{preguntaDe(hoy)}</h1>
-      </section>
-      {cargando ? <Cargando /> : <Par dia={hoy} mia={mia} suya={suya} />}
+      <div className="hoy-y-par">
+        <section className="de-hoy">
+          <small>{mayus(fechaConDia(deId(hoy)))}</small>
+          <h1>{preguntaDe(hoy)}</h1>
+        </section>
+        {cargando ? <Cargando /> : <Par dia={hoy} mia={mia} suya={suya} />}
+      </div>
       {dias.length > 0 && (
         <section className="seccion">
           <h2>Las de antes</h2>

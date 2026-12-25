@@ -19,3 +19,6 @@
 .paseo .dice.izq { left: auto; right: 55%; border-radius: 14px 14px 4px 14px; }
 :root[data-escribiendo] .paseo { opacity: 0; } :root[data-escribiendo] .paseo button { pointer-events: none; }
 
+:root[data-pc] .cuidado .su-cara { width: 11.500rem; height: 11.900rem; }
+:root[data-pc] .paseo { left: 0; transition: opacity .3s; } :root[data-pc] .paseo button:hover .giro { filter: brightness(1.060); }
+:root[data-pc="media"] .paseo { bottom: .5rem; }

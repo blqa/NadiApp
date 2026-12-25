@@ -60,3 +60,27 @@
 .razon-hoy small { color: var(--tinta-2); font-size: .9rem; }
 .razon-hoy strong { font-family: var(--rotulo); font-weight: 600; font-size: 1.500rem; line-height: 1.080; }
 .razon-hoy > span > span { font-size: .98rem; color: var(--tinta-2); line-height: 1.42; }
+
+/* ---------- En la computadora ---------- */
+:root[data-pc] {
+  .hoy { padding-bottom: 5rem; }
+  .hoy-abajo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.400rem; align-items: start; max-width: calc(var(--ancho) + var(--lado) * 2); margin: 0 auto; padding-top: 2.600rem; }
+  .hoy-abajo > * + * { margin-top: 0; }
+  .hoy-abajo .col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.600rem; min-width: 0; }
+  .animos { padding-top: .4rem; }
+  .animos button:hover, .razon-hoy:hover { background: none; }
+  .animos button:hover svg { transform: scale(1.080) rotate(-4deg); }
+  .mini { transition: transform .25s var(--resorte), box-shadow .25s; }
+  .mini:hover { transform: translateY(-4px); box-shadow: var(--sombra-alta); }
+  .pregunta-hoy .globo { padding: 1.700rem 1.800rem 1.950rem; }
+  .pregunta-hoy .globo strong { font-size: 2.150rem; }
+  .pregunta-hoy:hover .globo { transform: translateY(-3px) rotate(-.4deg); }
+  .pregunta-hoy:hover em { text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 2px; }
+  .recuerdo-hoy:hover .polaroid { transform: rotate(0) scale(1.015); }
+  .recuerdo-hoy img { aspect-ratio: 1.080; }
+  .viene li > button { border-radius: 14px; transition: background-color .15s; }
+  .viene li > button:hover { background: color-mix(in srgb, var(--hoja-2) 60%, transparent); }
+  .razon-hoy:hover svg { transform: rotate(-7deg) scale(1.040); }
+}
+@media (min-width: 78rem) { :root[data-pc="grande"] .hoy-abajo { grid-template-columns: minmax(0, 1.120fr) minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; max-width: 92rem; } }
+@media (min-width: 150rem) { :root[data-pc="grande"] .hoy-abajo { grid-template-columns: minmax(0, 1.100fr) repeat(3, minmax(0, 1fr)); max-width: 112rem; } }

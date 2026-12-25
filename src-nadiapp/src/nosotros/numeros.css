@@ -15,3 +15,23 @@
 .duelo > div > div i { position: absolute; height: 100%; top: 0; transform: scaleX(0); transition: transform .7s var(--suave); } .duelo.ya > div > div i { transform: none; }
 .duelo i.l { right: calc(50% + 1px); border-radius: 4px 0 0 4px; transform-origin: right; } .duelo i.n { left: calc(50% + 1px); border-radius: 0 4px 4px 0; transform-origin: left; }
 .emojis { display: flex; justify-content: space-between; margin-top: 1.300rem; } .emojis span { display: grid; justify-items: center; font-size: 1.900rem; line-height: 1.2; } .emojis small { font-size: .84rem; color: var(--tinta-2); }
+
+/* ---------- En la computadora ---------- */
+:root[data-pc] {
+  .numeros { display: grid; grid-template-columns: repeat(6, 1fr); column-gap: 3.200rem; align-items: start; }
+  .numeros > * { grid-column: 1 / -1; }
+  .reloj { display: flex; align-items: flex-end; gap: 1.800rem; margin: 0; } .reloj b { font-size: 12.500rem; } .reloj p { font-size: 1.700rem; line-height: 1.250; margin: 0 0 .7rem; }
+  .numeros > .tenue { margin-top: 1rem; }
+  .numeros > .seccion { margin-top: 3rem; }
+  .numeros > .seccion:nth-of-type(-n + 3) { grid-column: span 2; }
+  .numeros > .seccion:nth-of-type(4), .numeros > .seccion:nth-of-type(6) { grid-column: 1 / span 3; }
+  .numeros > .seccion:nth-of-type(5) { grid-column: 4 / -1; grid-row: 4 / span 2; }
+  .cuentas li { grid-template-columns: minmax(5.400rem, auto) 1fr; }
+  .barras-mes button { border-radius: 8px 8px 0 0; } .barras-mes button:hover i { opacity: .85; } .barras-mes i { width: min(2.100rem, 72%); }
+  .emojis { justify-content: flex-start; gap: 2.200rem; }
+  .numeros > .boton { justify-self: start; width: auto; margin-top: 3rem !important; }
+}
+:root[data-pc="media"] {
+  .numeros > .seccion:nth-of-type(n) { grid-column: span 3; grid-row: auto; }
+  .numeros > .seccion:nth-of-type(3), .numeros > .seccion:nth-of-type(5) { grid-column: 1 / -1; }
+}

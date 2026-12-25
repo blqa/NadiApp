@@ -2,6 +2,7 @@
 .resumen section { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--seguro-arriba) + 5rem) 1.700rem calc(var(--seguro-abajo) + 4rem); }
 .resumen h1 { font-size: 2.250rem; line-height: 1.060; } .resumen h2 { font-size: 2.250rem; line-height: 1.060; }
 .resumen .numerote { font-family: var(--rotulo); font-weight: 600; font-size: min(9.400rem, 38vw); line-height: .92; letter-spacing: -.03em; margin: .12em 0 .06em -.04em; font-variant-numeric: tabular-nums; }
+.resumen .numerote.de-cuatro { font-size: 6.600rem; } .resumen .numerote.de-cinco { font-size: 5.200rem; }
 .resumen .abajo { margin-top: 1.500rem; font-size: 1.250rem; line-height: 1.4; font-weight: 520; }
 .rayitas { position: absolute; z-index: 3; left: .8rem; right: .8rem; top: calc(var(--seguro-arriba) + .7rem); display: flex; gap: .3rem; } .rayitas i { flex: 1; height: 3px; border-radius: 9px; background: color-mix(in srgb, currentColor 30%, transparent); overflow: hidden; } .rayitas b { display: block; height: 100%; background: currentColor; transform: scaleX(0); transform-origin: left; } .rayitas .llena { transform: none; } .corre-raya { animation: raya linear forwards; } @keyframes raya { to { transform: none; } }
 .resumen > .redondo { position: absolute; z-index: 4; right: .5rem; top: calc(var(--seguro-arriba) + 1.200rem); color: inherit; } .resumen > .redondo:active { background: #ffffff30; }
@@ -11,3 +12,25 @@
 .por { display: grid; gap: .1rem; } .por li { font-family: var(--rotulo); font-weight: 600; font-size: 1.900rem; line-height: 1.250; }
 .andaban { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; } .andaban span { display: grid; justify-items: center; gap: .6rem; } .andaban i { font-style: normal; text-align: center; }
 .monton { position: relative; height: 19rem; margin-top: 1.500rem; } .monton img { position: absolute; left: 18%; width: 62%; aspect-ratio: 1; object-fit: cover; border: .5rem solid #fffdf8; border-bottom-width: 1.500rem; border-radius: 4px; box-shadow: 0 14px 24px -10px #0008; }
+
+/* ---------- En la computadora: a toda la pantalla ---------- */
+:root[data-pc] {
+  .resumen { max-width: none; z-index: 60; cursor: default; }
+  .resumen section { left: 50%; right: auto; width: min(100% - 14rem, 66rem); margin-left: calc(min(100% - 14rem, 66rem) / -2); padding: 4rem 0 3rem; display: grid; align-content: center; justify-items: center; text-align: center; grid-template-columns: 1fr; }
+  .resumen h1, .resumen h2 { font-size: clamp(2.700rem, 7.500vh, 4rem); max-width: 16em; }
+  .resumen .numerote { font-size: min(42vh, 24rem, 26vw); margin: .06em 0 .04em; } .resumen .numerote.de-cuatro { font-size: min(42vh, 22rem, 20vw); } .resumen .numerote.de-cinco { font-size: min(40vh, 19rem, 16vw); margin-bottom: .13em; }
+  .resumen .abajo { font-size: 1.650rem; max-width: 34em; margin-top: 1.300rem; }
+  .resumen .frasota { font-size: clamp(3.600rem, 11vh, 6rem); } .resumen .abajo:has(.frasota) { max-width: none; text-wrap: balance; }
+  .resumen .versus { grid-template-columns: 14rem 16rem; text-align: left; } .resumen .versus b { text-align: right; } .resumen .versus b { font-size: clamp(4.500rem, 14vh, 7rem); }
+  .rayitas { left: 2rem; right: 2rem; top: 1.300rem; gap: .45rem; } .rayitas i { height: 4px; }
+  .resumen > .redondo { top: 2.400rem; right: 1.600rem; width: 3rem; height: 3rem; } .resumen > .redondo:hover { background: color-mix(in srgb, currentColor 16%, transparent); }
+  .resumen > .va-atras, .resumen > .va-sig { top: calc(50% - 1.800rem); width: 3.600rem; height: 3.600rem; } .resumen > .va-atras { left: 1.600rem; right: auto; } .resumen > .va-sig { right: 1.600rem; }
+  .resumen > .va-atras svg, .resumen > .va-sig svg { width: 2rem; height: 2rem; } .resumen > .redondo:disabled { opacity: .25; }
+  .resumen section:has(> .monton), .resumen section:has(> .lunota) { grid-template-columns: 1fr 1fr; column-gap: 4rem; justify-items: start; text-align: left; }
+  .resumen section > .monton, .resumen section > .lunota { grid-column: 2; grid-row: 1 / span 4; margin: 0; align-self: center; width: 100%; }
+  .resumen section > .lunota { width: min(24rem, 100%); justify-self: center; }
+  .monton { height: min(30rem, 66vh); } .monton img { left: 14%; width: auto; height: 78%; }
+  .por { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 2.600rem; max-width: 52rem; margin-top: 1rem; } .por li { font-size: clamp(2.300rem, 8vh, 3.800rem); }
+  .andaban { gap: 5rem; } .andaban svg { width: 9rem !important; height: 9rem !important; }
+  .late { width: 7.500rem; margin-top: 1.200rem; }
+}

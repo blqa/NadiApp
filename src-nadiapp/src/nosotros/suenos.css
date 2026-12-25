@@ -7,3 +7,18 @@
 .suenos li button:active path { transform: scale(.8) rotate(20deg); }
 .suenos li.hecho path { fill: var(--cempa-vivo); stroke: var(--cempa); transform: rotate(90deg); } .suenos li.hecho span { color: var(--tinta-2); }
 .suenos small { display: block; font-size: .87rem; color: var(--tinta-2); } .suenos .quita { width: 2.750rem; height: 2.750rem; display: grid; place-items: center; color: var(--tinta-3); } .suenos .quita svg { width: 1.150rem; }
+
+/* ---------- En la computadora: el cielo a la izquierda, la lista a la derecha ---------- */
+:root[data-pc] {
+  .suenos { display: grid; grid-template-columns: 1fr 1.250fr; gap: 3.600rem; align-items: start; }
+  .cielito { position: sticky; top: 2.100rem; height: calc(100dvh - 4.200rem); max-height: 44rem; min-height: 26rem; margin: 0; padding: 0 1.800rem 1.900rem; display: flex; align-items: flex-end; }
+  .cielito svg { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+  .cielito h1 { position: relative; font-size: 2.900rem; max-width: 7em; text-shadow: 0 2px 24px #17134799; }
+  .lista-suenos { padding-top: .3rem; }
+  .suenos li { border-radius: 14px; transition: background-color .15s; } .suenos li > button:first-child { padding-left: .5rem; }
+  .suenos li:hover { background: color-mix(in srgb, var(--hoja-2) 55%, transparent); }
+  .suenos li button:hover path { transform: rotate(45deg) scale(1.060); } .suenos li.hecho button:hover path { transform: rotate(135deg) scale(1.060); }
+  .suenos .quita { opacity: 0; } .suenos li:hover .quita, .suenos .quita:focus-visible { opacity: 1; } .suenos .quita:hover { color: var(--tinta); }
+}
+:root[data-pc="media"] .suenos { grid-template-columns: 1fr; gap: 1.500rem; }
+:root[data-pc="media"] .cielito { position: relative; top: 0; height: 24rem; min-height: 0; }

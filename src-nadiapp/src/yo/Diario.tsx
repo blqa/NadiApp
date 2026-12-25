@@ -26,11 +26,11 @@ function Lista() {
   return (
     <main className="pagina diario">
       <Cabeza casa="yo" /><h1 className="titulo">Tu diario</h1><p className="entrada con-candado"><Lock />Solo tú lo puedes leer.</p>
-      <button type="button" className="hoja-hoy" onClick={() => ir(de ? `diario/${de.id}` : "diario/nuevo")}><small>{mayus(`${DIAS[new Date().getDay()]} ${fechaLarga(new Date(), false)}`)}</small><strong>{de ? de.texto.slice(0, 90) + (de.texto.length > 90 ? "…" : "") : ideaDe(hoy)}</strong><span><PenLine />{de ? "Seguir escribiendo" : "Escribir la página de hoy"}</span></button>
-      {antes && <button type="button" className="hace-rato" onClick={() => ir(`diario/${antes.id}`)}><Cara a={antes.animo} tam="2.6rem" /><span><b>{difDias(deId(antes.fecha), new Date()) > 300 ? "Hace un año escribiste" : difDias(deId(antes.fecha), new Date()) > 100 ? "Hace seis meses escribiste" : "Hace un mes escribiste"}</b><small>{antes.texto.slice(0, 80)}{antes.texto.length > 80 ? "…" : ""}</small></span></button>}
-      {cargando ? <Cargando /> : !l.length ? <p className="tenue">Todavía no hay páginas. No tiene que ser bonito ni largo: con una línea basta.</p>
+      <div className="d-izq"><button type="button" className="hoja-hoy" onClick={() => ir(de ? `diario/${de.id}` : "diario/nuevo")}><small>{mayus(`${DIAS[new Date().getDay()]} ${fechaLarga(new Date(), false)}`)}</small><strong>{de ? de.texto.slice(0, 90) + (de.texto.length > 90 ? "…" : "") : ideaDe(hoy)}</strong><span><PenLine />{de ? "Seguir escribiendo" : "Escribir la página de hoy"}</span></button>
+      {antes && <button type="button" className="hace-rato" onClick={() => ir(`diario/${antes.id}`)}><Cara a={antes.animo} tam="2.6rem" /><span><b>{difDias(deId(antes.fecha), new Date()) > 300 ? "Hace un año escribiste" : difDias(deId(antes.fecha), new Date()) > 100 ? "Hace seis meses escribiste" : "Hace un mes escribiste"}</b><small>{antes.texto.slice(0, 80)}{antes.texto.length > 80 ? "…" : ""}</small></span></button>}</div>
+      <div className="d-der">{cargando ? <Cargando /> : !l.length ? <p className="tenue">Todavía no hay páginas. No tiene que ser bonito ni largo: con una línea basta.</p>
         : meses.map(([k, xs]) => <section key={k} className="seccion"><h2>{mayus(MESES[+k.slice(5) - 1])} {k.slice(0, 4)}</h2><ul className="paginas">{xs.map(x => <li key={x.id}><button type="button" onClick={() => ir(`diario/${x.id}`)}><span className="d-dia"><b>{+x.fecha.slice(8)}</b><small>{DIAS[deId(x.fecha).getDay()].slice(0, 3)}</small></span><span className="d-txt">{x.texto}</span>{x.animo && <Cara a={x.animo} tam="2.1rem" />}</button></li>)}</ul></section>)}
-      {l.length > 0 && l[0].fecha === hoy && <button type="button" className="boton suave ancho" style={{ marginTop: "1.4rem" }} onClick={() => ir("diario/nuevo")}>Empezar otra página de hoy</button>}
+      {l.length > 0 && l[0].fecha === hoy && <button type="button" className="boton suave ancho" style={{ marginTop: "1.4rem" }} onClick={() => ir("diario/nuevo")}>Empezar otra página de hoy</button>}</div>
     </main>
   );
 }
@@ -42,11 +42,11 @@ function Escribir({ id }: { id: string }) {
   const guardar = () => { clearTimeout(pend.current); pend.current = 0; const u = ultimo.current; if (!u.t.trim()) return; intentar(poner(`${mio()}/diario/${miId.current}`, { texto: u.t.slice(0, 20000), fecha: u.f, animo: u.a ?? "", creado: nace.current }).then(() => setEst("guardado"))); };
   const cambia = (x: Partial<{ t: string; f: string; a?: string }>) => { if ("t" in x) setT(x.t!); if ("f" in x) setF(x.f!); if ("a" in x) setA(x.a); setEst("escribiendo"); clearTimeout(pend.current); pend.current = window.setTimeout(guardar, 1100); };
   useEffect(() => { const s = () => { if (pend.current) guardar(); }; document.addEventListener("visibilitychange", s); return () => { document.removeEventListener("visibilitychange", s); s(); }; }, []); // eslint-disable-line
-  if (id !== "nuevo" && cargando) return <main className="pagina"><Cabeza casa="diario" /><Cargando /></main>;
-  if (id !== "nuevo" && !previo && !listo.current) return <main className="pagina"><Cabeza casa="diario" /><p className="vacio">Esa página ya no existe.</p></main>;
+  if (id !== "nuevo" && cargando) return <main className="pagina"><Cabeza honda casa="diario" /><Cargando /></main>;
+  if (id !== "nuevo" && !previo && !listo.current) return <main className="pagina"><Cabeza honda casa="diario" /><p className="vacio">Esa página ya no existe.</p></main>;
   return (
     <main className="pagina diario escribir">
-      <Cabeza casa="diario" derecha={<div className="d-estado" aria-live="polite"><small>{est === "guardado" ? "Guardado" : est === "escribiendo" ? "Escribiendo…" : ""}</small>{previo && <button type="button" className="redondo" aria-label="Arrancar esta página" onClick={() => setSeg(true)}><Trash2 /></button>}</div>} />
+      <Cabeza honda casa="diario" derecha={<div className="d-estado" aria-live="polite"><small>{est === "guardado" ? "Guardado" : est === "escribiendo" ? "Escribiendo…" : ""}</small>{previo && <button type="button" className="redondo" aria-label="Arrancar esta página" onClick={() => setSeg(true)}><Trash2 /></button>}</div>} />
       <div className="hoja-diario">
         <label className="d-fecha"><span>{mayus(`${DIAS[deId(f).getDay()]} ${fechaLarga(deId(f))}`)}</span><input type="date" value={f} max={idDia()} onChange={e => e.target.value && cambia({ f: e.target.value })} aria-label="Fecha" /></label>
         <div className="d-caras" role="radiogroup" aria-label="Cómo te sientes">{ANIMOS.map(x => <button key={x.id} type="button" role="radio" aria-checked={a === x.id} aria-label={x.nombre(!yo.esLuis)} onClick={() => { cambia({ a: a === x.id ? undefined : x.id }); toque(5); }}><Cara a={x.id} tam="2.1rem" /></button>)}</div>

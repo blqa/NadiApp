@@ -18,7 +18,7 @@ export default function Cumple() {
   return (
     <main className="pagina cumple">
       <div className="portada-c"><img src={foto("https://i.imgur.com/zmiN40B.jpeg", "h")} alt="Nadia y Luis" onError={e => e.currentTarget.classList.add("rota")} />
-        <Cabeza casa="codigo" derecha={<button type="button" className="redondo" onClick={musica} aria-label={suena ? "Pausar la música" : "Poner la música"}>{suena ? <Pause /> : <Music />}</button>} />
+        <Cabeza honda casa="codigo" derecha={<button type="button" className="redondo" onClick={musica} aria-label={suena ? "Pausar la música" : "Poner la música"}>{suena ? <Pause /> : <Music />}</button>} />
         <h1>¡Feliz cumpleaños, mi amor!</h1><p>Hoy celebramos a la mujer más increíble y el inicio de una nueva aventura juntos.</p></div>
       <audio ref={audio} loop preload="none" src={CANCION} onEnded={() => setSuena(false)} />
       <article className="carta-c"><i aria-hidden="true">N y L</i><p>Nadia, me encanta compartir la vida contigo. Amo nuestras risas, nuestras aventuras y cada momento que pasamos juntos. Para celebrar tu cumpleaños, quiero regalarte algo especial para que nos desconectemos de todo y solo disfrutemos nosotros dos.</p><footer>Con todo mi amor,<b>Luis Ángel</b></footer></article>

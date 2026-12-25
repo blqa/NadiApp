@@ -2,7 +2,7 @@
    2025 sale del Rewind; los demás años se cuentan solos con lo que hay en la app. */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { foto, fotosDe } from "@/contenido";
 import { NUESTRO, useCol, useDoc } from "@/nube";
 import { useYo } from "@/nube/sesion";
@@ -17,6 +17,7 @@ import { Corazon } from "@/piezas/comunes";
 import { barraDeColor } from "@/tema";
 import { hoy0, masDias, miles, numeroDeDia } from "@/util/fechas";
 import { semilla } from "@/util/azar";
+import { usePC } from "@/util/pc";
 import "./resumen.css";
 
 interface Hoja { fondo: string; tinta?: string; dice: ReactNode; n?: number; u?: string; abajo?: ReactNode; adorno?: ReactNode }
@@ -25,7 +26,7 @@ const C = { b: "#c2255c", j: "#5a3fb0", o: "#ffb62e", n: "#1a1547", v: "#17684a"
 function Sube({ n }: { n: number }) {
   const [v, setV] = useState(0);
   useEffect(() => { let id = 0, t0 = 0; const f = (t: number) => { t0 ||= t; const q = Math.min(1, (t - t0) / 1100); setV(Math.round(n * (1 - Math.pow(1 - q, 4)))); if (q < 1) id = requestAnimationFrame(f); }; id = requestAnimationFrame(f); return () => cancelAnimationFrame(id); }, [n]);
-  return <b className="numerote" style={{ fontSize: n >= 10000 ? "5.2rem" : n >= 1000 ? "6.6rem" : undefined }}>{miles(v)}</b>;
+  return <b className={`numerote${n >= 10000 ? " de-cinco" : n >= 1000 ? " de-cuatro" : ""}`}>{miles(v)}</b>;
 }
 const Fotos = ({ l }: { l: string[] }) => <div className="monton">{l.slice(0, 7).map((u, i) => <motion.img key={u.slice(-40) + i} src={u} alt="" initial={{ y: 420, rotate: 40 * (i % 2 ? 1 : -1), opacity: 0 }} animate={{ y: 0, rotate: (semilla(i + 3) - .5) * 22, x: `${(semilla(i + 9) - .5) * 40}%`, opacity: 1 }} transition={{ delay: .25 + i * .32, type: "spring", damping: 15, stiffness: 120 }} style={{ top: `${(semilla(i + 21)) * 22}%` }} />)}</div>;
 
@@ -71,7 +72,7 @@ function useAno(a: number): Hoja[] | null {
 export default function Resumen({ partes }: { partes: string[] }) {
   const a = Number(partes[0]) || new Date().getFullYear(), v = use2025(), o = useAno(a), hs = a === 2025 ? v : o, fijas = useRef<Hoja[] | null>(null);
   if (hs && (!fijas.current || fijas.current.length === 0)) fijas.current = hs; // que no cambien mientras las ves
-  const l = fijas.current, [i, setI] = useState(0), [pausa, setPausa] = useState(false), t0 = useRef(0), DURA = 5200, h = l?.[i];
+  const l = fijas.current, [i, setI] = useState(0), [pausa, setPausa] = useState(false), t0 = useRef(0), DURA = 5200, h = l?.[i], pc = usePC();
   const paso = (d: number) => { if (!l) return; const n = i + d; if (n < 0) return; if (n >= l.length) return atras("nosotros"); setI(n); if (n === l.length - 1) setTimeout(() => fiesta(7), 500); };
   const pasoR = useRef(paso); pasoR.current = paso;
   useEffect(() => { if (!l || pausa) return; const t = setTimeout(() => { if (i < l.length - 1) pasoR.current(1); }, i === 0 ? 3600 : DURA); return () => clearTimeout(t); }, [i, !!l, pausa]); // eslint-disable-line
@@ -83,6 +84,7 @@ export default function Resumen({ partes }: { partes: string[] }) {
       onPointerUp={e => { if (!t0.current) return; const largo = performance.now() - t0.current > 280; t0.current = 0; setPausa(false); if (!largo) paso(e.clientX < innerWidth * .3 ? -1 : 1); }} onPointerCancel={() => { t0.current = 0; setPausa(false); }}>
       <div className="rayitas" aria-hidden="true">{(l ?? []).map((_, k) => <i key={k}><b className={k < i ? "llena" : k === i ? "corre-raya" : ""} style={k === i ? { animationDuration: `${i === 0 ? 3600 : DURA}ms`, animationPlayState: pausa ? "paused" : "running" } : undefined} /></i>)}</div>
       <button type="button" className="redondo" onClick={() => atras("nosotros")} aria-label="Cerrar"><X /></button>
+      {pc && l && <><button type="button" className="redondo va-atras" disabled={i === 0} onClick={() => paso(-1)} aria-label="Anterior"><ChevronLeft /></button><button type="button" className="redondo va-sig" onClick={() => paso(1)} aria-label="Siguiente"><ChevronRight /></button></>}
       <AnimatePresence mode="popLayout" initial={false}>
         {h && <motion.section key={i} aria-live="polite" initial={{ opacity: 0, y: 46 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -40 }} transition={{ duration: .38, ease: [.2, .8, .2, 1] }}>
           <h1>{h.dice}</h1>{h.n != null && (h.n === a ? <b className="numerote">{a}</b> : <Sube n={h.n} />)}{h.u && <h2>{h.u}</h2>}{h.adorno}{h.abajo && <div className="abajo">{h.abajo}</div>}

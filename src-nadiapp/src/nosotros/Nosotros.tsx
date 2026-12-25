@@ -9,6 +9,8 @@ import { linea, type Recuerdo } from "@/hoy/doradas";
 import { leidas, sePuedeAbrir, useCartas } from "@/corazon/novedades";
 import { diasJuntos, miles } from "@/util/fechas";
 import { semilla } from "@/util/azar";
+import { usePC } from "@/util/pc";
+import { Flechas } from "@/piezas/corre";
 import { Boletos, Calendario, Frasco, Libros, Luna, Mapita, Regalo, Sobres, Tele, Tocadiscos } from "./objetos";
 import type { Vale } from "./Vales";
 import "./nosotros.css";
@@ -21,6 +23,19 @@ export default function Nosotros() {
   const suenos = [...datos().suenos.map(s => s.texto), ...(sue?.extra ?? [])], hechos = suenos.filter(s => sue?.marcas?.[s] ?? datos().suenos.find(x => x.texto === s)?.hecho).length;
   const mios = vales?.filter(v => v.para === yo.nombre && !v.usado).length ?? 0;
   const ano = hoy.getMonth() >= 10 ? hoy.getFullYear() : hoy.getFullYear() - 1;
+
+  const porRepisa = usePC() ? 5 : 2, cosas = [
+    <Cosa key="cartas" a="cartas" n="Cartas" d={nuevas ? `${nuevas} sin abrir` : "Para leer y escribir"} nuevo={nuevas > 0}><Sobres /></Cosa>,
+    <Cosa key="biblioteca" a="biblioteca" n="Biblioteca" d="Libros y cuentos"><Libros /></Cosa>,
+    <Cosa key="razones" a="razones" n="Razones" d="Saca un papelito"><Frasco /></Cosa>,
+    <Cosa key="canciones" a="canciones" n="Canciones" d="Nuestra playlist"><Tocadiscos /></Cosa>,
+    <Cosa key="mapa" a="mapa" n="Mapa" d="Donde hemos estado"><Mapita /></Cosa>,
+    <Cosa key="suenos" a="suenos" n="Sueños" d={`${hechos} de ${suenos.length} cumplidos`}><Luna /></Cosa>,
+    <Cosa key="vales" a="vales" n="Vales" d={mios ? `Tienes ${mios} por usar` : "Para regalar favores"}><Boletos /></Cosa>,
+    <Cosa key="numeros" a="numeros" n="Números" d={`${miles(total)} días y contando`}><Calendario n={total} /></Cosa>,
+    <Cosa key="resumen" a={`resumen/${ano}`} n={`Su ${ano}`} d="El año en un minuto"><Tele ano={ano} /></Cosa>,
+    <Cosa key="codigo" a="codigo" n="Regalos" d="Lo que Luis te hizo"><Regalo /></Cosa>,
+  ];
 
   return (
     <main className="pagina nosotros-tab">
@@ -35,28 +50,7 @@ export default function Nosotros() {
       </Tendedero>
       <button type="button" className="a-historia" onClick={() => ir("historia")}><strong>Nuestra historia</strong><span>{puntos.length} momentos, desde el primer “hola”</span></button>
 
-      <div className="repisas">
-        <Repisa>
-          <Cosa a="cartas" n="Cartas" d={nuevas ? `${nuevas} sin abrir` : "Para leer y escribir"} nuevo={nuevas > 0}><Sobres /></Cosa>
-          <Cosa a="biblioteca" n="Biblioteca" d="Libros y cuentos"><Libros /></Cosa>
-        </Repisa>
-        <Repisa>
-          <Cosa a="razones" n="Razones" d="Saca un papelito"><Frasco /></Cosa>
-          <Cosa a="canciones" n="Canciones" d="Nuestra playlist"><Tocadiscos /></Cosa>
-        </Repisa>
-        <Repisa>
-          <Cosa a="mapa" n="Mapa" d="Donde hemos estado"><Mapita /></Cosa>
-          <Cosa a="suenos" n="Sueños" d={`${hechos} de ${suenos.length} cumplidos`}><Luna /></Cosa>
-        </Repisa>
-        <Repisa>
-          <Cosa a="vales" n="Vales" d={mios ? `Tienes ${mios} por usar` : "Para regalar favores"}><Boletos /></Cosa>
-          <Cosa a="numeros" n="Números" d={`${miles(total)} días y contando`}><Calendario n={total} /></Cosa>
-        </Repisa>
-        <Repisa>
-          <Cosa a={`resumen/${ano}`} n={`Su ${ano}`} d="El año en un minuto"><Tele ano={ano} /></Cosa>
-          <Cosa a="codigo" n="Regalos" d="Lo que Luis te hizo"><Regalo /></Cosa>
-        </Repisa>
-      </div>
+      <div className="repisas">{Array.from({ length: Math.ceil(cosas.length / porRepisa) }, (_, i) => <Repisa key={i}>{cosas.slice(i * porRepisa, (i + 1) * porRepisa)}</Repisa>)}</div>
     </main>
   );
 }
@@ -65,10 +59,10 @@ export default function Nosotros() {
 function Tendedero({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null), x = useRef(0), t = useRef(0);
   return (
-    <div ref={ref} className="tendedero" onScroll={() => {
+    <div className="marco-tendedero"><div ref={ref} className="tendedero" onScroll={() => {
       const e = ref.current!, d = e.scrollLeft - x.current; x.current = e.scrollLeft;
       e.style.setProperty("--v", `${Math.max(-11, Math.min(11, d * .5))}deg`); clearTimeout(t.current); t.current = window.setTimeout(() => e.style.setProperty("--v", "0deg"), 70);
-    }}><div>{children}</div></div>
+    }}><div>{children}</div></div><Flechas de={ref} /></div>
   );
 }
 const Repisa = ({ children }: { children: ReactNode }) => <div className="repisa">{children}</div>;

@@ -12,3 +12,18 @@
 .toca-disco { --c: var(--jacaranda); width: 3.300rem; height: 3.300rem; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: var(--sobre-color); flex: none; transition: transform .2s var(--resorte); } .toca-disco:active { transform: scale(.9); } .toca-disco svg { width: 1.300rem; } .dedicada.nadia .toca-disco { --c: var(--bugambilia); }
 .dedicada iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 16px; margin-top: 1rem; background: #0b0820; }
 .dedicada footer { display: flex; align-items: center; color: var(--tinta-2); font-size: .89rem; min-height: 2.750rem; margin-top: .4rem; } .dedicada footer span { flex: 1; } .dedicada footer :is(a, button) { width: 2.750rem; height: 2.750rem; display: grid; place-items: center; color: var(--tinta-3); } .dedicada footer svg { width: 1.150rem; }
+
+/* ---------- En la computadora: el tocadiscos a la izquierda ---------- */
+:root[data-pc="grande"] {
+  .canciones { display: grid; grid-template-columns: 22rem 1fr; column-gap: 4.500rem; align-items: start; align-content: start; }
+  .canciones > .titulo { grid-column: 1 / -1; }
+  .playlist { grid-column: 1; grid-row: 2 / span 6; position: sticky; top: 2.100rem; grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 1.500rem; }
+  .canciones > .seccion { grid-column: 2; } .canciones > .playlist + .seccion { margin-top: 1rem; }
+  .vinil { width: 19rem; } .playlist iframe { height: min(28rem, 100dvh - 9rem); }
+  .playlist.sonando { gap: 1rem; } .playlist.sonando .vinil { width: 9rem; }
+}
+:root[data-pc] {
+  .vinil { transition: width .4s var(--suave); }
+  .toca-disco:hover { transform: scale(1.080); }
+  .dedicada iframe { max-width: 38rem; } .dedicada footer { max-width: 38rem; } .dedicada footer :is(a, button):hover { color: var(--tinta); }
+}

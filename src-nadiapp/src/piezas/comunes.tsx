@@ -3,10 +3,11 @@ import type { ReactNode } from "react";
 import { atras } from "@/ruta";
 import type { Nombre } from "@/nube/sesion";
 
-/** Encabezado de una pantalla de adentro: regresar, y a la derecha lo que haga falta */
-export function Cabeza({ casa = "hoy", derecha, alRegresar, centro }: { casa?: string; derecha?: ReactNode; alRegresar?: () => void; centro?: ReactNode }) {
+/** Encabezado de una pantalla de adentro: regresar, y a la derecha lo que haga falta.
+    honda: pantalla que vive dentro de otra; en la computadora esas sí llevan el botón de regresar */
+export function Cabeza({ casa = "hoy", derecha, alRegresar, centro, honda }: { casa?: string; derecha?: ReactNode; alRegresar?: () => void; centro?: ReactNode; honda?: boolean }) {
   return (
-    <header className="cabeza">
+    <header className={honda ? "cabeza honda" : "cabeza"}>
       <button type="button" className="redondo" onClick={alRegresar ?? (() => atras(casa))} aria-label="Regresar"><ChevronLeft strokeWidth={2.4} /></button>
       <div className="hueco">{centro}</div>
       <div>{derecha}</div>

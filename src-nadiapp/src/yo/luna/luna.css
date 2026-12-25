@@ -2,7 +2,7 @@
 .dentro-anillo { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; }
 .mini-luna { justify-items: center; text-align: center; } .mini-luna .anillo { width: 5.300rem; } .mini-luna strong { font-size: 1.900rem; } .mini-luna > span { display: grid; } .mini b { font-family: var(--rotulo); font-weight: 600; font-size: 1.250rem; line-height: 1.1; }
 .luna .pagina { padding-bottom: calc(var(--seguro-abajo) + 7.500rem); }
-.luna > .pagina > .anillo { width: min(19.500rem, 82vw); margin: 1.500rem auto .8rem; } .luna > .pagina > .anillo small { font-size: 1.050rem; color: var(--tinta-2); } .luna > .pagina > .anillo strong { font-family: var(--rotulo); font-weight: 600; font-size: 5.600rem; line-height: .9; } .luna > .pagina > .anillo span { font-weight: 680; margin-top: .4rem; }
+.l-izq > .anillo { width: min(19.500rem, 82vw); margin: 1.500rem auto .8rem; } .l-izq > .anillo small { font-size: 1.050rem; color: var(--tinta-2); } .l-izq > .anillo strong { font-family: var(--rotulo); font-weight: 600; font-size: 5.600rem; line-height: .9; } .l-izq > .anillo span { font-weight: 680; margin-top: .4rem; }
 .luna-sub { text-align: center; font-family: var(--rotulo); font-weight: 600; font-size: 1.550rem; line-height: 1.140; margin-bottom: 1.300rem; } .luna-botones { display: grid; gap: .6rem; }
 .semana { display: grid; grid-template-columns: repeat(7, 1fr); gap: .25rem; } .semana button { display: grid; justify-items: center; gap: .15rem; padding: .5rem 0; border-radius: 20px; } .semana small { font-size: .78rem; color: var(--tinta-2); } .semana b { width: 2.500rem; height: 2.500rem; display: grid; place-items: center; border-radius: 50%; font-weight: 640; } .semana .es-hoy { background: var(--hoja); box-shadow: var(--sombra); } .semana > button > i { width: .4rem; height: .4rem; border-radius: 50%; } .semana .tiene { background: var(--tinta-3); }
 .semana .periodo b { background: var(--bugambilia); color: var(--sobre-color); } .semana .previsto b { box-shadow: inset 0 0 0 2px var(--bugambilia); } .semana .fertil b { background: var(--nopal-suave); } .semana .ovulacion b { background: var(--cielo); color: var(--sobre-color); }
@@ -20,5 +20,25 @@
 .metas { display: grid; gap: .6rem; } .metas button { display: grid; padding: .95rem 1.150rem; border-radius: 20px; background: var(--hoja); box-shadow: inset 0 0 0 1.500px var(--linea); transition: box-shadow .2s, background-color .2s; } .metas b { font-weight: 640; } .metas small { color: var(--tinta-2); font-size: .91rem; } .metas [aria-checked="true"] { box-shadow: inset 0 0 0 2.500px var(--yo); background: var(--yo-suave); }
 .pasito { display: flex; align-items: center; } .pasito output { min-width: 2rem; text-align: center; font-weight: 700; font-size: 1.150rem; font-variant-numeric: tabular-nums; } .pasito .redondo { background: var(--hoja-2); width: 2.600rem; height: 2.600rem; } .pasito .redondo:disabled { opacity: .35; } .pasito svg { width: 1.150rem; }
 .lunota-b { width: 5.500rem; color: var(--cempa-vivo); margin: 1rem 0 1.600rem; }
-.registrar { display: grid; gap: .8rem; } .registrar h3 { margin-top: .7rem; }
+.registrar, .registrar > div:not(.guardar-l) { display: grid; gap: .8rem; } .registrar h3 { margin-top: .7rem; }
 .luna .mes { display: grid; grid-template-columns: 2.750rem minmax(0, 1fr) 2.750rem; align-items: center; text-align: center; margin: 0 -.45rem .8rem; }
+
+/* ---------- En la computadora ---------- */
+:root[data-pc] {
+  .semana button:hover { background: color-mix(in srgb, var(--hoja-2) 60%, transparent); }
+  .celdas button { height: 4rem; } .celdas button:hover b { text-decoration: underline; text-underline-offset: 4px; }
+  main.luna.pagina { max-width: 42rem; }
+  .metas button { transition: background-color .2s, box-shadow .2s; } .metas button:hover { background: color-mix(in srgb, var(--hoja-2) 45%, var(--hoja)); } .metas [aria-checked="true"]:hover { background: var(--yo-suave); }
+}
+:root[data-pc="grande"] {
+  .luna > .t-hoy, .luna > .t-calendario { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; column-gap: 5rem; align-items: start; }
+  .luna > .pagina > .cabeza { grid-column: 1 / -1; }
+  .luna .l-izq { grid-column: 1; grid-row: 2 / span 2; } .luna .semana { grid-column: 2; grid-row: 2; margin-bottom: 1rem; } .luna .l-der { grid-column: 2; grid-row: 3; }
+  .luna .t-calendario { grid-template-columns: 1.500fr 1fr; } .luna .t-calendario .l-der { grid-row: 2 / span 2; padding-top: 3.600rem; }
+  .l-izq > .anillo { width: min(23rem, 100dvh - 21rem); min-width: 15rem; margin: 0 auto 1rem; }
+  .luna-botones { max-width: 26rem; margin: 0 auto; }
+  .luna .en-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 4.500rem; align-items: start; margin-top: 1.200rem; } .luna .en-dos h2 { margin: .4rem 0 1rem !important; }
+  .registrar { grid-template-columns: 1fr 1fr; gap: 0 2.800rem; align-items: start; } .registrar > .guardar-l { grid-column: 1 / -1; } .registrar > div > h3:first-child { margin-top: 0; }
+  .t-calendario .l-der > .tenue { text-align: left; }
+  .patrones { display: grid; grid-template-columns: 1fr 1fr; gap: 2.600rem 5rem; align-items: start; } .patrones > .seccion { margin: 0; } .patrones > :nth-child(2) { grid-row: 2; } .patrones > :nth-child(3) { grid-column: 2; grid-row: 1; } .patrones > :nth-child(4) { grid-column: 2; grid-row: 2; }
+}

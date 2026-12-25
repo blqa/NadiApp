@@ -3,3 +3,11 @@
 .aguja { position: absolute; left: 50%; top: -.7rem; width: 2.100rem; height: 2.700rem; transform: translateX(-50%); transform-origin: 50% 20%; background: var(--tinta); clip-path: path("M17 43C7 24 2 18 2 12A15 12 0 0 1 32 12C32 18 27 24 17 43Z"); z-index: 2; }
 .rueda button { position: absolute; left: 50%; top: 50%; width: 5.600rem; height: 5.600rem; margin: -2.800rem; border-radius: 50%; background: #fffdf8; color: #2b2147; text-align: center; font-family: var(--rotulo); font-weight: 600; font-size: 1.400rem; box-shadow: 0 0 0 5px #3a2f63, 0 8px 18px #0006; transition: transform .2s var(--resorte); } .rueda button:active { transform: scale(.92); }
 .ops { margin: 1rem 0 1.200rem; } .ops li { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--linea); min-height: 3rem; } .ops svg { width: 1.150rem; color: var(--tinta-3); } .ops button:disabled { opacity: .25; }
+
+/* ---------- En la computadora: la rueda grande y las opciones a un lado ---------- */
+:root[data-pc="grande"] {
+  .ruleta { display: grid; grid-template-columns: minmax(0, 1fr) 25rem; grid-template-rows: auto auto 1fr; column-gap: 4.500rem; align-items: start; }
+  .rueda { grid-column: 1; grid-row: 1 / span 3; position: sticky; top: 2.400rem; width: min(100%, 100dvh - 5.500rem, 44rem); margin: .6rem auto 0; } .rueda button { width: 7.400rem; height: 7.400rem; margin: -3.700rem; font-size: 1.800rem; } .rueda button:not(:disabled):hover { transform: scale(1.060); } .aguja { scale: 1.300; transform-origin: 50% 20%; }
+  .ruleta > :is(.fichas, h1, .lado-ruleta) { grid-column: 2; } .ruleta h1 { text-align: left; place-items: center start; font-size: 3rem; min-height: 6.500rem; } .ops { margin-bottom: 1.500rem; }
+}
+:root[data-pc="media"] .rueda { width: min(100%, 34rem); margin: 0 auto; }

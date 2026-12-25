@@ -21,6 +21,8 @@ history.replaceState({ i: indice }, "");
 
 export const useRuta = () => useSyncExternalStore(f => { oyentes.add(f); return () => oyentes.delete(f); }, () => actual);
 export const rutaActual = () => actual;
+/** La dirección todavía es la de esta pantalla (no va ya en camino a otra) */
+export const sigoAqui = () => leer() === actual;
 
 /** Se acomoda a la altura  y . Si la pantalla todavía está creciendo la va alcanzando,
     a menos que la persona ya esté moviendo algo. */

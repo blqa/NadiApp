@@ -6,6 +6,7 @@ import { Cabeza, Cargando, Quien } from "@/piezas/comunes";
 import { intentar } from "@/piezas/avisos";
 import { chispas } from "@/piezas/chispas";
 import { toque } from "@/util/toque";
+import { usePC, useTeclas } from "@/util/pc";
 import "./esto.css";
 
 type D = Partial<Record<"Nadia" | "Luis", Record<string, number>>>;
@@ -22,11 +23,12 @@ export const PARES: [string, string][] = [
 ];
 
 export default function EstoAquello() {
-  const yo = useYo(), ruta = `${NUESTRO}/juegos/estoaquello`, d = useDoc<D>(ruta).valor, [ver, setVer] = useState<number | null>(null), [lista, setLista] = useState(false);
+  const yo = useYo(), ruta = `${NUESTRO}/juegos/estoaquello`, d = useDoc<D>(ruta).valor, [ver, setVer] = useState<number | null>(null), [lista, setLista] = useState(false), pc = usePC();
   const m = d?.[yo.nombre] ?? {}, s = d?.[yo.otro] ?? {}, faltan = useMemo(() => PARES.map((_, i) => i).filter(i => m[i] == null), [d, yo.nombre]);
   const juntos = PARES.map((_, i) => i).filter(i => m[i] != null && s[i] != null), igual = juntos.filter(i => m[i] === s[i]).length, i = ver ?? faltan.find(x => s[x] != null) ?? faltan[0], p = PARES[i];
+  useTeclas(k => { const v = k === "ArrowLeft" ? 0 : k === "ArrowRight" ? 1 : -1, b = v < 0 || lista || !p ? null : document.querySelectorAll<HTMLElement>(".partida:last-of-type .lado")[v]; if (!b) return; const r = b.getBoundingClientRect(); elegir(v, { clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }); });
   if (d === undefined) return <main className="pagina"><Cabeza casa="jugar" /><Cargando /></main>;
-  function elegir(v: number, e: React.MouseEvent) {
+  function elegir(v: number, e: { clientX: number; clientY: number }) {
     if (ver != null) return; setVer(i); const c = s[i] === v; toque(c ? [10, 40, 16] : 8);
     if (c) chispas(e.clientX, e.clientY, { cuantas: 24, arriba: false }); intentar(poner(ruta, { [yo.nombre]: { [i]: v } }));
     setTimeout(() => setVer(null), s[i] == null ? 700 : 1700);
@@ -42,6 +44,7 @@ export default function EstoAquello() {
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.div key={i} className="partida" initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "-100%" }} transition={{ type: "spring", damping: 30, stiffness: 260 }}>
             {p.map((t, v) => <button key={t} type="button" className={`lado${mia === v ? " mio" : ver != null && mia != null ? " no" : ""}`} onClick={e => elegir(v, e)}><strong>{t}</strong><span className="quien-eligio">{mia === v && <motion.i initial={{ scale: 0 }} animate={{ scale: 1 }}><Quien n={yo.nombre} tam="3rem" /></motion.i>}{ver === i && s[i] === v && <motion.i initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: .35, type: "spring", damping: 12 }}><Quien n={yo.otro} tam="3rem" /></motion.i>}</span></button>)}
+            {pc && <><kbd className="tecla-i" aria-hidden="true">←</kbd><kbd className="tecla-d" aria-hidden="true">→</kbd></>}
             <b className="o">{ver === i && s[i] != null && mia != null ? (mia === s[i] ? "¡Igual!" : "Uy") : "o"}</b>
           </motion.div>
         </AnimatePresence>

@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { Bath, Clapperboard, Coffee, Gift, HandHeart, Heart, IceCreamCone, MapPinned, Moon, Music, Plus, ShoppingBag, Sparkles, Trash2, Utensils, type LucideIcon } from "lucide-react";
 import { NUESTRO, agregar, cambiar, quitar, useCol, type Con } from "@/nube";
 import { useYo } from "@/nube/sesion";
-import { ir } from "@/ruta";
+import { ir, sigoAqui } from "@/ruta";
 import { Cabeza, Cargando } from "@/piezas/comunes";
 import { Hoja, Seguro } from "@/piezas/Hoja";
 import { avisar, intentar } from "@/piezas/avisos";
@@ -26,14 +26,14 @@ export default function Vales({ partes }: { partes: string[] }) {
       <Cabeza casa="nosotros" derecha={<button type="button" className="boton chiquito" onClick={() => setForma(true)}><Plus />Regalar</button>} />
       <h1 className="titulo">Vales</h1>
       <p className="entrada">Se regalan, se guardan y se cobran cuando uno quiera.</p>
-      {cargando ? <Cargando /> : <>
-        <h2 className="de-quien-vale">Los tuyos</h2>
-        {mios.length ? mios.map(v => <Boleto key={v.id} v={v} roto={roto === v.id} accion={<button type="button" onClick={() => setUsar(v)}>Usar</button>} />) : <p className="tenue">No tienes vales por ahora. Échale una indirecta a {yo.otro}.</p>}
-        <h2 className="de-quien-vale">Los que le diste a {yo.otro}</h2>
-        {dados.length ? dados.map(v => <Boleto key={v.id} v={v} accion={<button type="button" onClick={() => intentar(quitar(`${NUESTRO}/vales/${v.id}`), "Vale quitado")} aria-label="Quitar este vale"><Trash2 /></button>} />) : <button type="button" className="boton suave" onClick={() => setForma(true)}><Plus />Regalarle uno</button>}
-        {usados.length > 0 && <><h2 className="de-quien-vale">Ya cobrados</h2><ul className="cobrados">{usados.slice(0, 20).map(v => <li key={v.id}><s>{v.titulo}</s><small>{v.para === yo.nombre ? "Lo usaste" : `Lo usó ${v.para}`} el {fechaLarga(new Date(v.usado!))}</small></li>)}</ul></>}
-      </>}
-      <Hoja abierta={forma} cerrar={() => { setForma(false); if (partes[0]) ir("vales", { reemplazar: true, paso: "nada" }); }} titulo={`Un vale para ${yo.otro}`}><Forma listo={() => setForma(false)} /></Hoja>
+      {cargando ? <Cargando /> : <div className="grupos-vales">
+        <section><h2 className="de-quien-vale">Los tuyos</h2>
+        {mios.length ? mios.map(v => <Boleto key={v.id} v={v} roto={roto === v.id} accion={<button type="button" onClick={() => setUsar(v)}>Usar</button>} />) : <p className="tenue">No tienes vales por ahora. Échale una indirecta a {yo.otro}.</p>}</section>
+        <section><h2 className="de-quien-vale">Los que le diste a {yo.otro}</h2>
+        {dados.length ? dados.map(v => <Boleto key={v.id} v={v} accion={<button type="button" onClick={() => intentar(quitar(`${NUESTRO}/vales/${v.id}`), "Vale quitado")} aria-label="Quitar este vale"><Trash2 /></button>} />) : <button type="button" className="boton suave" onClick={() => setForma(true)}><Plus />Regalarle uno</button>}</section>
+        {usados.length > 0 && <section className="ya"><h2 className="de-quien-vale">Ya cobrados</h2><ul className="cobrados">{usados.slice(0, 20).map(v => <li key={v.id}><s>{v.titulo}</s><small>{v.para === yo.nombre ? "Lo usaste" : `Lo usó ${v.para}`} el {fechaLarga(new Date(v.usado!))}</small></li>)}</ul></section>}
+      </div>}
+      <Hoja abierta={forma} cerrar={() => { setForma(false); if (partes[0] && sigoAqui()) ir("vales", { reemplazar: true, paso: "nada" }); }} titulo={`Un vale para ${yo.otro}`}><Forma listo={() => setForma(false)} /></Hoja>
       <Seguro abierta={!!usar} cerrar={() => setUsar(null)} titulo="¿Lo usas ahora?" texto={usar ? `“${usar.titulo}”. Solo se puede una vez.` : ""} si="Sí, cobrarlo" hacer={() => usar && gastar(usar)} />
     </main>
   );

@@ -8,6 +8,7 @@ import { intentar } from "@/piezas/avisos";
 import { chispasEn } from "@/piezas/chispas";
 import { semilla } from "@/util/azar";
 import { cuando, difDias, fechaConDia, idDia, mayus } from "@/util/fechas";
+import { usePC } from "@/util/pc";
 import { useVisto } from "@/util/visto";
 import { toque } from "@/util/toque";
 import { Dibujo, leerDibujo } from "./Dibujo";
@@ -24,7 +25,7 @@ type N = Con<Nota & { ramo?: string; florero?: string; papel?: number; color?: n
 type Reac = Partial<Record<"Nadia" | "Luis", string>>;
 
 export default function Buzon() {
-  const yo = useYo(), { valor, cargando } = useNotas(), reac = useCol<Reac>(`${NUESTRO}/reacciones`).valor;
+  const yo = useYo(), pc = usePC(), { valor, cargando } = useNotas(), reac = useCol<Reac>(`${NUESTRO}/reacciones`).valor;
   const [borrar, setBorrar] = useState<N | null>(null), [reaccionar, setReaccionar] = useState<N | null>(null), [visto] = useState(buzonVisto);
   useEffect(() => { marcarBuzon(); return marcarBuzon; }, [valor?.length]);
   const dias = useMemo(() => {
@@ -38,7 +39,7 @@ export default function Buzon() {
     <main className="pagina buzon">
       <Cabeza casa="hoy" />
       <h1 className="titulo">El buzón</h1>
-      <p className="entrada">Notitas, dibujos y ramos. Para dejar uno, toca el corazón de abajo.</p>
+      <p className="entrada">Notitas, dibujos y ramos. Para dejar uno, toca {pc === "grande" ? `“Mandarle algo a ${yo.otro}”` : pc ? "el corazón" : "el corazón de abajo"}.</p>
       {cargando ? <Cargando /> : !dias.length ? (
         <div className="vacio"><svg className="dibujo" viewBox="0 0 120 110" aria-hidden="true"><path d="M20 48C20 32 32 22 46 22H88C102 22 112 34 112 48V82H20Z" fill="var(--otro)" /><path d="M20 48C20 32 32 22 46 22S72 32 72 48V82H20Z" fill="var(--yo)" /><rect x="58" y="82" width="12" height="26" fill="var(--cafe)" /><path d="M32 52H60" stroke="var(--fondo)" strokeWidth="5" strokeLinecap="round" /><path d="M94 22V6H108V14H98" fill="none" stroke="var(--cempa)" strokeWidth="5" strokeLinejoin="round" /></svg><h2>Está vacío</h2><p>La primera notita la puedes dejar tú.</p></div>
       ) : dias.map(([d, l]) => {
@@ -46,7 +47,7 @@ export default function Buzon() {
         return (
           <section key={d} className="dia">
             <h2>{n === 0 ? "Hoy" : n === 1 ? "Ayer" : mayus(fechaConDia(f))}</h2>
-            {l.map(x => <Papelito key={x.id} n={x} mio={x.uid === yo.uid} nuevo={x.uid !== yo.uid && msDe(x.creado) > visto} r={de(x.id)} borrar={() => setBorrar(x)} reaccionar={() => setReaccionar(x)} />)}
+            <div className="notas">{l.map(x => <Papelito key={x.id} n={x} mio={x.uid === yo.uid} nuevo={x.uid !== yo.uid && msDe(x.creado) > visto} r={de(x.id)} borrar={() => setBorrar(x)} reaccionar={() => setReaccionar(x)} />)}</div>
           </section>
         );
       })}

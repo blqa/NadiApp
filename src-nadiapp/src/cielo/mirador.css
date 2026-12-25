@@ -10,7 +10,7 @@
 .mirador .luna svg { width: 3.7rem; height: 3.7rem; overflow: visible; filter: drop-shadow(0 0 16px #fff6d8aa) drop-shadow(0 0 48px #cfc4ff66); }
 .mirador .nubes { inset: 0 0 38% 0; z-index: 3; pointer-events: none; }
 .mirador .nubes svg { position: absolute; left: 0; fill: var(--s-nube); overflow: visible; animation: pasa linear infinite; }
-@keyframes pasa { from { transform: translateX(-12rem); } to { transform: translateX(34rem); } }
+@keyframes pasa { from { transform: translateX(-12rem); } to { transform: translateX(max(34rem, var(--fin, 34rem))); } }
 .mirador .gris { inset: 0; z-index: 2; background: linear-gradient(#5e6880, #a9b0c2 60%); opacity: var(--gris, 0); transition: opacity 1.2s; pointer-events: none; }
 :root[data-tema="noche"] .mirador .gris { background: linear-gradient(#14142f, #3b3a5f 60%); }
 .mirador .paisaje { inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
@@ -50,3 +50,33 @@
 .mirador .clima { z-index: 6; right: var(--lado); bottom: 1rem; }
 .mirador .toca { z-index: 7; border-radius: 30px; }
 .mirador .flores-muro { z-index: 6; overflow: visible; pointer-events: none; }
+
+/* ---------- En la computadora: la ciudad completa ---------- */
+:root[data-pc] {
+  .mirador { height: clamp(24rem, 61svh, 40rem); cursor: grab; }
+  .mirador::after { content: ""; z-index: 5; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--fondo); position: absolute; }
+  .puerta .mirador { cursor: default; }
+  .mirador.moviendo { cursor: grabbing; }
+  .mirador.sobre-estrella { cursor: pointer; }
+  .mirador .saluda { top: 1.900rem; right: auto; max-width: min(30rem, 46%); }
+  .mirador .saluda h1 { font-size: 3.300rem; max-width: none; white-space: nowrap; }
+  .mirador .saluda p { max-width: 38ch; margin-top: .55rem; font-size: 1.120rem; text-wrap: balance; }
+  .mirador .estrella-dice.flota { pointer-events: none; }
+  .mirador .nubes { inset: 0 0 34% 0; -webkit-mask-image: linear-gradient(90deg, #0004, #000 46%); mask-image: linear-gradient(90deg, #0004, #000 46%); }
+  .mirador .hora { left: var(--lado); top: 1.900rem; transform: none; font-size: 3.300rem; line-height: 1; }
+  .mirador .sol i { width: 25rem; height: 25rem; }
+  .mirador .luna svg { width: 4rem; height: 4rem; }
+}
+.panorama .globo { animation: flota 9s ease-in-out infinite alternate; }
+@keyframes flota { from { transform: translate(-5px, 4px); } to { transform: translate(7px, -7px); } }
+.panorama .globos { opacity: var(--globos, 1); transition: opacity 1s; }
+:root[data-tema="noche"] .panorama .globos { opacity: 0; }
+.panorama .banderita { transform-origin: 0 -88px; animation: ondea 2.600s ease-in-out infinite alternate; }
+@keyframes ondea { from { transform: skewY(-5deg); } to { transform: skewY(6deg) scaleX(.9); } }
+.panorama .casitas { filter: brightness(var(--s-ropa)) saturate(.82); opacity: .92; }
+.mirador .panorama { will-change: transform; }
+.panorama .cabina { animation: cabina 45s linear infinite; }
+@keyframes cabina { from { transform: translate(var(--x0), var(--y0)); } to { transform: translate(var(--x1), var(--y1)); } }
+.panorama .vaporcito { animation: vaporcito 3s ease-out infinite; }
+@keyframes vaporcito { 0% { opacity: 0; transform: translateY(2px); } 40% { opacity: .8; } 100% { opacity: 0; transform: translateY(-4px); } }
+.panorama .apaga { animation: tita 6s steps(1) infinite reverse; }

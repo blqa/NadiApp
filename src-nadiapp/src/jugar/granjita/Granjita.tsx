@@ -7,6 +7,7 @@ import { chispas } from "@/piezas/chispas";
 import { Cargando } from "@/piezas/comunes";
 import { cuando } from "@/util/fechas";
 import { toque } from "@/util/toque";
+import { useTeclas } from "@/util/pc";
 import { conectar, idCasilla, type Granja, type Herramienta, type Resultado } from "./nube";
 import { CULTIVOS, NOMBRE, otro, type CultivoId, type DecorId, type Jugador } from "./datos";
 import type { Encargo, EstadoGranja, Mascota, Parcela, Presencia, Regalo } from "./tipos";
@@ -54,6 +55,7 @@ export default function Granjita() {
     if (caja && (h === "cosechar" || r.amor)) chispas(caja.left + caja.width / 2, caja.top + caja.height / 2, { cuantas: r.dorada ? 26 : 9, formas: r.amor && h === "regar" ? ["corazon"] : ["petalo", "estrella"], colores: r.dorada ? ["#ffcf4a", "#ffe7a8", "#f2b632"] : undefined, arriba: false, fuerza: r.dorada ? .9 : .55 });
   }, [g, herr, semilla, decor, ocupadas, hacer]);
 
+  useTeclas(k => { const h = (["mano", "arar", "sembrar", "regar", "cosechar", "decorar"] as const)[Number(k) - 1]; if (h) { setHerr(h); toque(6); } });
   const pendientes = useMemo(() => cofre.filter(r => r.para === g.yo && !r.abiertoAt).length, [cofre, g]);
   if (error && !estado) return <main className="pagina"><div className="vacio" style={{ paddingTop: "9rem" }}><h2>No abrió la granjita</h2><p>Revisa tu internet y vuelve a intentar.</p><button type="button" className="boton" onClick={() => location.reload()}>Reintentar</button></div></main>;
   if (!estado) return <main className="pagina"><Cargando /></main>;

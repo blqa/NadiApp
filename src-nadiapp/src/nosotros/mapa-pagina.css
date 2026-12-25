@@ -11,3 +11,24 @@
 .sitios span { display: grid; gap: .15rem; padding: .2rem .3rem; } .sitios strong { font-family: var(--rotulo); font-weight: 600; font-size: 1.250rem; line-height: 1.100; } .sitios small { color: var(--tinta-2); font-size: .89rem; line-height: 1.350; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .sitios .enlace { padding: 0 .3rem; min-height: 2.400rem; margin-top: .15rem; font-size: .95rem; }
 .mapa-pagina .leaflet-bottom { bottom: 0; }
+
+/* ---------- En la computadora: la lista de lugares a la izquierda ---------- */
+:root[data-pc] {
+  .mapa-pagina .encima { left: 1.500rem; right: auto; top: 1.500rem; width: 21.500rem; padding: 0; z-index: 3; }
+  .mapa-pagina .encima .cabeza { position: static; display: flex; justify-content: space-between; align-items: center; height: 4.200rem; padding: 0 .8rem 0 1.300rem; margin: 0; }
+  .mapa-pagina h1 { font-size: 1.900rem; padding: 0; margin: 0; background: none; box-shadow: none; }
+  .mapa-pagina .encima button { background: none; box-shadow: none; } .mapa-pagina .encima button:hover { background: var(--hoja-2); }
+  .mapa-pagina .sitios { left: 1.500rem; right: auto; top: 1.500rem; bottom: auto; width: 21.500rem; max-height: calc(100dvh - 3rem); display: block; overflow: hidden auto; scroll-snap-type: none; padding: 4.200rem .6rem .7rem; background: linear-gradient(var(--hoja), var(--hoja)); border-radius: 28px; box-shadow: var(--sombra-alta); scrollbar-width: thin; scrollbar-color: var(--linea) transparent; }
+  .sitios article { width: auto; max-width: none; padding: .55rem .6rem; border-radius: 20px; background: none; box-shadow: none; transition: background-color .2s; }
+  .sitios article:hover { background: color-mix(in srgb, var(--hoja-2) 50%, var(--hoja)); }
+  .sitios article[aria-current] { background: var(--yo-suave); }
+  .sitios article > button:first-child { grid-template-columns: 3.800rem 1fr; }
+  .sitios article > button:first-child:not(:has(img)) { grid-template-columns: 1fr; }
+  .sitios img { width: 3.800rem; height: 3.800rem; border-radius: 15px; }
+  .sitios strong { font-size: 1.150rem; }
+  .sitios .enlace { display: none; } .sitios article[aria-current] .enlace { display: inline-flex; margin-left: 4.400rem; }
+  .mapa-pagina .encima::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--hoja); border-radius: 28px 28px 0 0; }
+  .leaflet-touch .leaflet-bar, .leaflet-bar { border: 0; border-radius: 18px; overflow: hidden; box-shadow: var(--sombra-alta); margin: 0 1.500rem 2.400rem 0; }
+  .leaflet-bar a { width: 2.750rem !important; height: 2.750rem !important; line-height: 2.600rem !important; font-size: 1.400rem !important; background: var(--hoja); color: var(--tinta); border-color: var(--linea); }
+  .leaflet-bar a:hover { background: var(--hoja-2); color: var(--tinta); }
+}

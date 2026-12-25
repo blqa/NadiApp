@@ -40,3 +40,28 @@
 .papel-carta ::placeholder { color: #b3a6c4; opacity: 1; }
 .papel-carta .firma { font-family: var(--rotulo); font-weight: 500; font-size: 1.700rem; justify-self: end; transform: rotate(-3deg); margin-top: .6rem; }
 .de-capsula { margin-bottom: 1.200rem; } .de-capsula small { display: block; margin-top: .5rem; color: var(--tinta-2); }
+
+/* ---------- En la computadora: una cómoda con varios cajones ---------- */
+:root[data-pc] {
+  .cajones { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2.200rem; align-items: end; margin-top: 2rem; max-width: 100%; }
+  .cajon { margin: 0; }
+  .sobre:hover { transform: translateY(-1.300rem) rotate(-.6deg); }
+  .cuandos { grid-template-columns: repeat(auto-fill, minmax(12.500rem, 1fr)); gap: 2rem 1.900rem; }
+  .cuandos button:hover .sobrecito { transform: translateY(-6px) rotate(-2deg); }
+  .poemas { display: block; columns: 19rem 3; column-gap: 1.900rem; margin-top: 1.800rem; }
+  .poemas button { display: block; width: 100%; margin-bottom: 1.900rem; break-inside: avoid; padding: 1.700rem 1.600rem 1.400rem; transition: transform .3s var(--resorte); }
+  .poemas button:hover, .poemas button:nth-child(even):hover { transform: rotate(0) translateY(-5px); }
+  .capsulas { grid-template-columns: repeat(auto-fill, minmax(24rem, 1fr)); gap: .4rem 2.400rem; }
+  .capsulas button, .capsulas button + button { border-top: 0; border-bottom: 1px solid var(--linea); }
+  .capsulas button:hover .capsula { animation: tiembla .3s; }
+  .papel-carta { padding: 2.600rem 3rem 1.900rem; min-height: calc(100dvh - 11rem); grid-template-rows: auto 1fr auto; }
+  .papel-carta input { font-size: 2.300rem; } .papel-carta textarea { font-size: 1.380rem; }
+}
+:root[data-pc="grande"] {
+  .escribir:not(.diario) { display: grid; grid-template-columns: 17rem minmax(0, 46rem); grid-template-rows: auto auto 1fr; justify-content: center; column-gap: 4rem; align-items: start; }
+  .escribir .cabeza { grid-column: 1 / -1; } .escribir > .papel-carta { grid-column: 2; grid-row: 2 / span 2; }
+  .escribir .fichas { flex-direction: column; align-items: stretch; } .escribir .fichas .ficha { justify-content: center; }
+  .escribir > .centro { grid-column: 1; text-align: left; }
+}
+.abriendo .entero { transition: none; }
+:root[data-pc] .abriendo .entero { width: 25rem; }

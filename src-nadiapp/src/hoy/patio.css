@@ -17,3 +17,8 @@
 .patio .gatito svg { overflow: visible; }
 .patio .gatito .cola { animation: cola 3.200s ease-in-out infinite; transform-origin: -9px -6px; }
 @keyframes cola { 50% { transform: rotate(14deg); } }
+:root[data-pc] {
+  .patio { margin: 0; padding: 0 .8rem 2.200rem; }
+  .patio .loma { border-radius: 0 0 40px 40px; }
+  .patio button:hover .figura { transform: translateY(-5px); }
+}

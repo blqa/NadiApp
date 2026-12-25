@@ -6,6 +6,8 @@ import { useSesion } from "./nube/sesion";
 import { olvidarTodo } from "./nube";
 import { ponerCieloTema } from "./tema";
 import { Barra } from "./Barra";
+import { Menu } from "./Menu";
+import { usePC } from "./util/pc";
 import { Puerta } from "./Puerta";
 import { Avisos } from "./piezas/avisos";
 import { Cargando } from "./piezas/comunes";
@@ -60,8 +62,8 @@ alPreparar(ruta => traer(ruta.split("/")[0]));
 const TAB: Record<string, string> = {
   hoy: "hoy", pregunta: "hoy", animos: "hoy",
   nosotros: "nosotros", historia: "nosotros", mapa: "nosotros", numeros: "nosotros", suenos: "nosotros", cartas: "nosotros", biblioteca: "nosotros", razones: "nosotros", canciones: "nosotros", vales: "nosotros", codigo: "nosotros", cumple: "nosotros",
-  jugar: "jugar", hijitos: "jugar", ruleta: "jugar", esto: "jugar", personalidad: "jugar",
-  yo: "yo", ajustes: "yo", diario: "yo", deseos: "yo", pelis: "yo",
+  jugar: "jugar", hijitos: "jugar", ruleta: "jugar", esto: "jugar", personalidad: "jugar", granjita: "jugar", prado: "jugar", match: "jugar",
+  yo: "yo", ajustes: "yo", diario: "yo", deseos: "yo", pelis: "yo", luna: "yo", nadinero: "yo",
 };
 
 /** Si se publicó una versión nueva mientras la app estaba abierta, el código viejo ya no existe: se recarga una vez */
@@ -93,7 +95,7 @@ function Vista({ ruta }: { ruta: string }) {
 }
 
 export function App() {
-  const { fase } = useSesion(), ruta = useRuta(), n = ruta.split("/")[0], lugar = LUGARES[n] ?? LUGARES.hoy;
+  const { fase } = useSesion(), ruta = useRuta(), n = ruta.split("/")[0], lugar = LUGARES[n] ?? LUGARES.hoy, pc = usePC();
 
   useEffect(() => {
     const ver = () => { const c = cieloDe(new Date()); ponerCieloTema(c.noche, c.p.c1); };
@@ -119,9 +121,10 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       {!lugar.cielo && <div className="cejilla" aria-hidden="true" />}
+      {pc === "grande" && <Menu ruta={ruta} />}
       <Red key={n}><Vista ruta={ruta} /></Red>
-      {lugar.barra !== false && <Barra tab={TAB[n] ?? ""} />}
-      {lugar.paseo !== false && <Paseo />}
+      {pc !== "grande" && (pc || lugar.barra !== false) && <Barra tab={TAB[n] ?? (pc && n === "buzon" ? "hoy" : "")} />}
+      {pc !== "grande" && lugar.paseo !== false && <Paseo />}
       <Avisos />
     </MotionConfig>
   );

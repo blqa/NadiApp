@@ -29,3 +29,23 @@
 .p-meses { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem .8rem; margin: .8rem 0 .3rem; } .p-meses label { display: grid; gap: .25rem; min-width: 0; font-size: .87rem; color: var(--tinta-2); } .p-meses .caja { color: var(--tinta); min-height: 2.750rem; padding-block: .5rem; } .guia-d { display: grid; gap: .35rem; } .guia-d h3 { margin-top: .8rem; } .guia-d p:last-child { margin-top: .8rem; }
 .mini-dinero > span:last-child { display: grid; } .monedita { position: relative; width: 4.600rem; height: 5.300rem; margin: 0 auto; } .monedita i { position: absolute; left: 0; bottom: 0; width: 4.600rem; height: 2.700rem; border-radius: 50%; background: var(--moneda); box-shadow: 0 .55rem 0 var(--moneda-2), inset 0 0 0 .45rem var(--moneda), inset 0 0 0 .62rem var(--moneda-2); } .monedita i:nth-child(1) { bottom: .55rem; } .monedita i:nth-child(2) { bottom: 1.350rem; left: .4rem; } .monedita i:nth-child(3) { bottom: 2.150rem; left: -.1rem; } .mini-dinero { text-align: center; }
 @media (max-width: 22rem) { .del-mes { grid-template-columns: minmax(0, 32%) minmax(0, 1fr); } .del-mes dl div { font-size: .85rem; gap: .35rem; } }
+
+/* ---------- En la computadora ---------- */
+:root[data-pc] {
+  main.dinero.pagina { max-width: 42rem; }
+  .palomita:hover i { box-shadow: inset 0 0 0 2px var(--yo); } .quincena-sig { transition: transform .25s var(--resorte); } .quincena-sig:hover { transform: translateY(-3px); }
+  .del-mes { grid-template-columns: 13.500rem minmax(0, 1fr); gap: 1.900rem; margin: 0; } .del-mes strong { font-size: 3.600rem; } .del-mes dl { font-size: 1rem; }
+  .cartera { grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 1.400rem; } .tarjeta, .tarjeta + .tarjeta { margin: 0; min-height: 11.800rem; box-shadow: var(--sombra-alta), inset 0 1px 0 #ffffff55; } .tarjeta:hover { transform: translateY(-6px) rotate(-.6deg); }
+  .t-creditos > .boton, .t-meses .un-mes > .boton { width: auto; display: inline-flex; }
+  .cifra { font-size: 4.200rem; }
+  .q-cabeza { grid-template-columns: 3.400rem minmax(0, 1fr) 8rem 1.200rem; gap: 1.400rem; border-radius: 16px; } .q-barras i { height: .75rem; } .q-dia b { font-size: 2rem; }
+  .q-cabeza:hover { background: color-mix(in srgb, var(--hoja-2) 45%, transparent); } .q-dentro > div { max-width: 44rem; margin-left: 4.800rem; }
+  .g-meses small { font-size: .95rem; } .g-meses button i { width: min(2.400rem, 62%); } .g-meses button:hover i { opacity: .8; }
+}
+:root[data-pc="grande"] {
+  .dinero > .t-inicio { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; column-gap: 5rem; align-items: start; }
+  .t-inicio > .cabeza { grid-column: 1 / -1; } .t-inicio > .del-mes { grid-column: 1; } .t-inicio > .d-pagos { grid-column: 2; grid-row: 2 / span 2; } .t-inicio > .quincena-sig { grid-column: 1; } .d-pagos > .seccion:first-child { margin-top: 0; }
+  .dinero .en-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 4.500rem; align-items: start; margin-top: 1rem; } .dinero .en-dos > .seccion { margin: 0; } .dinero .en-dos > div > .campo:first-child { margin-top: 0 !important; } .t-ajustes > .boton { width: auto; display: inline-flex; }
+  .un-credito { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.800rem; align-items: start; } .un-credito > :nth-child(2) { grid-column: 2; grid-row: 1 / span 2; } .un-credito > :nth-child(2) h3 { margin-top: 0 !important; } .un-credito > .guardar-l { grid-column: 1 / -1; }
+  .d-mes { display: grid; grid-template-columns: 1fr 1.150fr; gap: 5rem; align-items: start; margin-top: 2.200rem; } .d-mes > * { margin: 0; }
+}

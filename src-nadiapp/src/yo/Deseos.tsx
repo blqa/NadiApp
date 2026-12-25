@@ -12,6 +12,7 @@ import { nuevoId } from "@/util/azar";
 import { achicar } from "@/util/imagen";
 import { difDias, faltan, hoy0, mayus, miles } from "@/util/fechas";
 import { toque } from "@/util/toque";
+import { usePC } from "@/util/pc";
 import { DibujoDeseo } from "./dibujosDeseo";
 import "./deseos.css";
 
@@ -34,7 +35,7 @@ function proxima(yo: string) {
 }
 
 export default function Deseos({ partes }: { partes: string[] }) {
-  const yo = useYo(), miP: Dueno = yo.esLuis ? "p2" : "p1", { valor, cargando } = useCol<Deseo>(COL), sec = useCol<{ e: string }>(`${mio()}/secretos`).valor;
+  const yo = useYo(), pc = usePC(), miP: Dueno = yo.esLuis ? "p2" : "p1", { valor, cargando } = useCol<Deseo>(COL), sec = useCol<{ e: string }>(`${mio()}/secretos`).valor;
   const [de, setDe] = useState<Dueno>(partes[0] === "suyos" ? (miP === "p1" ? "p2" : "p1") : miP), [oc, setOc] = useState(""), [q, setQ] = useState<string | null>(null), [ver, setVer] = useState<string | null>(null), [forma, setForma] = useState<{ d?: Con<Deseo> } | null>(null), ult = useRef<Con<Deseo> | undefined>(undefined), uf = useRef(forma); if (forma) uf.current = forma;
   const todos = valor ?? [], cuantos = (o: Dueno) => todos.filter(d => (d.owner || "p1") === o && !d.received).length, NOM: Record<Dueno, string> = { p1: "Nadia", p2: "Luis", both: "Los dos" };
   const l = useMemo(() => todos.filter(d => (d.owner || "p1") === de && (!oc || (d.occasion || "general") === oc) && (!q || `${d.title} ${d.store} ${d.notes}`.toLowerCase().includes(q.toLowerCase()))).sort((a, b) => (b.priority || 2) - (a.priority || 2) || (b.createdAtMs ?? 0) - (a.createdAtMs ?? 0)), [valor, de, oc, q]), pend = l.filter(d => !d.received), dados = l.filter(d => d.received), total = pend.reduce((n, d) => n + (Number(d.price) || 0), 0);
@@ -46,17 +47,17 @@ export default function Deseos({ partes }: { partes: string[] }) {
   }
   return (
     <main className="pagina deseos">
-      <Cabeza casa="yo" derecha={<div style={{ display: "flex" }}><button type="button" className="redondo" aria-label="Buscar" aria-pressed={q != null} onClick={() => setQ(q == null ? "" : null)}>{q == null ? <Search /> : <X />}</button>{pend.length > 0 && <button type="button" className="redondo" aria-label="Compartir la lista" onClick={mandar}><Share2 /></button>}</div>} />
+      <Cabeza casa="yo" derecha={<div style={{ display: "flex", alignItems: "center", gap: pc ? ".3rem" : undefined }}><button type="button" className="redondo" aria-label="Buscar" aria-pressed={q != null} onClick={() => setQ(q == null ? "" : null)}>{q == null ? <Search /> : <X />}</button>{pend.length > 0 && <button type="button" className="redondo" aria-label="Compartir la lista" onClick={mandar}><Share2 /></button>}{pc && <button type="button" className="boton chiquito" onClick={() => setForma({})}><Plus />{de === miP ? "Pedir un deseo" : "Agregar"}</button>}</div>} />
       <h1 className="titulo">Deseos</h1><p className="entrada" style={{ marginBottom: "1.1rem" }}>{proxima(yo.nombre)}</p>
       <div className="duenos" role="tablist" aria-label="De quién">{orden.map(o => <button key={o} type="button" role="tab" aria-selected={de === o} className={o} onClick={() => { setDe(o); setOc(""); toque(5); }}><b>{NOM[o]}</b><small>{cuantos(o) || "nada"}</small></button>)}</div>
       {q != null && <input className="caja" autoFocus value={q} onChange={e => setQ(e.target.value)} placeholder="Buscar un deseo o una tienda" aria-label="Buscar" style={{ marginBottom: "1rem" }} />}
       {ocs.length > 1 && <div className="fichas corre" style={{ marginBottom: "1.1rem" }}><button type="button" className="ficha" aria-pressed={!oc} onClick={() => setOc("")}>Todo</button>{ocs.map(([k, n]) => <button key={k} type="button" className="ficha" aria-pressed={oc === k} onClick={() => setOc(oc === k ? "" : k)}>{n}</button>)}</div>}
       {cargando ? <Cargando /> : pend.length ? <><div className="etiquetas">{pend.map(d => <Etiqueta key={d.id} d={d} secreto={de !== miP ? sec?.find(s => s.id === d.id)?.e : undefined} abrir={() => setVer(d.id)} />)}</div>{total > 0 && <p className="tenue centro" style={{ marginTop: "1.2rem" }}>Todo junto son como ${miles(Math.round(total))}.</p>}</>
         : <div className="vacio"><svg className="dibujo" viewBox="0 0 120 100" aria-hidden="true"><path d="M22 46H98V88C98 92 95 95 91 95H29C25 95 22 92 22 88Z" fill="#8e78d9" /><path d="M14 32H106V48H14Z" fill="#a892ea" /><path d="M53 32H67V95H53Z" fill="#ffc555" /><path d="M60 32C44 34 30 27 33 17C36 8 52 11 60 32ZM60 32C76 34 90 27 87 17C84 8 68 11 60 32Z" fill="none" stroke="#ffc555" strokeWidth="7" strokeLinejoin="round" /></svg><p>{q || oc ? "No hay nada con eso." : de === miP ? "Aquí van las cosas que se te antojan, con su enlace y tu talla. Así nunca te regalan un suéter que no querías." : de === "both" ? "Lo que quieren tener o hacer juntos." : `${NOM[de]} todavía no ha puesto nada.`}</p></div>}
-      <button type="button" className="boton ancho" style={{ marginTop: "1.4rem" }} onClick={() => setForma({})}><Plus />{de === miP ? "Pedir un deseo" : de === "both" ? "Agregar algo de los dos" : `Apuntar algo para ${NOM[de]}`}</button>
+      <button type="button" className="boton ancho pedir" onClick={() => setForma({})}><Plus />{de === miP ? "Pedir un deseo" : de === "both" ? "Agregar algo de los dos" : `Apuntar algo para ${NOM[de]}`}</button>
       {dados.length > 0 && <section className="seccion"><h2>Ya cumplidos</h2><div className="cumplidos">{dados.map(d => <button key={d.id} type="button" onClick={() => setVer(d.id)}><Imagen d={d} /><span>{d.title}</span></button>)}</div></section>}
-      <Hoja abierta={!!v} cerrar={() => setVer(null)} titulo={ult.current?.title ?? ""}>{ult.current && <Ver key={ult.current.id} d={v ?? ult.current} mio={(ult.current.owner || "p1") === miP} e={sec?.find(s => s.id === ult.current!.id)?.e} editar={() => { const d = ult.current; setVer(null); setTimeout(() => setForma({ d }), 380); }} cerrar={() => setVer(null)} />}</Hoja>
-      <Hoja abierta={!!forma} cerrar={() => setForma(null)} titulo={uf.current?.d ? "Cambiar el deseo" : "Un deseo nuevo"}><Forma key={uf.current?.d?.id ?? "n"} d={uf.current?.d} de={de} listo={() => setForma(null)} /></Hoja>
+      <Hoja abierta={!!v} cerrar={() => setVer(null)} clase="ancha" titulo={ult.current?.title ?? ""}>{ult.current && <Ver key={ult.current.id} d={v ?? ult.current} mio={(ult.current.owner || "p1") === miP} e={sec?.find(s => s.id === ult.current!.id)?.e} editar={() => { const d = ult.current; setVer(null); setTimeout(() => setForma({ d }), 380); }} cerrar={() => setVer(null)} />}</Hoja>
+      <Hoja abierta={!!forma} cerrar={() => setForma(null)} clase="ancha" titulo={uf.current?.d ? "Cambiar el deseo" : "Un deseo nuevo"}><Forma key={uf.current?.d?.id ?? "n"} d={uf.current?.d} de={de} listo={() => setForma(null)} /></Hoja>
     </main>
   );
 }

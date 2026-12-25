@@ -15,7 +15,7 @@ const TOPE = 6;
 interface F { id: string; mini: string; grande?: string }
 /** Para guardar un recuerdo nuevo (o cambiar uno que ya subieron) */
 export function FormaRecuerdo({ abierta, cerrar, r, listo }: { abierta: boolean; cerrar: () => void; r?: Con<Recuerdo>; listo: (id: string) => void }) {
-  return <Hoja abierta={abierta} cerrar={cerrar} titulo={r ? "Cambiar el recuerdo" : "Guardar un recuerdo"}><Forma r={r} cerrar={cerrar} listo={listo} /></Hoja>;
+  return <Hoja abierta={abierta} cerrar={cerrar} clase="ancha" titulo={r ? "Cambiar el recuerdo" : "Guardar un recuerdo"}><Forma r={r} cerrar={cerrar} listo={listo} /></Hoja>;
 }
 function Forma({ r, cerrar, listo }: { r?: Con<Recuerdo>; cerrar: () => void; listo: (id: string) => void }) {
   const yo = useYo(), entrada = useRef<HTMLInputElement>(null);

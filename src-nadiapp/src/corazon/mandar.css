@@ -68,3 +68,23 @@
 .caras button[aria-checked="true"] { background: var(--hoja); box-shadow: var(--sombra); }
 .caras button[aria-checked="true"] svg { transform: scale(1.14) rotate(-5deg); }
 .caras[role]:has([aria-checked="true"]) button:not([aria-checked="true"]) { opacity: .62; }
+
+/* ---------- En la computadora ---------- */
+:root[data-pc] {
+  .mandar .cuerpo { padding-top: .4rem; }
+  .hoja.m-inicio { width: min(100% - 4rem, 48rem); }
+  .m-inicio .cuerpo { display: grid; grid-template-columns: 1fr 1.150fr; gap: .8rem 2.200rem; align-items: center; padding-bottom: 2.200rem; }
+  .m-inicio .latido { grid-row: 1 / span 2; padding: 0; } .m-inicio .latido button { width: 12rem; } .m-inicio .cosas { margin: 0; gap: .6rem; }
+  .cosas button:hover, .caras button:hover { background: color-mix(in srgb, var(--hoja-2) 65%, transparent); } .cosas button:hover svg, .caras button:hover svg { transform: rotate(-6deg) scale(1.080); }
+  .cosas svg { width: 4rem; height: 4rem; }
+  .papelito.caja { min-height: 13rem; font-size: 1.300rem; }
+  .colores button:hover::before, .tintas button:hover::before { transform: scale(1.100); }
+  .hoja:is(.m-dibujo, .m-ramo) { width: min(100% - 4rem, 60rem); }
+  .m-dibujo .hacer, .m-ramo .hacer { grid-template-columns: auto minmax(17rem, 1fr); gap: 1rem 2rem; align-content: start; }
+  .m-dibujo .cuaderno { display: contents; } .m-dibujo .hojota { grid-row: 1 / span 6; width: min(36rem, 100dvh - 10.800rem); } .m-dibujo canvas { cursor: crosshair; }
+  .m-dibujo .hacer > .boton, .m-ramo .hacer > .boton { align-self: end; }
+  .hoja.m-ramo { width: min(100% - 4rem, 66rem); } .m-ramo .mesa { grid-row: 1 / span 6; align-self: start; width: min(24rem, 100dvh - 17rem); padding: 1.400rem 1rem; } .m-ramo .mesa .ramo { width: 100%; }
+  .flores-corre { flex-wrap: wrap; margin: 0; padding: 0; overflow: visible; } .flores-corre button { width: 14.280%; border-radius: 16px; padding: .1rem 0 .35rem; } .flores-corre button:hover { background: color-mix(in srgb, var(--hoja-2) 65%, transparent); } .flores-corre button:hover svg { transform: translateY(-4px) scale(1.060); }
+  .flores-corre svg { width: 2.800rem; height: 3.300rem; } .m-ramo .hacer { gap: .8rem 2rem; } .hoja.m-ramo .cuerpo { padding-bottom: 1.300rem; }
+}
+:root[data-pc="media"] :is(.m-dibujo, .m-ramo) .hacer { grid-template-columns: 1fr; } :root[data-pc="media"] :is(.m-dibujo .hojota, .m-ramo .mesa) { grid-row: auto; justify-self: center; }

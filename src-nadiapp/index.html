@@ -27,6 +27,14 @@
       } catch (e) {}
     })();
   </script>
+  <script>
+    /* ¿Teléfono, tablet o computadora? (lo mismo que src/util/pc.ts) */
+    (function () {
+      var r = document.documentElement, a = matchMedia("(min-width: 48rem) and (min-height: 28rem)"), b = matchMedia("(min-width: 70rem) and (min-height: 28rem)");
+      function f() { if (b.matches) r.dataset.pc = "grande"; else if (a.matches) r.dataset.pc = "media"; else delete r.dataset.pc; }
+      f(); a.addEventListener("change", f); b.addEventListener("change", f);
+    })();
+  </script>
   <style>
     html { background: #efedf8; } html[data-tema="noche"] { background: #15122e; }
     #arranque { position: fixed; inset: 0; display: grid; place-items: center; background: linear-gradient(#2c7ccb, #9ccbee 60%, #efedf8); }

@@ -29,7 +29,7 @@ export function Mandar({ abierta, cerrar }: { abierta: boolean; cerrar: () => vo
   const titulos: Record<Paso, string> = { inicio: `Para ${yo.otro}`, nota: "Una notita", dibujo: "Un dibujito", ramo: "Un ramo", animo: "¿Cómo andas?" };
   const listo = (t: string) => { cerrarCapa(); setTimeout(() => { avisar(t); chispas(innerWidth / 2, innerHeight - 60, { cuantas: 26, fuerza: 1.2 }); }, 180); toque([8, 50, 14]); };
   return (
-    <Hoja abierta={abierta} cerrar={cerrar} clase="mandar" titulo={<span className="con-atras">{paso !== "inicio" && <button type="button" className="redondo" onClick={() => setPaso("inicio")} aria-label="Regresar"><ChevronLeft strokeWidth={2.400} /></button>}{titulos[paso]}</span>}>
+    <Hoja abierta={abierta} cerrar={cerrar} clase={`mandar m-${paso}`} titulo={<span className="con-atras">{paso !== "inicio" && <button type="button" className="redondo" onClick={() => setPaso("inicio")} aria-label="Regresar"><ChevronLeft strokeWidth={2.400} /></button>}{titulos[paso]}</span>}>
       {paso === "inicio" && <Inicio elegir={setPaso} />}
       {paso === "nota" && <Nota listo={listo} />}
       {paso === "dibujo" && <Dibujar listo={listo} />}

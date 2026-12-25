@@ -9,6 +9,7 @@ import { chispasEn, fiesta } from "@/piezas/chispas";
 import { alguno } from "@/util/azar";
 import { cuando, fechaLarga } from "@/util/fechas";
 import { toque } from "@/util/toque";
+import { esPC } from "@/util/pc";
 import { cieloDe } from "@/cielo/astro";
 import { COLORES, COMIDAS, ESPECIES, pancita } from "./hijito";
 import { ACOMPANANTE, apapachar, darDeComer, estadoPanza, guardar, useAcompanante, useHijitos, type Hijo } from "./cuidar";
@@ -46,8 +47,9 @@ function Cuarto({ h, cerca, jugar }: { h: Hijo; cerca: boolean; jugar: () => voi
   function comer(e: string) { toque(9); hacer("come", "Ñam, ñam…", 1500); intentar(darDeComer(h, e)); setTimeout(() => { setCor(v => v + 1); hacer("feliz", alguno(["¡Qué rico!", "¡Mi favorito!", "¡Otra, otra!"]), 1500); }, 1500); }
   function mimo() { toque([6, 40, 6]); setCor(v => v + 1); chispasEn(cara.current, { cuantas: 9, fuerza: .8 }); hacer("feliz", alguno(["Prrr…", "¡Más apapachos!", "Te quiero", "Ay, qué rico"]), 1400); intentar(apapachar(h)); }
   function bola() {
-    toque(8); clearTimeout(r.current); setDice(""); pelota.current!.animate([{ transform: "none" }, { transform: "translate(-7rem, -7rem) rotate(-200deg)", offset: .3 }, { transform: "translate(-12.500rem, 0) rotate(-420deg)", offset: .55 }, { transform: "translate(-6rem, -4rem) rotate(-200deg)", offset: .8 }, { transform: "none" }], { duration: 2600, easing: "ease-in-out" });
-    setModo("camina"); setX(-74); setTimeout(() => setX(46), 1300); setTimeout(() => { setX(0); setCor(v => v + 1); hacer("feliz", "¡Otra vez!", 1400); }, 2300); intentar(cambiar(`hijitos/${h.id}`, { carino: mas(1), mimoAt: Date.now() }));
+    const k = esPC() ? 1.7 : 1, va = (x: number, y: number, g: number) => `translate(${x * k}rem, ${y * k}rem) rotate(${g}deg)`; // en la computadora el cuarto es más grande
+    toque(8); clearTimeout(r.current); setDice(""); pelota.current!.animate([{ transform: "none" }, { transform: va(-7, -7, -200), offset: .3 }, { transform: va(-12.5, 0, -420), offset: .55 }, { transform: va(-6, -4, -200), offset: .8 }, { transform: "none" }], { duration: 2600, easing: "ease-in-out" });
+    setModo("camina"); setX(-74 * k); setTimeout(() => setX(46 * k), 1300); setTimeout(() => { setX(0); setCor(v => v + 1); hacer("feliz", "¡Otra vez!", 1400); }, 2300); intentar(cambiar(`hijitos/${h.id}`, { carino: mas(1), mimoAt: Date.now() }));
   }
   return (
     <section className="cuarto" aria-label={h.nombre}>

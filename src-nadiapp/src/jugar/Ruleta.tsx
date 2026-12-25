@@ -8,6 +8,7 @@ import { avisar, intentar } from "@/piezas/avisos";
 import { fiesta } from "@/piezas/chispas";
 import { nuevoId } from "@/util/azar";
 import { sinMovimiento, toque } from "@/util/toque";
+import { usePC } from "@/util/pc";
 import "./ruleta.css";
 
 interface L { id: string; n: string; ops: string[] }
@@ -21,7 +22,7 @@ const cuna = (i: number, n: number, r: number) => { const a = (i / n) * 2 * Math
 
 export default function Ruleta() {
   const ruta = `${NUESTRO}/planes/ruleta`, d = useDoc<{ listas?: L[] }>(ruta).valor, ls = d?.listas?.length ? d.listas : BASE, [cual, setCual] = useState("hacer"), l = ls.find(x => x.id === cual) ?? ls[0];
-  const giro = useMotionValue(0), [rueda, setRueda] = useState(false), [sale, setSale] = useState<string | null>(null), [edita, setEdita] = useState(false), aguja = useRef<HTMLElement>(null), ultimo = useRef(0), n = l.ops.length;
+  const giro = useMotionValue(0), [rueda, setRueda] = useState(false), [sale, setSale] = useState<string | null>(null), [edita, setEdita] = useState(false), aguja = useRef<HTMLElement>(null), ultimo = useRef(0), n = l.ops.length, pc = usePC() === "grande";
   useMotionValueEvent(giro, "change", v => { const k = Math.floor(v / (360 / n)); if (k !== ultimo.current) { ultimo.current = k; if (rueda) { toque(4); aguja.current?.animate([{ transform: "translateX(-50%) rotate(-16deg)" }, { transform: "translateX(-50%)" }], { duration: 110 }); } } });
   function girar(fuerza = 1) {
     if (rueda || n < 2) return; setSale(null); setRueda(true); const g = Math.floor(Math.random() * n), paso = 360 / n, meta = giro.get() - (giro.get() % 360) + 360 * Math.round(4 + fuerza * 2) + (360 - (g + .16 + Math.random() * .68) * paso);
@@ -30,10 +31,11 @@ export default function Ruleta() {
   const guardar = (x: L[]) => intentar(poner(ruta, { listas: x }));
   const cambiaL = (c: Partial<L>) => guardar(ls.map(x => (x.id === l.id ? { ...x, ...c } : x)));
   const ini = useRef<{ x: number; y: number; t: number } | null>(null), tam = n > 9 ? 8.2 : n > 6 ? 9.4 : 11;
+  const editor = <Editar key={l.id} l={l} cambiar={cambiaL} quitar={ls.length > 1 ? () => { const v = ls; guardar(ls.filter(x => x.id !== l.id)); setEdita(false); setCual(ls[0].id); avisar("Ruleta quitada", { texto: "Deshacer", hacer: () => guardar(v) }); } : undefined} />;
   return (
     <main className="pagina ruleta">
-      <Cabeza casa="jugar" derecha={<button type="button" className="redondo" onClick={() => setEdita(true)} aria-label="Cambiar las opciones"><Pencil /></button>} />
-      <div className="fichas corre">{ls.map(x => <button key={x.id} type="button" className="ficha" aria-pressed={x.id === l.id} onClick={() => { if (rueda) return; setCual(x.id); setSale(null); }}>{x.n}</button>)}<button type="button" className="ficha" onClick={() => { const x = { id: nuevoId(), n: "Lista nueva", ops: ["Sí", "No"] }; guardar([...ls, x]); setCual(x.id); setEdita(true); }} aria-label="Otra ruleta"><Plus /></button></div>
+      <Cabeza casa="jugar" derecha={!pc && <button type="button" className="redondo" onClick={() => setEdita(true)} aria-label="Cambiar las opciones"><Pencil /></button>} />
+      <div className="fichas corre">{ls.map(x => <button key={x.id} type="button" className="ficha" aria-pressed={x.id === l.id} onClick={() => { if (rueda) return; setCual(x.id); setSale(null); }}>{x.n}</button>)}<button type="button" className="ficha" onClick={() => { const x = { id: nuevoId(), n: "Lista nueva", ops: ["Sí", "No"] }; guardar([...ls, x]); setCual(x.id); setEdita(!pc); }} aria-label="Otra ruleta"><Plus /></button></div>
       <h1 aria-live="polite" className={sale ? "salio" : ""}>{sale ?? (rueda ? "A ver…" : l.n)}</h1>
       <div className="rueda" onPointerDown={e => { ini.current = { x: e.clientX, y: e.clientY, t: performance.now() }; }} onPointerUp={e => { const o = ini.current; ini.current = null; if (!o) return; const v = Math.hypot(e.clientX - o.x, e.clientY - o.y) / Math.max(16, performance.now() - o.t); girar(Math.min(2.2, .6 + v)); }}>
         <motion.svg viewBox="-104 -104 208 208" style={{ rotate: giro }} aria-hidden="true">
@@ -42,7 +44,7 @@ export default function Ruleta() {
         </motion.svg>
         <i ref={aguja as any} className="aguja" /><button type="button" onClick={e => { e.stopPropagation(); girar(1.2); }} onPointerDown={e => e.stopPropagation()} onPointerUp={e => e.stopPropagation()} disabled={rueda}>Girar</button>
       </div>
-      <Hoja abierta={edita} cerrar={() => setEdita(false)} titulo="Opciones"><Editar key={l.id} l={l} cambiar={cambiaL} quitar={ls.length > 1 ? () => { const v = ls; guardar(ls.filter(x => x.id !== l.id)); setEdita(false); setCual(ls[0].id); avisar("Ruleta quitada", { texto: "Deshacer", hacer: () => guardar(v) }); } : undefined} /></Hoja>
+      {pc ? <section className="lado-ruleta" aria-label="Opciones">{editor}</section> : <Hoja abierta={edita} cerrar={() => setEdita(false)} titulo="Opciones">{editor}</Hoja>}
     </main>
   );
 }

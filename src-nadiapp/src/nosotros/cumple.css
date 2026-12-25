@@ -3,3 +3,16 @@
 .boleto-c { display: block; width: 100%; perspective: 1100px; } .gira-c { display: grid; transform-style: preserve-3d; } .gira-c > span { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 26px; padding: 1.500rem 1.400rem; min-height: 21rem; color: #3a2606; box-shadow: var(--sombra-alta); -webkit-mask: radial-gradient(circle .8rem at 0 50%, #0000 97%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle .8rem at 100% 50%, #0000 97%, #000) 100% 0 / 51% 100% no-repeat; mask: radial-gradient(circle .8rem at 0 50%, #0000 97%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle .8rem at 100% 50%, #0000 97%, #000) 100% 0 / 51% 100% no-repeat; }
 .frente-c { position: relative; display: grid; align-content: space-between; justify-items: center; text-align: center; background: linear-gradient(125deg, #f7dd8a, #d9a93a 32%, #fbe9ae 52%, #c9922a 78%, #f0cf74); background-size: 200% 200%; animation: brilla-oro 5s ease-in-out infinite alternate; } @keyframes brilla-oro { to { background-position: 100% 100%; } } .frente-c small { font-weight: 620; font-size: 1.050rem; } .frente-c strong { font-family: var(--rotulo); font-weight: 600; font-size: 4.600rem; line-height: 1; } .frente-c svg { position: absolute; width: 8.500rem; right: -1.200rem; bottom: -1.400rem; opacity: .13; transform: rotate(45deg); }
 .atras-c { transform: rotateY(180deg); background: #fff8e4; } .atras-c > b { font-family: var(--rotulo); font-weight: 600; font-size: 1.800rem; line-height: 1.100; } .atras-c dl { margin-top: .9rem; } .atras-c dl > div { padding: .45rem 0; border-top: 1px dashed #c9a24a; } .atras-c dt { font-size: .85rem; color: #7a5a1c; } .atras-c dd { font-weight: 620; line-height: 1.300; }
+
+/* ---------- En la computadora: la foto a la izquierda; la carta y el boleto a la derecha ---------- */
+:root[data-pc] .portada-c .cabeza { position: absolute; left: 1rem; right: 1rem; top: 1rem; margin: 0; }
+:root[data-pc] .portada-c .redondo:hover { background: #ffffff2e; }
+:root[data-pc] .boleto-c:hover .gira-c { filter: brightness(1.030); }
+:root[data-pc="grande"] {
+  .cumple { display: grid; grid-template-columns: 1fr 1.080fr; column-gap: 3.600rem; align-items: start; align-content: start; padding-top: 2.100rem; }
+  .portada-c { grid-column: 1; grid-row: 1 / span 5; position: sticky; top: 2.100rem; height: calc(100dvh - 4.200rem); min-height: 28rem; margin: 0; padding: 6rem 2rem 2.200rem; border-radius: 36px 36px 36px 12px; }
+  .portada-c h1 { font-size: 3.400rem; }
+  .carta-c, .cumple > .seccion, .cumple > .boton { grid-column: 2; }
+  .carta-c { margin-top: 1.950rem; padding: 3.200rem 2.200rem 1.900rem; }
+}
+:root[data-pc="media"] .cumple { padding-top: 0; }

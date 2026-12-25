@@ -5,6 +5,7 @@ import { X } from "lucide-react";
 import { NUESTRO, cambiar, mas, poner, useDoc } from "@/nube";
 import { useYo } from "@/nube/sesion";
 import { abrirCapa, cerrarCapa, quitarCapa } from "@/ruta";
+import { trabar, usePC } from "@/util/pc";
 import { fiesta } from "@/piezas/chispas";
 import { intentar } from "@/piezas/avisos";
 import { toque } from "@/util/toque";
@@ -18,16 +19,20 @@ const Dib = ({ q }: { q: Que }) => q === "chile" ? <svg viewBox="0 0 48 48"><pat
   : q === "estrella" ? <svg viewBox="0 0 48 48"><path d="M24 3L30 17L45 18L34 28L37 43L24 35L11 43L14 28L3 18L18 17Z" fill="#ffcf4a" stroke="#fff3c4" strokeWidth="2" strokeLinejoin="round" /></svg> : <Comida e={q} />;
 
 export function Atrapa({ h, cerrar }: { h: Hijo; cerrar: () => void }) {
-  const yo = useYo(), ruta = `${NUESTRO}/juegos/atrapa`, rec = useDoc<Record<string, number>>(ruta).valor, cer = useRef(cerrar); cer.current = cerrar;
+  const yo = useYo(), ruta = `${NUESTRO}/juegos/atrapa`, rec = useDoc<Record<string, number>>(ruta).valor, cer = useRef(cerrar), pc = usePC(), flecha = useRef(0); cer.current = cerrar;
   const [fase, setFase] = useState<"listo" | "juego" | "fin">("listo"), [puntos, setPuntos] = useState(0), [vidas, setVidas] = useState(3), [seg, setSeg] = useState(40), [cosas, setCosas] = useState<C[]>([]), [modo, setModo] = useState<Modo>("quieto"), [nuevo, setNuevo] = useState(false);
   const caja = useRef<HTMLDivElement>(null), pet = useRef<HTMLDivElement>(null), s = useRef({ x: 0, meta: 0, cs: [] as C[], pts: 0, vid: 3, t: 0, sig: 0, n: 0 });
-  useEffect(() => { const c = abrirCapa(() => cer.current()), d = document.documentElement, o = d.style.overflow; d.style.overflow = "hidden"; return () => { d.style.overflow = o; quitarCapa(c); }; }, []);
+  useEffect(() => { const c = abrirCapa(() => cer.current()), suelta = trabar(); return () => { suelta(); quitarCapa(c); }; }, []);
+  useEffect(() => {
+    const t = (e: KeyboardEvent) => { const d = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0; if (e.key === "Escape" && e.type === "keydown") cerrarCapa(); if (!d) return; e.preventDefault(); if (e.type === "keydown") flecha.current = d; else if (flecha.current === d) flecha.current = 0; };
+    addEventListener("keydown", t); addEventListener("keyup", t); return () => { removeEventListener("keydown", t); removeEventListener("keyup", t); };
+  }, []);
   useEffect(() => {
     if (fase !== "juego") return; const z = s.current, W = caja.current!.clientWidth, H = caja.current!.clientHeight; Object.assign(z, { x: W / 2, meta: W / 2, cs: [], pts: 0, vid: 3, t: 0, sig: 300 }); setPuntos(0); setVidas(3); setSeg(40); setCosas([]);
     let id = 0, antes = performance.now(), cara = 0; const pon = (m: Modo, ms: number) => { setModo(m); clearTimeout(cara); cara = window.setTimeout(() => setModo("quieto"), ms); };
     const fin = () => { cancelAnimationFrame(id); setFase("fin"); setModo("feliz"); toque([20, 60, 30]); };
     const f = (t: number) => {
-      const d = Math.min(40, t - antes); antes = t; z.t += d; z.sig -= d; z.x += (z.meta - z.x) * Math.min(1, d * .018);
+      const d = Math.min(40, t - antes); antes = t; z.t += d; z.sig -= d; if (flecha.current) z.meta = Math.max(30, Math.min(W - 30, z.meta + flecha.current * d * .62)); z.x += (z.meta - z.x) * Math.min(1, d * .018);
       pet.current!.style.transform = `translateX(${z.x - 44}px)`;
       const dif = Math.min(1, z.t / 34000);
       if (z.sig <= 0) { z.sig = 760 - dif * 400 + Math.random() * 180; const a = Math.random(); z.cs.push({ id: z.n++, q: a < .17 + dif * .1 ? "chile" : a > .955 ? "estrella" : (["🍓", "🍪", "🍙"] as Que[])[Math.floor(Math.random() * 3)], x: 34 + Math.random() * (W - 68), y: -50, v: .15 + dif * .17 + Math.random() * .07, g: Math.random() * 360 }); setCosas([...z.cs]); }
@@ -53,7 +58,7 @@ export function Atrapa({ h, cerrar }: { h: Hijo; cerrar: () => void }) {
       {cosas.map(c => <span key={c.id} className="cae" ref={e => { c.e = e; }} style={{ transform: `translate(${c.x - 23}px, ${c.y - 23}px)` }}><Dib q={c.q} /></span>)}
       <div ref={pet} className="el-que-atrapa" style={fase === "juego" ? undefined : { left: "calc(50% - 44px)" }}><Mascota color={h.color} especie={h.especie ?? "lunito"} modo={modo} /></div>
       {fase !== "juego" && <div className="cartel"><h2>{fase === "listo" ? "Atrapa la comida" : nuevo ? "¡Récord!" : s.current.vid <= 0 ? "Mucho picante" : "¡Se acabó el tiempo!"}</h2>
-        {fase === "listo" ? <p>Mueve a {h.nombre} con el dedo. La estrella vale cinco. Los chiles quitan una vida.</p> : <p className="marcador"><b>{puntos}</b> {puntos === 1 ? "punto" : "puntos"}</p>}
+        {fase === "listo" ? <p>Mueve a {h.nombre} con {pc ? "el mouse o con las flechas" : "el dedo"}. La estrella vale cinco. Los chiles quitan una vida.</p> : <p className="marcador"><b>{puntos}</b> {puntos === 1 ? "punto" : "puntos"}</p>}
         <p className="records">Récord de {yo.nombre}: {Math.max(rec?.[yo.nombre] ?? 0, fase === "fin" ? puntos : 0)}. De {yo.otro}: {rec?.[yo.otro] ?? 0}.</p>
         <button type="button" className="boton ancho" onClick={() => setFase("juego")}>{fase === "listo" ? "Empezar" : "Otra vez"}</button></div>}
     </div>, document.body);

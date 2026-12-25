@@ -1,13 +1,15 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { cieloDe, formaLuna, temporada, type Cielo } from "./astro";
 import { useClima } from "./clima";
 import { Flores, Paisaje } from "./Paisaje";
+import { cielitoDorado, corre, FloresPanorama, medir, Panorama, PISO, type Medida } from "./Panorama";
 import { semilla } from "@/util/azar";
 import { sinMovimiento, toque } from "@/util/toque";
 import { fechaConDia, fechaDelDia } from "@/util/fechas";
 import { ponerCieloTema } from "@/tema";
 import { ir } from "@/ruta";
+import { usePC } from "@/util/pc";
 import "./mirador.css";
 import "../jugar/hijito.css";
 
@@ -26,21 +28,32 @@ export function Mirador({ dias, doradas = [], mascota, children, alto, quieto, f
   const sol = useRef<HTMLDivElement>(null), luna = useRef<HTMLDivElement>(null), sombraLuna = useRef<SVGPathElement>(null), horaEl = useRef<HTMLDivElement>(null);
   const toca = useRef<HTMLButtonElement>(null), cielo = useRef<Cielo>(null as any), desfase = useRef(0), clima = useClima();
   const [moviendo, setMoviendo] = useState(false);
-  const [elegida, setElegida] = useState<{ x: number; y: number; titulo?: string; texto: string; ruta?: string } | null>(null);
+  const [elegida, setElegida] = useState<{ x: number; y: number; titulo?: string; texto: string; ruta?: string; flota?: boolean } | null>(null);
   const t = useMemo(() => temporada(), []);
+
+  /* En la computadora el dibujo es panorámico: se mide el espacio para saber cuánta ciudad cabe */
+  const pc = !!usePC(), [medida, setMedida] = useState<Medida | null>(null), md = useRef<Medida | null>(null);
+  useLayoutEffect(() => {
+    if (!pc) { md.current = null; setMedida(null); return; }
+    const c = caja.current!, ver = () => { const n = medir(c.clientWidth, c.clientHeight, quieto); if (md.current?.w !== n.w || md.current.a !== n.a) setMedida((md.current = n)); };
+    ver(); const ro = new ResizeObserver(ver); ro.observe(c); return () => ro.disconnect();
+  }, [pc, quieto]);
 
   /* Pone los colores, el sol y la luna para una hora */
   const aplicar = useCallback(() => {
     const c = caja.current; if (!c) return;
     const f = new Date(Date.now() + desfase.current), k = (cielo.current = cieloDe(f)), s = c.style, w = c.clientWidth, h = c.clientHeight;
     for (const [n, v] of Object.entries(k.p)) s.setProperty("--s-" + n, String(v));
-    sol.current!.style.transform = `translate(${(k.sol.x * w).toFixed(1)}px, ${(k.sol.y * h).toFixed(1)}px)`;
+    /* panorámico: salen detrás del Izta y se meten a la derecha, sin pasar por el saludo */
+    const m = md.current, va = (p: { x: number; y: number }) => m ? `translate(${((.36 + .62 * p.x) * w).toFixed(1)}px, ${(((375 - ((.665 - p.y) / .255) * (375 - PISO + m.a * .84) - PISO + m.a) / m.a) * h).toFixed(1)}px)` : `translate(${(p.x * w).toFixed(1)}px, ${(p.y * h).toFixed(1)}px)`;
+    sol.current!.style.transform = va(k.sol);
     sol.current!.classList.toggle("bajo", k.sol.alt < 9);
-    luna.current!.style.transform = `translate(${(k.luna.x * w).toFixed(1)}px, ${(k.luna.y * h).toFixed(1)}px)`;
+    luna.current!.style.transform = va(k.luna);
     luna.current!.style.opacity = String(Math.max(0, Math.min(1, (4 - k.sol.alt) / 9)) * .85 + .15 * (k.sol.alt < 12 ? 1 : 0));
     sombraLuna.current!.setAttribute("d", formaLuna(k.luna.fase, k.luna.luz));
     ponerCieloTema(k.noche, k.p.c1);
-    if (toca.current) { const z = Math.max(w / 390, h / 560); Object.assign(toca.current.style, { left: `${(w - 390 * z) / 2 + 192 * z}px`, top: `${h - (560 - 438) * z}px`, width: `${46 * z}px`, height: `${48 * z}px` }); }
+    s.setProperty("--fin", w + 40 + "px");
+    if (toca.current) { const W = m?.w ?? 390, z = Math.max(w / W, h / (m?.a ?? 560)); Object.assign(toca.current.style, { left: `${(w - W * z) / 2 + (192 + (m ? corre(W) : 0)) * z}px`, top: `${h - ((m ? PISO : 560) - 438) * z}px`, width: `${46 * z}px`, height: `${48 * z}px` }); }
     if (horaEl.current && desfase.current) horaEl.current.textContent = f.toLocaleTimeString("es-MX", { hour: "numeric", minute: "2-digit" });
   }, []);
   useEffect(() => {
@@ -48,7 +61,7 @@ export function Mirador({ dias, doradas = [], mascota, children, alto, quieto, f
     const r = setInterval(() => { if (!desfase.current) aplicar(); }, 30e3);
     const ro = new ResizeObserver(aplicar); ro.observe(caja.current!);
     return () => { clearInterval(r); ro.disconnect(); };
-  }, [aplicar, !!mascota]);
+  }, [aplicar, !!mascota, medida]);
 
   /* Dónde va cada estrella: una por día juntos; las doradas son recuerdos */
   const campo = useMemo(() => {
@@ -57,7 +70,11 @@ export function Mirador({ dias, doradas = [], mascota, children, alto, quieto, f
     return { chicas, doradas: doradas.map((d, i) => ({ ...d, ...enCorazon(i, doradas.length), f: semilla(i + 77) * TAU })) };
   }, [dias, doradas]);
   /* El corazón se acomoda a la derecha, sobre los volcanes */
-  const lugarDorada = (d: { x: number; y: number }, w: number, h: number) => ({ x: w * .66 + d.x * Math.min(w * .27, 118), y: h * .388 + d.y * Math.min(w * .24, 104) });
+  const lugarDorada = (d: { x: number; y: number }, w: number, h: number) => {
+    const m = md.current; if (!m) return { x: w * .66 + d.x * Math.min(w * .27, 118), y: h * .388 + d.y * Math.min(w * .24, 104) };
+    const c = cielitoDorado(m), z = Math.max(w / m.w, h / m.a); return { x: (w - m.w * z) / 2 + (c.x + d.x * c.rx) * z, y: h - (PISO - c.y - d.y * c.ry) * z };
+  };
+  const bajaChica = (y: number) => (md.current ? y * .74 : y);
 
   /* Lienzos: atrás las estrellas, al frente la lluvia, los pétalos y los cohetes */
   useEffect(() => {
@@ -70,9 +87,10 @@ export function Mirador({ dias, doradas = [], mascota, children, alto, quieto, f
     const ro = new ResizeObserver(medir); ro.observe(c);
     const io = new IntersectionObserver(e => { visible = e[0].isIntersecting; }, { threshold: .02 }); io.observe(c);
     const llueve = clima?.tipo === "lluvia" || clima?.tipo === "tormenta";
-    if (llueve) for (let i = 0; i < 90; i++) gotas.push({ x: Math.random() * w * 1.2, y: Math.random() * h, v: 9 + Math.random() * 6, l: 9 + Math.random() * 11 });
+    const mas = Math.max(1, w / 430);
+    if (llueve) for (let i = 0; i < 90 * mas; i++) gotas.push({ x: Math.random() * w * 1.2, y: Math.random() * h, v: 9 + Math.random() * 6, l: 9 + Math.random() * 11 });
     const tonos = t === "jacaranda" ? ["#a992ec", "#8d72dc"] : t === "cempasuchil" ? ["#ffb62e", "#f08c12"] : t === "nochebuena" ? [] : ["#f277ac", "#d42d75"];
-    if (!llueve && tonos.length) for (let i = 0; i < 9; i++) petalos.push({ x: Math.random() * w, y: Math.random() * h, vy: .35 + Math.random() * .5, f: Math.random() * TAU, g: Math.random() * TAU, t: 3 + Math.random() * 3, c: tonos[i % tonos.length] });
+    if (!llueve && tonos.length) for (let i = 0; i < 9 * Math.sqrt(mas) * (mas > 1 ? 1.3 : 1); i++) petalos.push({ x: Math.random() * w, y: Math.random() * h, vy: .35 + Math.random() * .5, f: Math.random() * TAU, g: Math.random() * TAU, t: 3 + Math.random() * 3, c: tonos[i % tonos.length] });
     const quietos = sinMovimiento();
 
     const cuadro = (ahora: number) => {
@@ -84,7 +102,7 @@ export function Mirador({ dias, doradas = [], mascota, children, alto, quieto, f
       if (op > .02) {
         const gris = clima?.tipo === "nublado" || llueve ? .35 : 1;
         xa.fillStyle = "#fff";
-        for (const e of campo.chicas) { xa.globalAlpha = op * gris * (.32 + .5 * e.r / 1.7 + (quietos ? 0 : .22 * Math.sin(ahora * .001 * e.v + e.f))); xa.beginPath(); xa.arc(e.x * w, e.y * h, e.r, 0, TAU); xa.fill(); }
+        for (const e of campo.chicas) { xa.globalAlpha = op * gris * (.32 + .5 * e.r / 1.7 + (quietos ? 0 : .22 * Math.sin(ahora * .001 * e.v + e.f))); xa.beginPath(); xa.arc(e.x * w, bajaChica(e.y) * h, e.r, 0, TAU); xa.fill(); }
         const ds = campo.doradas.map(e => ({ ...lugarDorada(e, w, h), f: e.f }));
         if (ds.length > 2) { xa.globalAlpha = op * gris * .3; xa.strokeStyle = "#ffd98a"; xa.lineWidth = .9; xa.beginPath(); ds.forEach((p, i) => (i ? xa.lineTo(p.x, p.y) : xa.moveTo(p.x, p.y))); xa.closePath(); xa.stroke(); }
         for (const p of ds) {
@@ -121,15 +139,32 @@ export function Mirador({ dias, doradas = [], mascota, children, alto, quieto, f
     };
     id = requestAnimationFrame(cuadro);
     return () => { vivo = false; cancelAnimationFrame(id); ro.disconnect(); io.disconnect(); };
-  }, [campo, clima?.tipo, t, fiesta]); // eslint-disable-line
+  }, [campo, clima?.tipo, t, fiesta, pc]); // eslint-disable-line
 
   /* Arrastrar el cielo adelanta o regresa la hora; tocar una estrella cuenta su día */
   useEffect(() => {
     if (quieto) return;
     const c = caja.current!; let x0 = 0, y0 = 0, base = 0, modo: "" | "espera" | "mueve" = "", vuelve = 0, cuadro = 0;
     const baja = (e: PointerEvent) => { if ((e.target as HTMLElement).closest("a,button")) return; modo = "espera"; x0 = e.clientX; y0 = e.clientY; base = desfase.current; clearTimeout(vuelve); };
+    /* La estrella más cercana a ese punto */
+    const cerca = (x: number, y: number, w: number, h: number, r1: number, r2: number): { x: number; y: number; titulo: string; texto: string; ruta?: string } | null => {
+      if ((cielo.current?.p.estrellas ?? 0) < .35 || y > h * (md.current ? .5 : .64)) return null;
+      let mejor: { d: number; p: { x: number; y: number }; g?: Dorada; dia?: number } | null = null;
+      for (const g of campo.doradas) { const p = lugarDorada(g, w, h), d = Math.hypot(p.x - x, p.y - y); if (d < r1 && (!mejor || d < mejor.d)) mejor = { d, p, g }; }
+      if (!mejor) for (const s of campo.chicas) { const p = { x: s.x * w, y: bajaChica(s.y) * h }, d = Math.hypot(p.x - x, p.y - y); if (d < r2 && (!mejor || d < mejor.d)) mejor = { d, p, dia: s.dia }; }
+      return mejor && (mejor.g ? { ...mejor.p, titulo: mejor.g.titulo, texto: mejor.g.fecha, ruta: mejor.g.ruta } : { ...mejor.p, titulo: `Día ${(mejor.dia! + 1).toLocaleString("es-MX")}`, texto: fechaConDia(fechaDelDia(mejor.dia!)) });
+    };
+    let sobre = "";
+    const suelto = () => { if (!sobre) return; sobre = ""; c.classList.remove("sobre-estrella"); setElegida(null); };
     const mueve = (e: PointerEvent) => {
-      if (!modo) return; const dx = e.clientX - x0;
+      if (!modo) { // con el mouse, la estrella dice su día al pasar por encima
+        if (e.pointerType !== "mouse" || !md.current) return;
+        const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, s = (e.target as HTMLElement).closest("a,button") ? null : cerca(x, y, r.width, r.height, 22, 11);
+        if (!s) return suelto();
+        const k = s.x + "-" + s.y; if (k !== sobre) { sobre = k; c.classList.add("sobre-estrella"); setElegida({ ...s, flota: true }); }
+        return;
+      }
+      const dx = e.clientX - x0;
       if (modo === "espera" && Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(e.clientY - y0) * 1.4) { modo = "mueve"; setMoviendo(true); setElegida(null); toque(6); try { c.setPointerCapture(e.pointerId); } catch { /* nada */ } }
       if (modo === "mueve") { desfase.current = Math.max(-14, Math.min(14, base / 36e5 - (dx / c.clientWidth) * 15)) * 36e5 || 1; if (!cuadro) cuadro = requestAnimationFrame(() => { cuadro = 0; aplicar(); }); }
     };
@@ -138,21 +173,18 @@ export function Mirador({ dias, doradas = [], mascota, children, alto, quieto, f
       if (era === "mueve") {
         vuelve = window.setTimeout(() => { const ini = desfase.current, t0 = performance.now(); const paso = (n: number) => { if (modo) return; const q = Math.min(1, (n - t0) / 1100), s = 1 - Math.pow(1 - q, 3); desfase.current = ini * (1 - s); if (q < 1) { aplicar(); requestAnimationFrame(paso); } else { desfase.current = 0; aplicar(); setMoviendo(false); } }; requestAnimationFrame(paso); }, 1900);
       } else if (era === "espera" && e.type === "pointerup") {
-        const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, w = r.width, h = r.height;
-        if ((cielo.current?.p.estrellas ?? 0) < .35 || y > h * .64) { setElegida(null); return; }
-        let mejor: { d: number; p: { x: number; y: number }; g?: Dorada; dia?: number } | null = null;
-        for (const g of campo.doradas) { const p = lugarDorada(g, w, h), d = Math.hypot(p.x - x, p.y - y); if (d < 24 && (!mejor || d < mejor.d)) mejor = { d, p, g }; }
-        if (!mejor) for (const s of campo.chicas) { const p = { x: s.x * w, y: s.y * h }, d = Math.hypot(p.x - x, p.y - y); if (d < 26 && (!mejor || d < mejor.d)) mejor = { d, p, dia: s.dia }; }
-        if (!mejor) { setElegida(null); return; }
+        const r = c.getBoundingClientRect(), s = cerca(e.clientX - r.left, e.clientY - r.top, r.width, r.height, 24, 26);
+        if (!s) { setElegida(null); return; }
         toque(8);
-        setElegida(mejor.g ? { ...mejor.p, titulo: mejor.g.titulo, texto: mejor.g.fecha, ruta: mejor.g.ruta } : { ...mejor.p, titulo: `Día ${(mejor.dia! + 1).toLocaleString("es-MX")}`, texto: fechaConDia(fechaDelDia(mejor.dia!)) });
+        if (sobre && s.ruta) { ir(s.ruta); return; }
+        setElegida(s);
       }
     };
-    c.addEventListener("pointerdown", baja); c.addEventListener("pointermove", mueve); c.addEventListener("pointerup", suelta); c.addEventListener("pointercancel", suelta);
-    return () => { clearTimeout(vuelve); c.removeEventListener("pointerdown", baja); c.removeEventListener("pointermove", mueve); c.removeEventListener("pointerup", suelta); c.removeEventListener("pointercancel", suelta); };
+    c.addEventListener("pointerdown", baja); c.addEventListener("pointermove", mueve); c.addEventListener("pointerup", suelta); c.addEventListener("pointercancel", suelta); c.addEventListener("pointerleave", suelto);
+    return () => { clearTimeout(vuelve); c.removeEventListener("pointerleave", suelto); c.removeEventListener("pointerdown", baja); c.removeEventListener("pointermove", mueve); c.removeEventListener("pointerup", suelta); c.removeEventListener("pointercancel", suelta); };
   }, [campo, aplicar, quieto]);
 
-  const cuantas = { despejado: 2, nubes: 5, nublado: 7, neblina: 4, lluvia: 7, tormenta: 7 }[clima?.tipo ?? "despejado"];
+  const cuantas = Math.round({ despejado: 2, nubes: 5, nublado: 7, neblina: 4, lluvia: 7, tormenta: 7 }[clima?.tipo ?? "despejado"] * (medida ? 1 + medida.w / 900 : 1));
   const gris = { despejado: 0, nubes: .06, nublado: .42, neblina: .3, lluvia: .5, tormenta: .62 }[clima?.tipo ?? "despejado"];
 
   return (
@@ -165,19 +197,19 @@ export function Mirador({ dias, doradas = [], mascota, children, alto, quieto, f
       </div>
       <div className="gris" />
       <div className="nubes" aria-hidden="true">
-        {Array.from({ length: cuantas }, (_, i) => { const w = 5 + semilla(i + 40) * 6, d = 80 + semilla(i + 50) * 90; return <svg key={i} viewBox="0 0 120 50" style={{ width: `${w}rem`, top: `${40 + semilla(i + 60) * 36}%`, opacity: .55 + semilla(i + 3) * .35, animationDuration: `${d}s`, animationDelay: `${-semilla(i + 70) * d}s` }}><path d="M18 46C4 46 2 30 15 28C14 14 32 9 40 19C47 4 72 4 77 21C89 14 104 21 101 32C114 33 114 46 101 46Z" /></svg>; })}
+        {Array.from({ length: cuantas }, (_, i) => { const w = 5 + semilla(i + 40) * 6, d = (80 + semilla(i + 50) * 90) * (medida ? 2 : 1); return <svg key={i} viewBox="0 0 120 50" style={{ width: `${w}rem`, top: `${medida ? 3 + semilla(i + 60) * 62 : 40 + semilla(i + 60) * 36}%`, opacity: .55 + semilla(i + 3) * .35, animationDuration: `${d}s`, animationDelay: `${-semilla(i + 70) * d}s` }}><path d="M18 46C4 46 2 30 15 28C14 14 32 9 40 19C47 4 72 4 77 21C89 14 104 21 101 32C114 33 114 46 101 46Z" /></svg>; })}
       </div>
-      <Paisaje t={t} mascota={mascota} />
+      {!pc ? <Paisaje t={t} mascota={mascota} /> : medida && <Panorama {...medida} t={t} mascota={mascota} />}
       <div className="neblina" />
       <canvas ref={frente} className="frente" aria-hidden="true" />
       </div>
-      <Flores t={t} />
+      {!pc ? <Flores t={t} /> : medida && <FloresPanorama {...medida} t={t} />}
       {mascota && alTocarMascota && <button ref={toca} type="button" className="toca" onClick={alTocarMascota} aria-label="Cuidar al hijito" />}
       <div className="saluda">{children}</div>
       <div ref={horaEl} className="hora" aria-hidden="true" />
       <AnimatePresence>
         {elegida && (
-          <motion.button key={elegida.x + "-" + elegida.y} type="button" className="estrella-dice" onClick={() => (elegida.ruta ? ir(elegida.ruta) : setElegida(null))}
+          <motion.button key={elegida.x + "-" + elegida.y} type="button" className={`estrella-dice${elegida.flota ? " flota" : ""}`} onClick={() => (elegida.ruta ? ir(elegida.ruta) : setElegida(null))}
             initial={{ opacity: 0, scale: .7, y: 8 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: .9 }} transition={{ type: "spring", damping: 20, stiffness: 420 }}
             style={{ left: Math.max(12, Math.min((caja.current?.clientWidth ?? 390) - 262, elegida.x - 20)), top: elegida.y + 14, transformOrigin: "20px 0" }}>
             {elegida.titulo && <b>{elegida.titulo}</b>}{elegida.texto}{elegida.ruta && <><br /><span>Ver ese recuerdo</span></>}

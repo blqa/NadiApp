@@ -7,3 +7,13 @@
 .partida .o { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-6deg); min-width: 4.200rem; height: 4.200rem; padding: 0 1rem .25rem; display: grid; place-items: center; border-radius: 99px; background: var(--fondo); color: var(--tinta); font-family: var(--rotulo); font-weight: 600; font-size: 1.900rem; pointer-events: none; white-space: nowrap; }
 .cuenta-esto { position: absolute; right: 1rem; bottom: calc(var(--barra) + var(--seguro-abajo) + .7rem); font-weight: 640; font-size: .9rem; color: #3a2400; z-index: 2; pointer-events: none; }
 .todas-esto { overflow-y: auto; padding: .5rem var(--lado) 5rem; } .todas-esto > div:not(.vacio) { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--linea); padding: .8rem 0; } .todas-esto span { display: flex; align-items: center; gap: .5rem; line-height: 1.25; color: var(--tinta-2); } .todas-esto em { display: flex; flex: none; } .todas-esto em:empty { display: none; } .todas-esto em .quien + .quien { margin-left: -.4rem; } .todas-esto span:has(em:not(:empty)) { color: var(--tinta); font-weight: 600; } .todas-esto .si span:has(em:not(:empty)) { color: var(--nopal); }
+
+/* ---------- En la computadora: una mitad para cada cosa ---------- */
+:root[data-pc] {
+  .esto { padding: 0; } .esto .encabeza { padding: 1.300rem var(--lado) 1.100rem; } .esto .cabeza { position: static; display: flex; justify-content: space-between; align-items: center; } .esto .cabeza > .hueco { flex: 1; } .esto h1 { text-align: left; font-size: 2.300rem; }
+  .partida { grid-template: 1fr / 1fr 1fr; } .lado { padding: 2rem clamp(2rem, 6vw, 6rem); } .lado strong { font-size: clamp(3rem, 5.200vw, 5.600rem); } .lado:hover strong { transform: scale(1.050); } .lado:hover { filter: brightness(1.050); }
+  .partida .o { min-width: 6rem; height: 6rem; font-size: 2.700rem; } .quien-eligio { height: 4rem; margin-top: 1.200rem; }
+  .cuenta-esto { left: 50%; right: auto; bottom: 1.300rem; transform: translateX(-50%); padding: .3rem 1rem; border-radius: 99px; background: var(--fondo); color: var(--tinta); }
+  .partida kbd { position: absolute; bottom: 1.300rem; min-width: 2.400rem; height: 2.200rem; display: grid; place-items: center; border-radius: 9px; font: 600 1.100rem/1 var(--letra); background: #ffffff2b; box-shadow: inset 0 -3px 0 #0002; pointer-events: none; } .tecla-i { left: 1.500rem; color: var(--sobre-color); } .tecla-d { right: 1.500rem; color: #3a2400; }
+  .todas-esto { width: 100%; max-width: calc(60rem + var(--lado) * 2); margin: 0 auto; padding: 1rem var(--lado) 4rem; } .todas-esto > div:not(.vacio) { padding: 1.050rem 0; font-size: 1.050rem; }
+}

@@ -1,4 +1,4 @@
-.de-quien-vale { font-size: 1.400rem; margin: 2rem 0 .9rem; } .entrada + .de-quien-vale { margin-top: 0; }
+.de-quien-vale { font-size: 1.400rem; margin: 2rem 0 .9rem; } .grupos-vales > :first-child .de-quien-vale { margin-top: 0; }
 .boleto { --c: var(--jacaranda); display: grid; grid-template-columns: 1fr 5.600rem; margin-bottom: .95rem; filter: drop-shadow(0 12px 10px rgba(43, 33, 71, .2)); color: var(--sobre-color); } .boleto.nadia { --c: var(--bugambilia); }
 .boleto > div { min-height: 6.400rem; background: var(--c); }
 .boleto .grande { display: flex; align-items: center; gap: .95rem; padding: 1rem .8rem 1rem 1.100rem; border-radius: 16px 0 0 16px; -webkit-mask: radial-gradient(circle .62rem at 100% 0, #0000 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle .62rem at 100% 100%, #0000 98%, #000) 0 100% / 100% 51% no-repeat; mask: radial-gradient(circle .62rem at 100% 0, #0000 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle .62rem at 100% 100%, #0000 98%, #000) 0 100% / 100% 51% no-repeat; }
@@ -8,3 +8,16 @@
 .boleto .talon button { display: grid; place-items: center; font-weight: 700; font-size: 1.100rem; } .boleto .talon svg { width: 1.300rem; }
 .cobrados li { display: grid; padding: .7rem 0; border-top: 1px solid var(--linea); color: var(--tinta-2); } .cobrados small { font-size: .88rem; }
 .iconos { display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 1.100rem; } .iconos button { height: 2.900rem; display: grid; place-items: center; border-radius: 14px; color: var(--tinta-2); } .iconos svg { width: 1.500rem; height: 1.500rem; } .iconos [aria-checked="true"] { background: var(--yo); color: var(--sobre-color); }
+
+/* ---------- En la computadora: los tuyos de un lado, los que diste del otro ---------- */
+:root[data-pc="grande"] {
+  .grupos-vales { display: grid; grid-template-columns: 1fr 1fr; gap: 2.800rem 3.600rem; align-items: start; }
+  .grupos-vales .de-quien-vale { margin-top: 0; }
+  .grupos-vales .ya { grid-column: 1 / -1; } .cobrados { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 2.400rem; }
+}
+:root[data-pc] {
+  .de-quien-vale { font-size: 1.650rem; }
+  .boleto { transition: transform .3s var(--resorte); } .boleto:hover { transform: rotate(-.6deg) translateY(-3px); }
+  .boleto .talon button:hover { background: #ffffff1f; }
+  .iconos button:hover { background: var(--hoja-2); } .iconos [aria-checked="true"]:hover { background: var(--yo); }
+}

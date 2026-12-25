@@ -12,6 +12,7 @@ import { cabeza as flor, FLORES } from "@/corazon/flores";
 import { leidas, marcarLeida, sePuedeAbrir, useCartas, type Carta } from "@/corazon/novedades";
 import { deId, difDias, fechaLarga, hoy0, miles } from "@/util/fechas";
 import { toque } from "@/util/toque";
+import { usePC } from "@/util/pc";
 import { EscribirCarta } from "./EscribirCarta";
 import { Lacre, SobreAbre } from "./SobreAbre";
 import "./cartas.css";
@@ -22,7 +23,7 @@ const TIPOS = [["carta", "Cartas"], ["cuando", "Abre cuando"], ["poema", "Poemas
 let ultima: string = "carta";
 
 export default function Cartas({ partes }: { partes: string[] }) {
-  const yo = useYo(), nuevas = useCartas().valor, [tab, setTab] = useState<string>(ultima), [abre, setAbre] = useState<Una | null>(null), [lee, setLee] = useState<Una | null>(null), [borrar, setBorrar] = useState<Una | null>(null);
+  const yo = useYo(), pc = usePC(), cajones = pc === "grande" ? 3 : pc ? 2 : 1, nuevas = useCartas().valor, [tab, setTab] = useState<string>(ultima), [abre, setAbre] = useState<Una | null>(null), [lee, setLee] = useState<Una | null>(null), [borrar, setBorrar] = useState<Una | null>(null);
   ultima = tab;
   const todas = useMemo(() => {
     const d = datos(), l = leidas(), de = "Luis", para = "Nadia";
@@ -47,12 +48,12 @@ export default function Cartas({ partes }: { partes: string[] }) {
       <h1 className="titulo">Cartas</h1>
       <div className="fichas corre" role="tablist">{TIPOS.map(([t, n]) => <button key={t} type="button" role="tab" aria-selected={tab === t} className="ficha" onClick={() => setTab(t)}>{n}{todas.some(c => c.tipo === t && c.nueva) && <i className="hay" />}</button>)}</div>
 
-      {tab === "carta" && <div className="cajon">{l.map(c => (
+      {tab === "carta" && <div className="cajones">{Array.from({ length: Math.min(cajones, Math.max(1, l.length)) }, (_, k) => <div key={k} className="cajon">{l.filter((_, i) => i % cajones === k).map(c => (
         <button key={c.id} type="button" className="sobre" style={{ ["--c" as any]: color(c) }} onClick={() => abrir(c)}>
           <span><strong>{c.titulo}</strong><small>{c.nueva ? <b>Sin abrir</b> : c.propia ? (c.mia ? `Para ${c.para}` : `De ${c.de}`) : null}{c.nueva || c.propia ? ". " : ""}{c.fecha}</small></span>
           <Estampilla n={todas.indexOf(c)} />
         </button>
-      ))}<i className="frente-cajon" /></div>}
+      ))}<i className="frente-cajon" /></div>)}</div>}
 
       {tab === "cuando" && <><p className="entrada" style={{ marginTop: "1.2rem" }}>Para cuando haga falta. Ábrelas las veces que quieras.</p><div className="cuandos">{l.map(c => (
         <button key={c.id} type="button" style={{ ["--c" as any]: color(c) }} onClick={() => abrir(c)}><span className="sobrecito"><Lacre c={c.de === "Luis" ? "#6c50c0" : "#c2255c"} /></span><strong>{c.titulo}</strong>{c.propia && <small>{c.mia ? `Para ${c.para}` : c.nueva ? "Nueva" : `De ${c.de}`}</small>}</button>

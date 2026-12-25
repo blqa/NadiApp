@@ -295,6 +295,7 @@ button.fila:active, a.fila:active { background: var(--hoja-2); }
 @keyframes sale-der { to { transform: translateX(30%); opacity: 0; } }
 @keyframes funde { from { opacity: 0; } }
 @keyframes desfunde { to { opacity: 0; } }
+::view-transition { background: var(--fondo); } /* sin destello blanco entre una pantalla y otra */
 ::view-transition-group(root) { animation-duration: .3s; }
 ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; animation-duration: .3s; animation-timing-function: var(--suave); animation-fill-mode: both; }
 html[data-paso="adelante"]::view-transition-new(root) { animation-name: entra-der; }

@@ -3,6 +3,7 @@ import { cargarDatos } from "./contenido";
 import { App } from "./App";
 import "./util/instalar";
 import "./estilos/base.css";
+import "./estilos/pc.css";
 
 const raiz = createRoot(document.getElementById("app")!);
 cargarDatos()

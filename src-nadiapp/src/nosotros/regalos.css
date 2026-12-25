@@ -4,3 +4,15 @@
 .regalo pre { margin: 0; padding: 1.300rem 1.250rem; background: #1a1547; color: #e6defb; font: 500 .95rem/1.55 ui-monospace, "SF Mono", Menlo, monospace; }
 .regalo.mira { background: none; box-shadow: none; border-top: 1px solid var(--linea); border-radius: 0; } .regalo.mira > span { padding: 1.100rem 0; }
 .llamita { animation: llamita .9s ease-in-out infinite alternate; } @keyframes llamita { to { transform: scale(.86, 1.12) skewX(4deg); } }
+
+/* ---------- En la computadora ---------- */
+:root[data-pc] {
+  .regalos { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.900rem; align-content: start; }
+  .regalos > .titulo, .regalos > .entrada { grid-column: 1 / -1; margin-bottom: -1.300rem; } .regalos > .entrada { margin-bottom: 0; }
+  .regalo { margin: 0; } .regalo:hover { transform: translateY(-5px) rotate(-.4deg); }
+  .regalo svg { height: 17rem; } .regalo > span { padding: 1.200rem 1.500rem 1.500rem; } .regalo strong { font-size: 1.700rem; }
+  .regalo.el-prado { grid-column: span 7; } .regalo.mes { grid-column: span 5; }
+  .regalo.codigo { grid-column: span 5; } .regalo.codigo pre { padding: 1.500rem; }
+  .regalo.mira { grid-column: span 7; display: grid; grid-template-columns: 14rem 1fr; align-items: center; background: var(--cempa-suave); border: 0; border-radius: 30px 30px 10px 30px; box-shadow: var(--sombra-alta); }
+  .regalo.mira > span { padding: 1.500rem 1.500rem 1.500rem .5rem; } .regalo.mira svg { height: auto; width: 10.500rem; margin: 1.500rem auto; }
+}

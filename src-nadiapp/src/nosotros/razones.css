@@ -8,3 +8,18 @@
 .todas li { display: grid; grid-template-columns: 2.600rem 1fr auto; gap: .5rem; padding: .95rem 0; border-bottom: 1px solid var(--linea); content-visibility: auto; contain-intrinsic-size: auto 6rem; }
 .todas b { font-family: var(--rotulo); font-weight: 600; font-size: 1.350rem; line-height: 1.1; color: var(--bugambilia); } .todas strong { font-weight: 640; } .todas p { color: var(--tinta-2); font-size: .97rem; line-height: 1.45; }
 .todas button { width: 2.750rem; height: 2.750rem; display: grid; place-items: center; color: var(--tinta-3); } .todas svg { width: 1.150rem; }
+
+/* ---------- En la computadora: el frasco a la izquierda y todas a la derecha ---------- */
+:root[data-pc="grande"] {
+  .razones { display: grid; grid-template-columns: 25rem 1fr; column-gap: 4.500rem; align-items: start; align-content: start; }
+  .razones > .titulo, .razones > .fichas { grid-column: 1 / -1; } .razones > .fichas { margin-top: .5rem; }
+  .mesa-frasco { position: sticky; top: 1rem; padding-top: 2.300rem; }
+  .razones:not(:has(> .seccion)) .mesa-frasco { grid-column: 1 / -1; justify-self: center; width: 25rem; }
+  .razones > .seccion { margin-top: 2.300rem; }
+}
+:root[data-pc] {
+  .mesa-frasco .frasco { width: 19rem; } .mesa-frasco .frasco:not(:disabled):hover { transform: rotate(-3deg) scale(1.030); }
+  .papel-razon { padding: 1.600rem 1.700rem 1.800rem; }
+  .todas button { opacity: 0; } .todas li:hover button, .todas button:focus-visible { opacity: 1; }
+}
+:root[data-pc="media"] .mesa-frasco { max-width: 26rem; margin: 0 auto; }

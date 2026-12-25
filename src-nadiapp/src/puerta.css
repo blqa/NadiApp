@@ -20,3 +20,21 @@
 .puerta .espera i { width: .7rem; height: .7rem; border-radius: 50%; background: var(--yo); animation: brinca 1s infinite; }
 .puerta .espera i:nth-child(2) { animation-delay: .14s; } .puerta .espera i:nth-child(3) { animation-delay: .28s; }
 @keyframes brinca { 40% { transform: translateY(-.6rem); opacity: .5; } }
+
+/* ---------- En la computadora: la ciudad completa y la puerta encima ---------- */
+:root[data-pc] {
+  .puerta { display: block; min-height: 28rem; --orilla: max(7vw, 3.500rem); }
+  .puerta .mirador { position: absolute; inset: 0; }
+  .puerta .mirador .saluda { left: var(--orilla); top: max(2.600rem, 50vh - 15.400rem); text-align: left; }
+  .puerta .mirador .saluda h1 { font-size: 5.400rem; }
+  .puerta .umbral { position: absolute; left: var(--orilla); top: max(9rem, 50vh - 8.600rem); width: 25rem; min-height: 0; margin: 0; padding: 1.500rem 1.600rem 1.700rem; border-radius: 30px 30px 30px 10px; box-shadow: 0 40px 90px -34px #000c; }
+  .puerta .umbral:has(.espera) { background: none; box-shadow: none; transition: none; }
+  .puerta .espera { justify-content: flex-start; height: 3rem; }
+  .puerta .espera i { background: #fff; }
+  .puerta .personas button { padding: 1.500rem .5rem 1.250rem; background: var(--hoja); }
+  .puerta .personas button:hover { transform: translateY(-4px) rotate(-1deg); box-shadow: var(--sombra-alta); }
+  .puerta .personas button.luis:hover { transform: translateY(-4px) rotate(1deg); }
+  .puerta .mal { min-height: 1.300rem; }
+}
+:root[data-pc="media"] .puerta .umbral { top: auto; bottom: 9vh; }
+:root[data-pc="media"] .puerta .mirador .saluda { top: 9vh; }

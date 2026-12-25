@@ -1,6 +1,6 @@
 /* Las películas que han visto, lo que opinó cada quien y las que siguen.
    Usa las mismas calificaciones que ya tenían. */
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { BookmarkPlus, Check, Dices, Search, Trash2, X } from "lucide-react";
 import { NUESTRO, poner, quitar, useCol, useDoc } from "@/nube";
 import { sesion, useYo } from "@/nube/sesion";
@@ -11,6 +11,7 @@ import { avisar, intentar } from "@/piezas/avisos";
 import { chispasEn } from "@/piezas/chispas";
 import { alguno } from "@/util/azar";
 import { toque } from "@/util/toque";
+import { Flechas } from "@/piezas/corre";
 import { buscarPelis, detalle, duracion, type Peli } from "./tmdb";
 import "./pelis.css";
 
@@ -22,7 +23,7 @@ export const Poster = ({ m }: { m: { t: string; p: string } }) => (m.p && !m.p.i
 
 export default function Pelis() {
   const yo = useYo(), { valor, cargando } = useCol<Nota>(PUB), ver = useCol<PorVer>(`${NUESTRO}/pelis_ver`).valor ?? [], mt = useCol<any>(`${NUESTRO}/pelis_match`).valor;
-  const [q, setQ] = useState(""), [res, setRes] = useState<Peli[] | null | "mal">(null), [abre, setAbre] = useState<Peli | null>(null), [ult, setUlt] = useState<Peli | null>(null), [de, setDe] = useState("ambos");
+  const [q, setQ] = useState(""), [res, setRes] = useState<Peli[] | null | "mal">(null), [abre, setAbre] = useState<Peli | null>(null), [ult, setUlt] = useState<Peli | null>(null), [de, setDe] = useState("ambos"), tira = useRef<HTMLDivElement>(null);
   useEffect(() => { if (abre) setUlt(abre); }, [abre]);
   useEffect(() => { const t = q.trim(); if (t.length < 2) { setRes(null); return; } let v = true; const k = setTimeout(() => buscarPelis(t).then(r => v && setRes(r), () => v && setRes("mal")), 350); return () => { v = false; clearTimeout(k); }; }, [q]);
   const nombre = (n: Nota) => (/luis/i.test(n.username) ? "Luis" : /nadia/i.test(n.username) ? "Nadia" : n.username);
@@ -35,15 +36,15 @@ export default function Pelis() {
       <label className="buscar"><Search /><input value={q} onChange={e => setQ(e.target.value)} placeholder="Busca la que acaban de ver" aria-label="Buscar una película" enterKeyHint="search" />{q && <button type="button" className="redondo" aria-label="Borrar" onClick={() => setQ("")}><X /></button>}</label>
       {q.trim().length > 1 ? (res === null ? <Cargando /> : res === "mal" ? <p className="vacio">No se pudo buscar. Revisa tu internet.</p> : res.length ? <div className="posters">{res.map(m => <button key={m.id} type="button" onClick={() => setAbre(m)}><Poster m={m} /><strong>{m.t}</strong><small>{m.y}</small></button>)}</div> : <p className="vacio">No apareció ninguna con ese nombre.</p>) : <>
         <button type="button" className="ir-match" onClick={() => ir("match")}><span aria-hidden="true">{[null, null, null, ...(cola.length ? cola : vistas.map(v => v.m)).slice(0, 3)].slice(-3).map((m, i) => <i key={i}>{m && <Poster m={m} />}</i>)}</span><span><strong>¿Qué vemos hoy?</strong><small>{faltan ? `${yo.otro} ya eligió ${faltan}. A ver si coinciden` : "Deslicen y vean en cuál coinciden"}</small></span></button>
-        {cola.length > 0 && <section className="seccion"><div className="renglon"><h2>Por ver</h2>{cola.length > 1 && <button type="button" className="enlace" onClick={() => { const m = alguno(cola); toque([8, 30, 8]); avisar(`Hoy toca ${m.t}`); setAbre({ id: +m.id, t: m.t, p: m.p, y: m.y }); }}><Dices />Elige una</button>}</div><div className="tira">{cola.map(m => <button key={m.id} type="button" onClick={() => setAbre({ id: +m.id, t: m.t, p: m.p, y: m.y })}><Poster m={m} /><strong>{m.t}</strong></button>)}</div></section>}
-        <section className="seccion"><h2>Las que ya vieron</h2>
+        {cola.length > 0 && <section className="seccion"><div className="renglon"><h2>Por ver</h2>{cola.length > 1 && <button type="button" className="enlace" onClick={() => { const m = alguno(cola); toque([8, 30, 8]); avisar(`Hoy toca ${m.t}`); setAbre({ id: +m.id, t: m.t, p: m.p, y: m.y }); }}><Dices />Elige una</button>}</div><div className="marco-tira"><div className="tira" ref={tira}>{cola.map(m => <button key={m.id} type="button" onClick={() => setAbre({ id: +m.id, t: m.t, p: m.p, y: m.y })}><Poster m={m} /><strong>{m.t}</strong></button>)}</div><Flechas de={tira} /></div></section>}
+        <section className="seccion ya-vieron"><h2>Las que ya vieron</h2>
           {cargando ? <Cargando /> : vistas.length ? <>
             {juntos.length > 1 && <p className="tenue" style={{ margin: "-.5rem 0 .9rem" }}>De {juntos.length} que vieron los dos, coinciden en {igual}.</p>}
             <div className="fichas" style={{ marginBottom: "1.1rem" }}>{[["ambos", "Todas"], [yo.nombre, "Las mías"], [yo.otro, `Las de ${yo.otro}`]].map(([k, n]) => <button key={k} type="button" className="ficha" aria-pressed={de === k} onClick={() => setDe(k)}>{n}</button>)}</div>
             <div className="posters">{l.map(v => <button key={v.m.id} type="button" onClick={() => setAbre(v.m)}><Poster m={v.m} /><strong>{v.m.t}</strong><span className="puntos">{(["Nadia", "Luis"] as const).filter(n => v.n[n]).map(n => <span key={n} className={n.toLowerCase()}>{v.n[n].rating}<Estrella si /></span>)}</span></button>)}</div></>
             : <div className="vacio"><p>Busca arriba la última que vieron y pónganle estrellas. Aquí se van juntando.</p></div>}</section>
         <p className="chico tenue centro" style={{ marginTop: "2rem" }}>Los pósters y datos son de TMDB. Esta app usa su API, pero no está avalada ni certificada por TMDB.</p></>}
-      <Hoja abierta={!!abre} cerrar={() => setAbre(null)} titulo={(abre ?? ult)?.t ?? ""}>{(abre ?? ult) && <UnaPeli key={(abre ?? ult)!.id} m={(abre ?? ult)!} notas={vistas.find(v => v.m.id === (abre ?? ult)!.id)?.n ?? {}} listo={() => { setAbre(null); setQ(""); }} />}</Hoja>
+      <Hoja abierta={!!abre} cerrar={() => setAbre(null)} clase="ancha una-p" titulo={(abre ?? ult)?.t ?? ""}>{(abre ?? ult) && <UnaPeli key={(abre ?? ult)!.id} m={(abre ?? ult)!} notas={vistas.find(v => v.m.id === (abre ?? ult)!.id)?.n ?? {}} listo={() => { setAbre(null); setQ(""); }} />}</Hoja>
     </main>
   );
 }

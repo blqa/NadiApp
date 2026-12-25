@@ -15,3 +15,13 @@ button:active > .portada { transform: perspective(700px) rotateY(-16deg); }
 .cuentos { display: grid; gap: .3rem; }
 .cuentos button { display: grid; grid-template-columns: 3.600rem 1fr; gap: 1rem; align-items: center; padding: .55rem 0; }
 .cuentos svg { width: 3.600rem; } .cuentos span { display: grid; gap: .1rem; } .cuentos strong { font-family: var(--rotulo); font-weight: 600; font-size: 1.260rem; line-height: 1.100; } .cuentos small { color: var(--tinta-2); font-size: .91rem; line-height: 1.380; }
+
+/* ---------- En la computadora ---------- */
+:root[data-pc] {
+  .estante { grid-template-columns: repeat(auto-fill, minmax(10.500rem, 1fr)); gap: 2.300rem 2.200rem; }
+  .estante button:hover .portada, .sigue-leyendo:hover .portada { transform: perspective(700px) rotateY(-17deg) scale(1.020); }
+  .sigue-leyendo { width: max-content; max-width: 100%; grid-template-columns: 7rem minmax(16rem, 26rem); gap: 1.700rem; margin-bottom: 2.800rem; }
+  .sigue-leyendo > span:last-child strong { font-size: 2rem; }
+  .cuentos { grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 1rem 2.600rem; }
+  .cuentos button { align-items: start; border-radius: 16px; } .cuentos button svg { transition: transform .3s var(--resorte); } .cuentos button:hover svg { transform: rotate(-6deg) scale(1.070); } .cuentos button:hover strong { color: var(--yo); }
+}

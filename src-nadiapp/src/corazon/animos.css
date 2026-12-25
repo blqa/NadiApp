@@ -20,3 +20,21 @@
 .ese-dia > div { display: flex; align-items: center; gap: 1rem; color: var(--tinta-2); }
 .ese-dia span { display: grid; } .ese-dia b { font-family: var(--rotulo); font-size: 1.300rem; font-weight: 600; color: var(--tinta); }
 .ese-dia small { font-size: .98rem; }
+
+/* ---------- En la computadora: el mes en grande y el resumen a un lado ---------- */
+:root[data-pc] {
+  .calendario { gap: .45rem; margin: 0; }
+  .calendario button { min-height: 5.200rem; padding: .5rem 0; background: var(--hoja); border-radius: 18px; transition: transform .2s var(--resorte), background-color .2s; }
+  .calendario button:not(:disabled):hover { background: var(--hoja-2); transform: translateY(-2px); }
+  .calendario button:disabled { background: color-mix(in srgb, var(--hoja) 45%, transparent); opacity: .5; }
+  .calendario button > span { transform: scale(1.250); transform-origin: 50% 0; margin-top: .15rem; }
+  .calendario small { font-size: .9rem; }
+}
+:root[data-pc="grande"] {
+  .animos-mes { display: grid; grid-template-columns: 1.900fr 1fr; column-gap: 3.800rem; align-content: start; }
+  .animos-mes .titulo { grid-column: 1 / -1; margin-bottom: 1.300rem; }
+  .animos-mes .calendario { grid-column: 1; grid-row: 2 / span 4; }
+  .animos-mes .mes, .animos-mes .resumen-animo, .animos-mes > .boton { grid-column: 2; }
+  .animos-mes .mes { margin: 1.200rem -.5rem 0; }
+  .animos-mes .resumen-animo { margin: 1.800rem 0; gap: 1.300rem; }
+}

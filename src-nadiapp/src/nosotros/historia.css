@@ -37,3 +37,43 @@
 .subir-fotos .mas { display: grid; place-content: center; justify-items: center; gap: .35rem; border: 2px dashed var(--linea); color: var(--yo); font-weight: 620; font-size: .88rem; } .subir-fotos .mas svg { width: 1.800rem; height: 1.800rem; }
 .subir-fotos .mas:first-child { grid-column: 1 / -1; aspect-ratio: auto; min-height: 7.500rem; } .subir-fotos .mas:active { background: var(--hoja-2); }
 .elegir-lugar { margin-top: .4rem; } .elegir-lugar > div { height: 15rem; border-radius: 18px; overflow: hidden; z-index: 0; } .elegir-lugar small { display: block; text-align: center; padding-top: .4rem; color: var(--tinta-2); }
+
+/* ---------- En la computadora: el hilo va al centro, la foto de un lado y lo que pasó del otro ---------- */
+:root[data-pc="grande"] {
+  .historia .fichas { margin-bottom: 0; }
+  .ano > h2 { margin: 1.400rem auto 2.400rem; font-size: 1.700rem; padding: .4rem 1.250rem .5rem; border-radius: 99px; }
+  .hilo { padding: 0; }
+  .hilo::before { left: calc(50% - 1px); top: -2rem; bottom: 0; }
+  .momento { display: grid; grid-template-columns: 1fr 6.500rem 1fr; grid-template-rows: repeat(4, auto) 1fr; padding-bottom: 4.200rem; }
+  .momento > * { grid-column: 3; max-width: 28rem; }
+  .momento:nth-child(even) > * { grid-column: 1; justify-self: end; width: 100%; }
+  .momento > .estrella { grid-column: 2 !important; grid-row: 1; justify-self: center !important; position: static; width: 2rem; height: 2rem; margin-top: -.3rem; }
+  .momento > .fotos { grid-column: 1; grid-row: 1 / -1; justify-self: end; width: 100%; max-width: 27rem; margin: 0; }
+  .momento:nth-child(even) > .fotos { grid-column: 3; justify-self: start; }
+  .momento h3 { font-size: 1.900rem; } .momento.especial h3 { font-size: 2.500rem; }
+  .momento > p { font-size: 1.060rem; }
+  .momento .fotos button { padding: .7rem; transition: transform .35s var(--resorte); cursor: zoom-in; }
+  .momento .fotos button:hover, .momento:nth-child(even) .fotos button:hover { transform: rotate(0) scale(1.020); z-index: 1; }
+  .momento .fotos img { aspect-ratio: 1; max-height: none; }
+  .momento .fotos.varias { display: grid; grid-template-columns: repeat(6, 1fr); gap: .8rem; overflow: visible; padding: 0; margin: 0; }
+  .momento .fotos.varias button { width: auto; grid-column: span 2; padding: .4rem; position: relative; }
+  .momento .fotos.varias button:first-child { grid-column: 1 / -1; padding: .7rem; }
+  .momento .fotos.varias button:first-child:nth-last-child(2), .momento .fotos.varias button:first-child:nth-last-child(2) ~ button, .momento .fotos.varias button:first-child:nth-last-child(3) ~ button { grid-column: span 3; padding: .5rem; }
+  .momento .fotos.varias button:first-child:nth-last-child(3) ~ button { grid-column: span 3; }
+  .momento .fotos.varias button:nth-child(n + 8) { display: none; }
+  .momento .fotos.varias img { aspect-ratio: 1; min-height: 0; }
+  .momento footer button:hover { color: var(--yo); }
+  .momento.pausa { display: block; text-align: center; padding: 1.500rem 0 5rem; }
+  .momento.pausa > * { position: relative; display: block; width: max-content; max-width: 34rem; margin: 0 auto; padding: 0 1rem; background: var(--fondo); }
+  .momento.pausa::before { left: calc(50% - 3px); top: -2rem; }
+  .sigue { padding-top: 2.500rem; }
+}
+:root[data-pc="media"] {
+  .momento .fotos { max-width: 32rem; }
+  .momento .fotos button { cursor: zoom-in; }
+  .momento .fotos.varias { max-width: none; } .momento .fotos.varias button { width: 20rem; }
+}
+:root[data-pc="grande"] {
+  .forma-recuerdo { display: grid; grid-template-columns: 1fr 1.150fr; column-gap: 2.600rem; align-items: start; } .forma-recuerdo > * { grid-column: 2; } .forma-recuerdo > .subir-fotos { grid-column: 1; grid-row: 1 / span 7; grid-template-columns: 1fr 1fr; margin: 0; height: 100%; align-content: start; } .subir-fotos .mas:first-child { height: 100%; min-height: 20rem; font-size: 1rem; } .subir-fotos:has(.mas:first-child) { align-content: stretch; }
+}
+:root[data-pc] .subir-fotos .mas { transition: background-color .2s, border-color .2s; } :root[data-pc] .subir-fotos .mas:hover { background: color-mix(in srgb, var(--hoja-2) 55%, transparent); border-color: var(--yo); }

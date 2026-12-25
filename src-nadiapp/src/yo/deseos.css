@@ -13,3 +13,18 @@
 .secreto { padding: 1.050rem 1.150rem 1.200rem; border-radius: 24px; background: var(--hoja); border: 2px dashed var(--linea); } .secreto h3 { display: flex; align-items: center; gap: .45rem; } .secreto h3 svg { width: 1.100rem; } .secreto p { color: var(--tinta-2); font-size: .93rem; margin: .2rem 0 .8rem; }
 .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55rem; } .cats button { display: grid; justify-items: center; gap: .3rem; padding: .7rem .3rem .6rem; border-radius: 20px; background: var(--c); font-size: .84rem; font-weight: 560; text-align: center; line-height: 1.200; transition: box-shadow .2s; } .cats svg { height: 3.100rem; } .cats [aria-checked="true"] { box-shadow: inset 0 0 0 3px var(--tinta); }
 .foto-elegida { display: flex; align-items: center; gap: 1rem; } .foto-elegida img { width: 6.500rem; height: 6.500rem; object-fit: cover; border-radius: 20px; }
+.deseos .pedir { margin-top: 1.400rem; }
+
+/* ---------- En la computadora ---------- */
+:root[data-pc] {
+  .deseos .pedir { display: none; }
+  .duenos { gap: 2.200rem; margin-bottom: 1.600rem; } .duenos b { font-size: 1.800rem; } .duenos button:hover { color: var(--tinta); }
+  .etiquetas { grid-template-columns: repeat(auto-fill, minmax(12.500rem, 1fr)); gap: 2.200rem 1.600rem; } .etiqueta.grande { grid-column: span 2; } .etiqueta:hover, .etiqueta:not(.grande):hover { transform: rotate(2.400deg); }
+  .img-e { height: 9rem; } .grande .cuerpo-e { grid-template-columns: 11rem minmax(0, 1fr); } .grande .img-e { height: 11rem; }
+  .cumplidos button { width: 7rem; } .cumplidos img, .cumplidos svg { width: 7rem; height: 7rem; transition: transform .25s var(--resorte); } .cumplidos button:hover :is(img, svg) { transform: rotate(-3deg) scale(1.050); }
+  .cats button:hover { filter: brightness(1.030) saturate(1.100); }
+}
+:root[data-pc="grande"] {
+  .ver-deseo { position: relative; min-height: min(25rem, 100dvh - 13rem); padding-left: calc(50% + 1.300rem); align-content: center; } .ver-deseo > .foto-d { position: absolute; left: 0; top: 0; width: calc(50% - 1.300rem); height: 100%; max-height: 32rem; } button.foto-d:enabled { cursor: zoom-in; }
+  .forma-deseo { columns: 2; column-gap: 2.800rem; } .forma-deseo > * { break-inside: avoid; }
+}

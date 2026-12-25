@@ -30,12 +30,12 @@ export default function NaDinero() {
   const va = (k: string) => { toque(5); setT(k); scrollTo(0, 0); }, a = ult.current;
   return (
     <main className="dinero">
-      <div className="pagina sin-barra">
+      <div className={`pagina sin-barra t-${t}`}>
         <Cabeza casa="yo" centro={<b className="marca-luna">NaDinero</b>} alRegresar={t === "ajustes" ? () => va("inicio") : undefined} derecha={t === "ajustes" ? <span style={{ width: "2.75rem", display: "block" }} /> : <button type="button" className="redondo" aria-label="Ajustes de NaDinero" onClick={() => va("ajustes")}><Settings2 /></button>} />
         {t === "inicio" && <Inicio s={s} va={va} abrir={setH} />}{t === "creditos" && <Creditos s={s} abrir={setH} />}{t === "quincenas" && <Quincenas s={s} />}{t === "meses" && <Meses s={s} abrir={setH} />}{t === "ajustes" && <Ajustes s={s} guia={() => setGuia(true)} />}
       </div>
       <nav className="luna-nav" aria-label="NaDinero">{TABS.map(([k, n, I]) => <button key={k} type="button" aria-current={t === k ? "page" : undefined} onClick={() => va(k)}><I /><span>{n}</span></button>)}</nav>
-      <Hoja abierta={h?.que === "credito"} cerrar={() => setH(null)} titulo={a?.id ? "Cambiar crédito" : "Nuevo crédito"}>{a?.que === "credito" && <EditarCredito key={a.id ?? "n"} s={s} id={a.id} listo={() => setH(null)} />}</Hoja>
+      <Hoja abierta={h?.que === "credito"} cerrar={() => setH(null)} clase="ancha" titulo={a?.id ? "Cambiar crédito" : "Nuevo crédito"}>{a?.que === "credito" && <EditarCredito key={a.id ?? "n"} s={s} id={a.id} listo={() => setH(null)} />}</Hoja>
       <Hoja abierta={h?.que === "gasto"} cerrar={() => setH(null)} titulo={a?.id ? "Cambiar gasto" : "Nuevo gasto fijo"}>{a?.que === "gasto" && <EditarGasto key={a.id ?? "n"} s={s} id={a.id} listo={() => setH(null)} />}</Hoja>
       <Hoja abierta={h?.que === "mes"} cerrar={() => setH(null)} titulo={a?.que === "mes" && a.id ? mayus(`${MES[deMk(a.id).getMonth()]} ${deMk(a.id).getFullYear()}`) : ""}>{a?.que === "mes" && <EditarMes key={a.id} s={s} k={a.id!} listo={() => setH(null)} />}</Hoja>
       <Hoja abierta={guia} cerrar={() => setGuia(false)} titulo="Cómo se usa"><Guia /></Hoja>
@@ -64,10 +64,10 @@ function Inicio({ s, va, abrir }: { s: Estado; va: (k: string) => void; abrir: A
       <section className="del-mes"><Frasco cred={d.cred} fijos={d.fijos} entra={d.entra} />
         <div><p>{d.queda < 0 ? `En ${MES[t.getMonth()]} te faltan` : `En ${MES[t.getMonth()]} te quedan`}</p><strong className={d.queda < 0 ? "falta" : ""}>{pesos(Math.abs(d.queda))}</strong><small>de {pesos(d.entra)} que te entran</small>
           <dl>{d.queda > 0 && <div className="m"><dt>Te queda</dt><dd>{pesos(d.queda)}</dd></div>}<div className="g"><dt>Gastos fijos</dt><dd>{pesos(d.fijos)}</dd></div><div className="c"><dt>Créditos</dt><dd>{pesos(d.cred)}</dd></div></dl></div></section>
-      {atras.length > 0 && <section className="seccion"><h2>¿Ya pagaste esto?</h2><ul className="pagos">{atras.map(x => <FilaPago key={x.clave} s={s} p={x} falta={-dias(x.fecha, t)} />)}</ul></section>}
+      <div className="d-pagos">{atras.length > 0 && <section className="seccion"><h2>¿Ya pagaste esto?</h2><ul className="pagos">{atras.map(x => <FilaPago key={x.clave} s={s} p={x} falta={-dias(x.fecha, t)} />)}</ul></section>}
       <section className="seccion"><div className="renglon"><h2>Lo que sigue por pagar</h2></div>
         {p.length ? <><p className="tenue" style={{ margin: "-.5rem 0 .8rem" }}>{falta ? `${pesos(falta)} en los próximos 30 días` : "Ya pagaste todo lo de los próximos 30 días"}</p><ul className="pagos">{p.map(x => <FilaPago key={x.clave} s={s} p={x} falta={x.falta} />)}</ul></>
-          : <div className="sin-pagos"><p className="tenue">No tienes pagos en los próximos 30 días.</p><button type="button" className="boton suave" onClick={() => abrir({ que: "credito" })}><Plus />Agregar un crédito</button></div>}</section>
+          : <div className="sin-pagos"><p className="tenue">No tienes pagos en los próximos 30 días.</p><button type="button" className="boton suave" onClick={() => abrir({ que: "credito" })}><Plus />Agregar un crédito</button></div>}</section></div>
       {q && r && <button type="button" className="quincena-sig" onClick={() => va("quincenas")}><h2>Tu próxima quincena</h2><p>{mayus(larga(q.pago))}, {enDias(dias(t, q.pago))}</p><Tres e={r.entra} p={r.total} q={r.queda} /></button>}
     </>
   );
@@ -84,7 +84,7 @@ function Creditos({ s, abrir }: { s: Estado; abrir: Abrir }) {
     <>
       <div className="fichas" role="tablist" style={{ marginBottom: "1.4rem" }}><button type="button" className="ficha" role="tab" aria-selected={!g} onClick={() => setG(false)}>Créditos</button><button type="button" className="ficha" role="tab" aria-selected={g} onClick={() => setG(true)}>Gastos fijos</button></div>
       {!g ? <>
-        <p className="tenue">Debes en total</p><p className="cifra">{pesos(debo(s.creditos))}</p>{pau.length > 0 && <p className="tenue">{pesos(debo(act))} sin contar lo que está en pausa.</p>}
+        <div className="d-total"><p className="tenue">Debes en total</p><p className="cifra">{pesos(debo(s.creditos))}</p>{pau.length > 0 && <p className="tenue">{pesos(debo(act))} sin contar lo que está en pausa.</p>}</div>
         {act.length > 0 && <div className="cartera">{act.map(c => <Tarjeta key={c.id} c={c} t={t} abrir={abrir} />)}</div>}
         {!s.creditos.length && <p className="tenue" style={{ margin: "1.2rem 0" }}>Agrega lo que debes (una tarjeta, un préstamo) y aquí ves cuánto pagas cada mes y cuándo terminas.</p>}
         <button type="button" className="boton ancho" style={{ marginTop: "1.2rem" }} onClick={() => abrir({ que: "credito" })}><Plus />Agregar crédito</button>
@@ -144,8 +144,8 @@ function Meses({ s, abrir }: { s: Estado; abrir: Abrir }) {
     <>
       <h1 className="titulo">Mes por mes</h1><p className="entrada">Lo que te queda cada mes. Toca uno para verlo.</p>
       <div className="g-meses" style={{ height: A + 26 }}><i className="cero" style={{ top: cero }} />{f.map(z => { const h = Math.max(3, (Math.abs(z.queda) / tot) * A); return <button key={z.k} type="button" aria-pressed={z.k === k} aria-label={`${MES[z.m.getMonth()]}: ${pesos(z.queda)}`} onClick={() => { toque(4); setK(z.k); }}><i className={z.queda < 0 ? "neg" : ""} style={z.queda < 0 ? { top: cero + 1, height: h } : { top: cero - h, height: h }} /><small>{M3[z.m.getMonth()].slice(0, 1)}</small></button>; })}</div>
-      <section className="un-mes"><h2>{mayus(MES[x.m.getMonth()])} {x.m.getFullYear()}</h2><dl className="luna-datos"><div><dt>Te entra</dt><dd>{pesos(x.entra)}</dd></div><div><dt>Créditos</dt><dd>{pesos(x.cred)}</dd></div><div><dt>Gastos fijos</dt><dd>{pesos(x.fijos)}</dd></div><div><dt>{x.queda < 0 ? "Te falta" : "Te queda"}</dt><dd className={x.queda < 0 ? "falta" : "bien"}>{pesos(Math.abs(x.queda))}</dd></div><div><dt>Juntado hasta ahí</dt><dd className={x.ac < 0 ? "falta" : ""}>{pesos(x.ac)}</dd></div></dl><button type="button" className="boton suave ancho" onClick={() => abrir({ que: "mes", id: x.k })}>Cambiar sueldo o extra</button></section>
-      <section className="seccion"><h2>Todo el plan</h2><table className="plan"><thead><tr><th>Mes</th><th>Te queda</th><th>Juntado</th></tr></thead><tbody>{f.map(z => <tr key={z.k} className={z.k === act ? "ahora" : ""}><th>{mayus(M3[z.m.getMonth()])} {z.m.getFullYear()}</th><td className={z.queda < 0 ? "falta" : ""}>{pesos(z.queda)}</td><td className={z.ac < 0 ? "falta" : ""}>{pesos(z.ac)}</td></tr>)}</tbody></table><p className="chico tenue" style={{ marginTop: ".8rem" }}>“Juntado” es lo que llevarías si guardas todo lo que te sobra.</p></section>
+      <div className="d-mes"><section className="un-mes"><h2>{mayus(MES[x.m.getMonth()])} {x.m.getFullYear()}</h2><dl className="luna-datos"><div><dt>Te entra</dt><dd>{pesos(x.entra)}</dd></div><div><dt>Créditos</dt><dd>{pesos(x.cred)}</dd></div><div><dt>Gastos fijos</dt><dd>{pesos(x.fijos)}</dd></div><div><dt>{x.queda < 0 ? "Te falta" : "Te queda"}</dt><dd className={x.queda < 0 ? "falta" : "bien"}>{pesos(Math.abs(x.queda))}</dd></div><div><dt>Juntado hasta ahí</dt><dd className={x.ac < 0 ? "falta" : ""}>{pesos(x.ac)}</dd></div></dl><button type="button" className="boton suave ancho" onClick={() => abrir({ que: "mes", id: x.k })}>Cambiar sueldo o extra</button></section>
+      <section className="seccion"><h2>Todo el plan</h2><table className="plan"><thead><tr><th>Mes</th><th>Te queda</th><th>Juntado</th></tr></thead><tbody>{f.map(z => <tr key={z.k} className={z.k === act ? "ahora" : ""}><th>{mayus(M3[z.m.getMonth()])} {z.m.getFullYear()}</th><td className={z.queda < 0 ? "falta" : ""}>{pesos(z.queda)}</td><td className={z.ac < 0 ? "falta" : ""}>{pesos(z.ac)}</td></tr>)}</tbody></table><p className="chico tenue" style={{ marginTop: ".8rem" }}>“Juntado” es lo que llevarías si guardas todo lo que te sobra.</p></section></div>
     </>
   );
 }
@@ -156,14 +156,15 @@ function Ajustes({ s, guia }: { s: Estado; guia: () => void }) {
   return (
     <>
       <h1 className="titulo">Ajustes de NaDinero</h1>
+      <div className="en-dos"><div>
       <label className="campo" style={{ marginTop: "1.2rem" }}><span>Tu sueldo normal al mes</span><span className="con-peso"><input className="caja" inputMode="decimal" value={su} onChange={e => setSu(e.target.value)} onBlur={() => { const v = num(su); if (v != null && v !== s.sueldoBase) guardar({ ...s, sueldoBase: v }, "Sueldo guardado"); }} /></span><small>Si un mes te cae diferente, lo cambias en Meses.</small></label>
       <label className="campo"><span>Mes en que empieza tu plan</span><input className="caja" type="month" value={s.inicio} onChange={e => e.target.value && guardar({ ...s, inicio: e.target.value }, "Listo")} /></label>
       <p style={{ fontWeight: 600, fontSize: ".92rem", marginBottom: ".5rem" }}>Color de tu NaDinero</p>
-      <div className="d-temas" role="radiogroup" aria-label="Color">{Object.entries(TEMAS).map(([k, c]) => <button key={k} type="button" role="radio" aria-checked={(s.tema ?? "Verde") === k} aria-label={k} style={{ background: c[0] }} onClick={() => { toque(6); guardar({ ...s, tema: k }); }} />)}</div>
+      <div className="d-temas" role="radiogroup" aria-label="Color">{Object.entries(TEMAS).map(([k, c]) => <button key={k} type="button" role="radio" aria-checked={(s.tema ?? "Verde") === k} aria-label={k} style={{ background: c[0] }} onClick={() => { toque(6); guardar({ ...s, tema: k }); }} />)}</div></div>
       <section className="seccion"><h2>Días festivos</h2><p className="tenue" style={{ margin: "-.5rem 0 .8rem" }}>Si tu quincena cae en uno, se pasa al siguiente día hábil.</p>
         <div className="lista">{fs.map(x => { const d = new Date(x.f + "T12:00"); return <div key={x.f} className="fila" style={{ minHeight: "3rem", padding: ".3rem .4rem .3rem 1rem" }}><span className="medio"><b>{x.n}</b><small>{mayus(corta(d))} {d.getFullYear()}</small></span><button type="button" className="redondo" aria-label={`Quitar ${x.n}`} onClick={() => { guardar({ ...s, festivos: s.festivos!.filter(y => y.f !== x.f) }); avisar("Se quitó", { texto: "Deshacer", hacer: () => guardar(s) }); }}><X style={{ width: "1.1rem" }} /></button></div>; })}</div>
         {faltan.length > 0 && <button type="button" className="boton suave ancho" style={{ marginTop: ".8rem" }} onClick={() => guardar({ ...s, festivos: [...fs, ...faltan] }, "Festivos agregados")}>Poner los festivos que faltan</button>}
-        <div className="dos" style={{ marginTop: "1rem" }}><input className="caja" type="date" value={f} onChange={e => setF(e.target.value)} aria-label="Fecha del festivo" /><input className="caja" value={n} onChange={e => setN(e.target.value)} placeholder="Qué se celebra" aria-label="Nombre del festivo" /></div><button type="button" className="boton linea ancho" style={{ marginTop: ".6rem" }} disabled={!f} onClick={() => { guardar({ ...s, festivos: [...(s.festivos ?? []).filter(x => x.f !== f), { f, n: n.trim() || "Festivo" }] }, "Festivo agregado"); setF(""); setN(""); }}>Agregar otro festivo</button></section>
+        <div className="dos" style={{ marginTop: "1rem" }}><input className="caja" type="date" value={f} onChange={e => setF(e.target.value)} aria-label="Fecha del festivo" /><input className="caja" value={n} onChange={e => setN(e.target.value)} placeholder="Qué se celebra" aria-label="Nombre del festivo" /></div><button type="button" className="boton linea ancho" style={{ marginTop: ".6rem" }} disabled={!f} onClick={() => { guardar({ ...s, festivos: [...(s.festivos ?? []).filter(x => x.f !== f), { f, n: n.trim() || "Festivo" }] }, "Festivo agregado"); setF(""); setN(""); }}>Agregar otro festivo</button></section></div>
       <button type="button" className="boton suave ancho" style={{ marginTop: "2rem" }} onClick={guia}><CircleHelp />Cómo se usa NaDinero</button>
     </>
   );
@@ -188,15 +189,15 @@ function EditarCredito({ s, id, listo }: { s: Estado; id?: string; listo: () => 
   };
   const copiar = () => { const v = ms.map(m => p[mk(m)]).find(x => num(x)); if (!v) return avisar("Escribe primero un pago"); setP(Object.fromEntries(Object.entries(p).map(([k, x]) => [k, num(x) ? x : v]))); toque(8); };
   return (
-    <div>
+    <div className="un-credito"><div>
       <label className="campo"><span>Nombre</span><input className="caja" value={n} onChange={e => setN(e.target.value)} placeholder="Por ejemplo, BBVA" maxLength={40} /></label>
       <div className="fichas" role="radiogroup" aria-label="Tipo" style={{ marginBottom: "1.05rem" }}>{(["Tarjeta", "Préstamo"] as const).map(x => <button key={x} type="button" role="radio" className="ficha" aria-checked={tipo === x} onClick={() => setTipo(x)}>{x}</button>)}</div>
       <div className="dos"><label className="campo"><span>Día de pago</span><input className="caja" inputMode="numeric" value={dia} onChange={e => setDia(e.target.value.replace(/\D/g, "").slice(0, 2))} placeholder="1 al 31" /></label><label className="campo"><span>Lo que debes hoy</span><Peso v={debo} c={setDebo} /></label></div>
-      <label className="campo"><span>{tipo === "Tarjeta" ? "Límite de la tarjeta" : "Cuánto te prestaron"}</span><Peso v={lim} c={setLim} ph="Opcional" /></label>
-      <h3 style={{ margin: ".6rem 0 .3rem" }}>Lo que vas a pagar cada mes</h3><div className="p-meses">{ms.map(m => <label key={mk(m)}><span>{mayus(M3[m.getMonth()])} {m.getFullYear()}</span><Peso v={p[mk(m)] ?? ""} c={v => setP({ ...p, [mk(m)]: v })} /></label>)}</div>
-      <button type="button" className="enlace" onClick={copiar}><Copy />Repetir el primer pago en los vacíos</button>
-      <div className="d-colores" role="radiogroup" aria-label="Color de la tarjeta">{COLORES.map(k => <button key={k} type="button" role="radio" aria-checked={color === k} aria-label={k} style={{ background: k }} onClick={() => { setColor(k); toque(4); }} />)}</div>
-      <div className="lista"><div className="fila"><span className="medio"><b>En pausa</b><small>Deja de contar en todas las cuentas</small></span><Llave nombre="En pausa" si={pau} cambiar={setPau} /></div></div>
+      <label className="campo"><span>{tipo === "Tarjeta" ? "Límite de la tarjeta" : "Cuánto te prestaron"}</span><Peso v={lim} c={setLim} ph="Opcional" /></label></div>
+      <div><h3 style={{ margin: ".6rem 0 .3rem" }}>Lo que vas a pagar cada mes</h3><div className="p-meses">{ms.map(m => <label key={mk(m)}><span>{mayus(M3[m.getMonth()])} {m.getFullYear()}</span><Peso v={p[mk(m)] ?? ""} c={v => setP({ ...p, [mk(m)]: v })} /></label>)}</div>
+      <button type="button" className="enlace" onClick={copiar}><Copy />Repetir el primer pago en los vacíos</button></div>
+      <div><div className="d-colores" role="radiogroup" aria-label="Color de la tarjeta">{COLORES.map(k => <button key={k} type="button" role="radio" aria-checked={color === k} aria-label={k} style={{ background: k }} onClick={() => { setColor(k); toque(4); }} />)}</div>
+      <div className="lista"><div className="fila"><span className="medio"><b>En pausa</b><small>Deja de contar en todas las cuentas</small></span><Llave nombre="En pausa" si={pau} cambiar={setPau} /></div></div></div>
       <Pie listo={ok} borrar={c && (() => { guardar({ ...s, creditos: s.creditos.filter(x => x.id !== c.id) }); listo(); avisar(`Se borró ${c.nombre}`, { texto: "Deshacer", hacer: () => guardar(s) }); })} />
     </div>
   );

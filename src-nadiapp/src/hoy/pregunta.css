@@ -23,3 +23,17 @@
 .antes summary strong { font-weight: 620; line-height: 1.35; } .antes summary small { color: var(--tinta-2); font-size: .88rem; }
 .antes details[open] summary strong { font-family: var(--rotulo); font-weight: 600; font-size: 1.350rem; line-height: 1.140; }
 .antes .par { padding-bottom: 1.200rem; }
+
+/* ---------- En la computadora: la de hoy a la izquierda, las de antes a la derecha ---------- */
+:root[data-pc] {
+  .pregunta .de-hoy { margin: 0 0 2.200rem; padding: 1.900rem 2.100rem 2.300rem; }
+  .pregunta .de-hoy h1 { font-size: 3rem; }
+  .antes summary { padding: .95rem .8rem; margin: 0 -.8rem; border-radius: 14px; transition: background-color .15s; }
+  .antes summary:hover { background: color-mix(in srgb, var(--hoja-2) 60%, transparent); }
+  .antes details[open] summary:hover { background: none; }
+}
+:root[data-pc="grande"] {
+  .pregunta { display: grid; grid-template-columns: 1.150fr 1fr; gap: 4rem; align-items: start; }
+  .pregunta .hoy-y-par { position: sticky; top: 2.100rem; }
+  .pregunta > .seccion { margin-top: .6rem; }
+}

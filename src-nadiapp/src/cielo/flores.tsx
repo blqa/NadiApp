@@ -31,15 +31,16 @@ export const Jacaranda = () => (
 const Hoja = ({ x, y, r, k = 1, c = "#2f7a55" }: { x: number; y: number; r: number; k?: number; c?: string }) => <path d="M0 0C8 -4 9 -15 0 -24C-9 -15 -8 -4 0 0Z" fill={c} transform={`translate(${x} ${y}) rotate(${r}) scale(${k})`} />;
 
 /** Los dos macizos de las esquinas, sobre el muro */
-export function Macizos({ t }: { t: Temporada }) {
+export function Macizos({ t, lado }: { t: Temporada; lado?: "izq" | "der" }) {
   const F = (i: number) => (t === "nochebuena" ? <Nochebuena /> : t === "cempasuchil" ? <Cempasuchil /> : t === "jacaranda" ? <Jacaranda /> : <Bugambilia tono={i} />);
   const izq = [[8, 500, 1.15, -8], [42, 519, 1, 14], [-4, 540, 1.1, 30], [70, 541, .82, -20], [30, 553, 1.02, 40], [22, 474, .74, 10]];
   const der = [[380, 512, 1.12, 8], [350, 535, .94, -16], [392, 549, 1, 30], [366, 484, .7, -12], [322, 553, .8, 22]];
   const hojas = [[20, 520, -40], [55, 530, 30], [4, 518, 10], [48, 552, 80], [84, 552, 40], [12, 482, -20], [36, 486, 34], [372, 532, 20], [340, 548, -50], [386, 496, 28], [360, 506, -30], [310, 558, -70], [352, 488, 40]];
+  const va = (x: number) => !lado || (lado === "izq") === x < 195;
   return (
     <g className="macizos">
-      {hojas.map(([x, y, r], i) => <Hoja key={i} x={x} y={y} r={r} k={1.05 + (i % 3) * .12} c={i % 2 ? "#2f7a55" : "#3c8f66"} />)}
-      {[...izq, ...der].map(([x, y, k, r], i) => <g key={i} transform={`translate(${x} ${y}) rotate(${r}) scale(${k})`}><g className="flor" style={{ animationDelay: `${-i * .7}s` }}>{F(i)}</g></g>)}
+      {hojas.filter(h => va(h[0])).map(([x, y, r], i) => <Hoja key={i} x={x} y={y} r={r} k={1.05 + (i % 3) * .12} c={i % 2 ? "#2f7a55" : "#3c8f66"} />)}
+      {[...izq, ...der].filter(f => va(f[0])).map(([x, y, k, r], i) => <g key={i} transform={`translate(${x} ${y}) rotate(${r}) scale(${k})`}><g className="flor" style={{ animationDelay: `${-i * .7}s` }}>{F(i)}</g></g>)}
     </g>
   );
 }

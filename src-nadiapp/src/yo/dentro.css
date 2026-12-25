@@ -3,3 +3,19 @@
 .luna-nav { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 40; width: min(100%, 30rem); display: grid; grid-template-columns: repeat(4, 1fr); padding: .35rem .5rem calc(var(--seguro-abajo) + .35rem); background: var(--hoja); border-top: 1px solid var(--linea); box-shadow: 0 6px 0 var(--hoja); } .luna-nav button { display: grid; justify-items: center; gap: .15rem; padding: .5rem 0; font-size: .77rem; font-weight: 600; color: var(--tinta-2); border-radius: 18px; } .luna-nav svg { width: 1.600rem; height: 1.600rem; } .luna-nav [aria-current="page"] { color: var(--yo); } :root[data-escribiendo] .luna-nav { display: none; }
 .luna-datos { margin: 1.100rem 0; } .luna-datos > div { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 0; border-top: 1px solid var(--linea); } .luna-datos dt { color: var(--tinta-2); } .luna-datos dd { font-weight: 640; text-align: right; font-variant-numeric: tabular-nums; }
 .guardar-l { position: sticky; bottom: calc(var(--seguro-abajo) * -1 - 1.400rem); margin: .6rem calc(var(--lado) * -1) calc(var(--seguro-abajo) * -1 - 1.400rem); padding: .9rem var(--lado) calc(var(--seguro-abajo) + 1rem); display: flex; gap: .6rem; background: linear-gradient(transparent, var(--fondo) 26%); }
+
+/* ---------- En la computadora: el nombre a la izquierda y las secciones arriba, en el mismo renglón ---------- */
+:root[data-pc] {
+  :is(.luna, .dinero):not(.pagina) { position: relative; max-width: calc(var(--ancho) + var(--lado) * 2); margin: 0 auto; }
+  :is(.luna, .dinero) > .pagina { padding-bottom: 4rem; }
+  :is(.luna, .dinero) > .pagina > .cabeza { position: static; min-height: 3.300rem; margin: 0 0 2.200rem; }
+  .marca-luna { font-size: 2.900rem; line-height: 1; text-align: left; }
+  .luna > .pagina > .cabeza > :last-child { display: none; } .dinero > .pagina > .cabeza > :last-child { position: absolute; right: var(--lado); top: 2.300rem; }
+  .luna-nav, &[data-escribiendo] .luna-nav { position: absolute; left: auto; right: var(--lado); bottom: auto; top: 2.150rem; transform: none; width: auto; z-index: 6; display: flex; gap: .2rem; padding: .3rem; border: 0; border-radius: 99px; box-shadow: var(--sombra); }
+  .dinero .luna-nav { right: calc(var(--lado) + 3.300rem); }
+  .luna-nav button { display: flex; align-items: center; gap: .5rem; padding: .6rem 1.150rem; border-radius: 99px; font-size: .96rem; transition: background-color .2s, color .2s; } .luna-nav svg { width: 1.250rem; height: 1.250rem; }
+  .luna-nav button:hover { color: var(--tinta); background: color-mix(in srgb, var(--hoja-2) 55%, transparent); } .luna-nav [aria-current="page"], .luna-nav [aria-current="page"]:hover { background: var(--yo-suave); color: var(--yo); }
+  :is(.luna, .dinero) > .pagina > .titulo { font-size: 2.150rem; }
+  .guardar-l { margin: .6rem -1.700rem -1.700rem; bottom: -1.700rem; padding: 1.200rem 1.700rem 1.400rem; }
+}
+:root[data-pc="media"] .luna-nav button { padding: .6rem .8rem; } :root[data-pc="media"] .luna-nav svg { display: none; }

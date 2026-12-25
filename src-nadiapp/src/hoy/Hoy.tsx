@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Mirador } from "@/cielo/Mirador";
 import { useClima } from "@/cielo/clima";
 import { datos, foto, fotosDe } from "@/contenido";
@@ -15,6 +15,7 @@ import { useAcompanante } from "@/jugar/cuidar";
 import { Cuidar } from "@/jugar/Cuidar";
 import { deId, diasJuntos, difDias, fechaLarga, hoy0, idDia, miles, proximoAniversario, proximoMesiversario, saludo, son2222 } from "@/util/fechas";
 import { semilla } from "@/util/azar";
+import { useMedia, usePC } from "@/util/pc";
 import { doradasDe, linea, type Punto, type Recuerdo } from "./doradas";
 import { preguntaDe, useRespuestas } from "./pregunta";
 import "./hoy.css";
@@ -22,6 +23,13 @@ import "./hoy.css";
 const MiLuna = lazy(() => import("@/yo/luna/Mini"));
 const MiDinero = lazy(() => import("@/yo/nadinero/Mini"));
 const Patio = lazy(() => import("./Patio"));
+
+/* En qué orden va cada cosa: en el teléfono una debajo de otra, en la computadora por columnas */
+const COLUMNAS: Record<string, string[][]> = {
+  enorme: [["pregunta", "razon"], ["recuerdo"], ["viene"], ["animos", "minis", "patio"]],
+  grande: [["pregunta", "viene"], ["recuerdo", "razon"], ["animos", "minis", "patio"]],
+  media: [["pregunta", "recuerdo", "razon"], ["animos", "minis", "patio", "viene"]],
+};
 
 /** La frase debajo del saludo: lo más importante de este momento */
 function useFrase(otro: string, nombre: string) {
@@ -44,7 +52,16 @@ function useFrase(otro: string, nombre: string) {
 export default function Hoy() {
   const yo = useYo(), recs = useCol<Recuerdo>(`${NUESTRO}/recuerdos`).valor, h = useAcompanante(), fr = useFrase(yo.otro, yo.nombre);
   const doradas = useMemo(() => doradasDe(recs ?? []), [recs]), puntos = useMemo(() => linea(recs ?? []), [recs]);
-  const [cuidar, setCuidar] = useState(false);
+  const [cuidar, setCuidar] = useState(false), pc = usePC(), enorme = useMedia("(min-width: 150rem)") && pc === "grande", justa = !useMedia("(min-width: 78rem)") && pc !== "", columnas = COLUMNAS[enorme ? "enorme" : justa ? "media" : pc];
+  const P: Record<string, ReactNode> = {
+    animos: <Animos key="animos" />,
+    minis: !yo.esLuis && <Suspense key="minis" fallback={<div className="minis" />}><div className="minis"><MiLuna /><MiDinero /></div></Suspense>,
+    pregunta: <PreguntaDeHoy key="pregunta" />,
+    recuerdo: <RecuerdoDeHoy key="recuerdo" puntos={puntos} />,
+    patio: <Suspense key="patio" fallback={<div style={{ height: "17rem" }} />}><Patio /></Suspense>,
+    viene: <LoQueViene key="viene" />,
+    razon: <Razon key="razon" />,
+  };
   return (
     <main className="hoy">
       <Mirador dias={diasJuntos().total} doradas={doradas} mascota={h} fiesta={fr.fiesta} alTocarMascota={() => setCuidar(true)}>
@@ -52,13 +69,7 @@ export default function Hoy() {
         <p>{fr.f} {fr.cielo}</p>
       </Mirador>
       <div className="hoy-abajo">
-        <Animos />
-        {!yo.esLuis && <Suspense fallback={<div className="minis" />}><div className="minis"><MiLuna /><MiDinero /></div></Suspense>}
-        <PreguntaDeHoy />
-        <RecuerdoDeHoy puntos={puntos} />
-        <Suspense fallback={<div style={{ height: "17rem" }} />}><Patio /></Suspense>
-        <LoQueViene />
-        <Razon />
+        {columnas ? columnas.map((c, i) => <div key={i} className="col">{c.map(k => P[k])}</div>) : ["animos", "minis", "pregunta", "recuerdo", "patio", "viene", "razon"].map(k => P[k])}
       </div>
       <Cuidar h={h ?? null} abierta={cuidar} cerrar={() => setCuidar(false)} />
     </main>

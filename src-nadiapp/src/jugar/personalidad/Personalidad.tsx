@@ -8,6 +8,7 @@ import { Cabeza, Quien } from "@/piezas/comunes";
 import { avisar, intentar } from "@/piezas/avisos";
 import { fiesta } from "@/piezas/chispas";
 import { toque } from "@/util/toque";
+import { usePC, useTeclas } from "@/util/pc";
 import { BIG, BIG_REL, EJES_REL, ENE, ENE_REL, LUIS_INICIAL, MBTI, RASGOS, TIPOS_ENE, TIPOS_MBTI } from "./textos";
 import { calcBig, calcEne, calcMbti, EJES, g, NIVEL, nivel, type Res, type Test } from "./cuentas";
 import "./personalidad.css";
@@ -34,8 +35,8 @@ function Inicio({ r }: { r: ReturnType<typeof useResultados> }) {
     <main className="pagina personalidad">
       <Cabeza casa="jugar" />
       <h1 className="titulo">Personalidad</h1>
-      <div className="cara-a-cara">{(["Nadia", "Luis"] as Nombre[]).map(n => { const d = r[n]; return <div key={n} className={n.toLowerCase()}><Quien n={n} /><strong>{d.mbti?.tipo ?? "¿?"}</strong><small>{d.mbti ? TIPOS_MBTI[d.mbti.tipo][0] : "Le falta el MBTI"}</small>{d.ene && <small>{d.ene.tipo}w{d.ene.ala}, {TIPOS_ENE[d.ene.tipo][0].toLowerCase()}</small>}</div>; })}</div>
-      <ul className="lista">{(Object.keys(T) as Test[]).map(k => <li key={k}><button type="button" className="fila" onClick={() => ir(`personalidad/${k}${(mios as Res)[k] ? "" : "/test"}`)}><span className="medio"><b>{T[k].n}</b><small>{T[k].t}. {T[k].d}</small></span>{(mios as Res)[k] ? <Check style={{ color: "var(--nopal)" }} /> : <span className="boton chiquito">Empezar</span>}{(mios as Res)[k] && <ChevronRight />}</button></li>)}</ul>
+      <div className="p-izq"><div className="cara-a-cara">{(["Nadia", "Luis"] as Nombre[]).map(n => { const d = r[n]; return <div key={n} className={n.toLowerCase()}><Quien n={n} /><strong>{d.mbti?.tipo ?? "¿?"}</strong><small>{d.mbti ? TIPOS_MBTI[d.mbti.tipo][0] : "Le falta el MBTI"}</small>{d.ene && <small>{d.ene.tipo}w{d.ene.ala}, {TIPOS_ENE[d.ene.tipo][0].toLowerCase()}</small>}</div>; })}</div>
+      <ul className="lista">{(Object.keys(T) as Test[]).map(k => <li key={k}><button type="button" className="fila" onClick={() => ir(`personalidad/${k}${(mios as Res)[k] ? "" : "/test"}`)}><span className="medio"><b>{T[k].n}</b><small>{T[k].t}. {T[k].d}</small></span>{(mios as Res)[k] ? <Check style={{ color: "var(--nopal)" }} /> : <span className="boton chiquito">Empezar</span>}{(mios as Res)[k] && <ChevronRight />}</button></li>)}</ul></div>
       <section className="seccion">
         <h2>Qué significa para ustedes</h2>
         <div className="fichas" role="tablist" style={{ marginBottom: "1.2rem" }}>{(Object.keys(T) as Test[]).map(k => <button key={k} type="button" role="tab" className="ficha" aria-selected={tab === k} onClick={() => setTab(k)}>{T[k].n}</button>)}</div>
@@ -57,7 +58,7 @@ function Relacion({ t, a, b }: { t: Test; a: Res; b: Res }) {
 }
 
 function Hacer({ t }: { t: Test }) {
-  const yo = useYo(), total = T[t].de, llave = "nadiapp-test-" + t, [r, setR] = useState<number[]>(() => { try { return JSON.parse(sessionStorage.getItem(llave) ?? "[]"); } catch { return []; } }), [i, setI] = useState(() => Math.min(r.length, total - 1)), [listo, setListo] = useState(false);
+  const yo = useYo(), total = T[t].de, llave = "nadiapp-test-" + t, [r, setR] = useState<number[]>(() => { try { return JSON.parse(sessionStorage.getItem(llave) ?? "[]"); } catch { return []; } }), [i, setI] = useState(() => Math.min(r.length, total - 1)), [listo, setListo] = useState(false), pc = usePC();
   useEffect(() => { try { sessionStorage.setItem(llave, JSON.stringify(r)); } catch { /* nada */ } }, [r, llave]);
   function elegir(v: number) {
     if (listo) return; const n = [...r]; n[i] = v; setR(n); toque(7);
@@ -67,14 +68,16 @@ function Hacer({ t }: { t: Test }) {
       intentar(poner(`${RUTA}/${yo.nombre}`, { [t]: { ...res, fecha: Date.now() } })).then(() => { fiesta(6); ir(`personalidad/${t}`, { reemplazar: true }); });
     }, 190);
   }
+  useTeclas(k => { const n = t === "mbti" ? 2 : 5, v = t === "mbti" && k === "ArrowLeft" ? 0 : t === "mbti" && k === "ArrowRight" ? 1 : Number(k) - 1; if (Number.isInteger(v) && v >= 0 && v < n) elegir(v); else if (k === "Backspace" && i > 0) setI(i - 1); });
   const m = t === "mbti" ? MBTI[i] : null, frase = t === "ene" ? ENE[i][1] : t === "big" ? BIG[i][1] : "";
   return (
     <main className="pagina haciendo">
-      <Cabeza casa="personalidad" alRegresar={() => (i > 0 ? setI(i - 1) : atras("personalidad"))} centro={<div className="avance-test"><i style={{ width: `${((i + (listo ? 1 : 0)) / total) * 100}%` }} /></div>} derecha={<small className="tenue">{i + 1} de {total}</small>} />
+      <Cabeza honda casa="personalidad" alRegresar={() => (i > 0 ? setI(i - 1) : atras("personalidad"))} centro={<div className="avance-test"><i style={{ width: `${((i + (listo ? 1 : 0)) / total) * 100}%` }} /></div>} derecha={<small className="tenue">{i + 1} de {total}</small>} />
       <AnimatePresence mode="wait" initial={false}>
         <motion.section key={i} initial={{ x: 50, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: -40, opacity: 0 }} transition={{ duration: .18 }}>
           {m ? <><h1>{g(m[1], yo.nombre)}</h1><div className="dos-caminos">{[m[2], m[3]].map((o, k) => <button key={k} type="button" aria-pressed={r[i] === k} onClick={() => elegir(k)}><strong>{g(o[0], yo.nombre)}</strong><span>{g(o[1], yo.nombre)}</span></button>)}</div></>
             : <><p className="tenue">¿Qué tanto se parece a ti?</p><h1>{g(frase, yo.nombre)}</h1><div className="cuanto-es">{["Nada", "Poco", "Más o menos", "Bastante", "Mucho"].map((n, k) => <button key={n} type="button" aria-pressed={r[i] === k} onClick={() => elegir(k)}><i style={{ ["--t" as any]: `${1.2 + k * .42}rem` }} /><span>{n}</span></button>)}</div></>}
+          {pc && <p className="tenue chico centro pista-t">{m ? "También con las flechas del teclado" : "También con los números del 1 al 5"}</p>}
         </motion.section>
       </AnimatePresence>
     </main>
@@ -83,15 +86,15 @@ function Hacer({ t }: { t: Test }) {
 
 function Resultado({ t, r, todos }: { t: Test; r: Res; todos: ReturnType<typeof useResultados> }) {
   const yo = useYo(), n = yo.nombre, mios = (todos.crudos?.find(x => x.id === n) ?? {}) as Res, falta = (Object.keys(T) as Test[]).find(k => k !== t && !mios[k]);
-  if (!r[t]) return <main className="pagina"><Cabeza casa="personalidad" /><div className="vacio"><h2>Todavía no lo haces</h2><button type="button" className="boton" onClick={() => ir(`personalidad/${t}/test`, { reemplazar: true })}>Empezar</button></div></main>;
+  if (!r[t]) return <main className="pagina"><Cabeza honda casa="personalidad" /><div className="vacio"><h2>Todavía no lo haces</h2><button type="button" className="boton" onClick={() => ir(`personalidad/${t}/test`, { reemplazar: true })}>Empezar</button></div></main>;
   const B = ({ n: a, p, d }: { n: string; p: number; d?: string }) => <div className="rasgo"><p><b>{a}</b><span>{p}%</span></p><div><i style={{ width: `${Math.max(2, p)}%` }} /></div>{d && <small>{d}</small>}</div>;
   return (
     <main className="pagina resultado-p">
-      <Cabeza casa="personalidad" />
-      {t === "mbti" && (() => { const m = r.mbti!, [no, de, fu, re] = TIPOS_MBTI[m.tipo], L: Record<string, [string, string]> = { EI: ["Extrovertida(o)", "Introvertida(o)"], SN: ["Sensorial", "Intuitiva(o)"], TF: ["Pensamiento", "Sentimiento"], JP: ["Planeadora(or)", "Espontánea(o)"] }; return <><b className="enorme">{m.tipo}</b><h1>{no}</h1><p className="desc">{g(de, n)}</p>{EJES.map(e => { const p = m.pct[e], iz = p >= 50; return <B key={e} n={g(L[e][iz ? 0 : 1], n)} p={iz ? p : 100 - p} />; })}<h2>Tu fuerza</h2><p>{g(fu, n)}</p><h2>A cuidar</h2><p>{g(re, n)}</p></>; })()}
-      {t === "ene" && (() => { const e = r.ene!, [no, de, mi, cr] = TIPOS_ENE[e.tipo]; return <><b className="enorme">{e.tipo}w{e.ala}</b><h1>{no}</h1><p className="desc">{g(de, n)}</p><h2>En el fondo</h2><p>{g(mi, n)}</p><h2>Para crecer</h2><p>{g(cr, n)}</p><h2>Con ala {e.ala}, {TIPOS_ENE[e.ala][0].toLowerCase()}</h2><p>{g(TIPOS_ENE[e.ala][1], n)}</p><h2>Lo que más salió</h2>{Object.keys(e.pct).sort((a, b) => e.pct[b] - e.pct[a]).slice(0, 4).map(k => <B key={k} n={TIPOS_ENE[k][0]} p={Math.max(0, e.pct[k])} />)}</>; })()}
-      {t === "big" && <><h1 style={{ marginTop: ".3rem" }}>Tus cinco grandes rasgos</h1>{Object.entries(RASGOS).map(([k, [no, , , tx]]) => <B key={k} n={`${no}, ${NIVEL[nivel(r.big!.pct[k])]}`} p={r.big!.pct[k]} d={g(tx[nivel(r.big!.pct[k])], n)} />)}</>}
-      <div style={{ display: "grid", gap: ".6rem", marginTop: "2rem" }}>
+      <Cabeza honda casa="personalidad" />
+      {t === "mbti" && (() => { const m = r.mbti!, [no, de, fu, re] = TIPOS_MBTI[m.tipo], L: Record<string, [string, string]> = { EI: ["Extrovertida(o)", "Introvertida(o)"], SN: ["Sensorial", "Intuitiva(o)"], TF: ["Pensamiento", "Sentimiento"], JP: ["Planeadora(or)", "Espontánea(o)"] }; return <><div className="r-soy"><b className="enorme">{m.tipo}</b><h1>{no}</h1><p className="desc">{g(de, n)}</p></div><div className="r-mas">{EJES.map(e => { const p = m.pct[e], iz = p >= 50; return <B key={e} n={g(L[e][iz ? 0 : 1], n)} p={iz ? p : 100 - p} />; })}<h2>Tu fuerza</h2><p>{g(fu, n)}</p><h2>A cuidar</h2><p>{g(re, n)}</p></div></>; })()}
+      {t === "ene" && (() => { const e = r.ene!, [no, de, mi, cr] = TIPOS_ENE[e.tipo]; return <><div className="r-soy"><b className="enorme">{e.tipo}w{e.ala}</b><h1>{no}</h1><p className="desc">{g(de, n)}</p></div><div className="r-mas"><h2>En el fondo</h2><p>{g(mi, n)}</p><h2>Para crecer</h2><p>{g(cr, n)}</p><h2>Con ala {e.ala}, {TIPOS_ENE[e.ala][0].toLowerCase()}</h2><p>{g(TIPOS_ENE[e.ala][1], n)}</p><h2>Lo que más salió</h2>{Object.keys(e.pct).sort((a, b) => e.pct[b] - e.pct[a]).slice(0, 4).map(k => <B key={k} n={TIPOS_ENE[k][0]} p={Math.max(0, e.pct[k])} />)}</div></>; })()}
+      {t === "big" && <><div className="r-soy"><h1 style={{ marginTop: ".3rem" }}>Tus cinco grandes rasgos</h1></div><div className="r-mas">{Object.entries(RASGOS).map(([k, [no, , , tx]]) => <B key={k} n={`${no}, ${NIVEL[nivel(r.big!.pct[k])]}`} p={r.big!.pct[k]} d={g(tx[nivel(r.big!.pct[k])], n)} />)}</div></>}
+      <div className="r-sigue" style={{ display: "grid", gap: ".6rem", marginTop: "2rem" }}>
         <button type="button" className="boton ancho" onClick={() => (falta ? ir(`personalidad/${falta}/test`) : atras("personalidad"))}>{falta ? `Sigue el ${T[falta].n}` : "Ver qué significa para ustedes"}</button>
         <button type="button" className="boton suave ancho" onClick={() => { avisar("Va de nuevo"); ir(`personalidad/${t}/test`); }}>Repetir este test</button>
       </div>

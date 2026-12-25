@@ -8,14 +8,14 @@ import { Macizos } from "./flores";
 import type { Temporada } from "./astro";
 
 /* ---------- La ciudad ---------- */
-const fila = (n: number, base: number, min: number, max: number, sem: number, desde = -8, hasta = 398) => {
+export const fila = (n: number, base: number, min: number, max: number, sem: number, desde = -8, hasta = 398) => {
   const r: { x: number; y: number; w: number; h: number }[] = [];
   let x = desde, i = 0;
   while (x < hasta && i < n) { const w = 9 + semilla(sem + i) * 15, h = min + Math.pow(semilla(sem + i * 3 + 1), 1.7) * (max - min); r.push({ x, y: base - h, w: w + .6, h: h + 4 }); x += w; i++; }
   return r;
 };
 const ATRAS = fila(60, 436, 8, 40, 11), FRENTE = fila(60, 462, 9, 38, 400);
-const ventanas = (cs: typeof ATRAS, sem: number, p: number) => cs.flatMap((c, i) => {
+export const ventanas = (cs: { x: number; y: number; w: number; h: number }[], sem: number, p: number) => cs.flatMap((c, i) => {
   const r: { x: number; y: number; f: number }[] = [];
   for (let y = c.y + 4, k = 0; y < c.y + c.h - 5; y += 5) for (let x = c.x + 2.4; x < c.x + c.w - 2.6; x += 4, k++) { const s = semilla(sem + i * 97 + k); if (s < p) r.push({ x, y, f: s / p }); }
   return r;
@@ -26,7 +26,7 @@ const Luces = ({ v }: { v: typeof VA }) => (
 );
 
 /* ---------- Nosotros, de espaldas ---------- */
-function Nosotros() {
+export function Nosotros() {
   return (
     <g className="nosotros" transform="translate(276 477)">
       {/* Luis */}
@@ -53,21 +53,15 @@ function Nosotros() {
   );
 }
 
-export const Paisaje = memo(function Paisaje({ t, mascota }: { t: Temporada; mascota?: { color: string; especie?: string } | null }) {
-  return (
-    <svg className="paisaje" viewBox="0 0 390 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="bruma" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--s-c3)" stopOpacity="0" /><stop offset="1" stopColor="var(--s-c3)" stopOpacity=".92" /></linearGradient>
-        <linearGradient id="caida" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--fondo)" stopOpacity="0" /><stop offset="1" stopColor="var(--fondo)" /></linearGradient>
-        <clipPath id="recorte-popo"><path d="M186 402C214 386 234 366 250 344C260 330 268 320 274 308C277 301 281 300 285 299C291 285 299 263 307 249C309 246 311 245 314 246L324 247C327 247 329 248 331 251C340 269 350 293 364 315C378 337 398 358 430 376V402Z" /></clipPath>
-      </defs>
-
-      {/* fumarola del Popo */}
-      <g className="fumarola">{[0, 1, 2, 3, 4].map(i => <circle key={i} cx="319" cy="244" r={7 + i * 1.600} style={{ animationDelay: `${-i * 2.200}s` }} />)}</g>
+/** La fumarola del Popo */
+export const Fumarola = () => <g className="fumarola">{[0, 1, 2, 3, 4].map(i => <circle key={i} cx="319" cy="244" r={7 + i * 1.600} style={{ animationDelay: `${-i * 2.200}s` }} />)}</g>;
+/** El Popo y el Izta, la mujer dormida */
+export const Volcanes = () => (
+  <>
 
       {/* Popocatépetl */}
       <g>
-        <path fill="var(--s-popo)" d="M186 402C214 386 234 366 250 344C260 330 268 320 274 308C277 301 281 300 285 299C291 285 299 263 307 249C309 246 311 245 314 246L324 247C327 247 329 248 331 251C340 269 350 293 364 315C378 337 398 358 430 376V402Z" />
+        <path fill="var(--s-popo)" d={POPO} />
         <g clipPath="url(#recorte-popo)">
           <path fill="var(--s-nieve)" d="M296 240H340L352 296L343 283L338 298L331 280L326 303L319 282L313 300L307 284L300 296L295 287L286 303Z" />
           <path fill="#120c36" opacity=".13" d="M320 240C326 270 318 300 330 330C338 350 330 380 340 410H440V240Z" />
@@ -83,6 +77,23 @@ export const Paisaje = memo(function Paisaje({ t, mascota }: { t: Temporada; mas
         <path fill="var(--s-nieve)" d="M33 315C39 310 44 310.500 48 312C52 314 55 317 58 319.500L53 323L48 317L43 325L39 317L34 322Z" />
         <path fill="#120c36" opacity=".1" d="M108 290C117 296 123 305 133 308C141 310 149 307 157 308C165 310 169 316 177 319C185 321 191 320 198 326C209 336 223 351 242 360C262 370 280 380 300 402H150C140 372 126 330 108 290Z" />
       </g>
+  </>
+);
+const POPO = "M186 402C214 386 234 366 250 344C260 330 268 320 274 308C277 301 281 300 285 299C291 285 299 263 307 249C309 246 311 245 314 246L324 247C327 247 329 248 331 251C340 269 350 293 364 315C378 337 398 358 430 376V402Z";
+export const DefsPaisaje = () => (
+  <defs>
+    <linearGradient id="bruma" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--s-c3)" stopOpacity="0" /><stop offset="1" stopColor="var(--s-c3)" stopOpacity=".92" /></linearGradient>
+    <linearGradient id="caida" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--fondo)" stopOpacity="0" /><stop offset="1" stopColor="var(--fondo)" /></linearGradient>
+    <clipPath id="recorte-popo"><path d={POPO} /></clipPath>
+  </defs>
+);
+
+export const Paisaje = memo(function Paisaje({ t, mascota }: { t: Temporada; mascota?: { color: string; especie?: string } | null }) {
+  return (
+    <svg className="paisaje" viewBox="0 0 390 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <DefsPaisaje />
+      <Fumarola />
+      <Volcanes />
       <rect x="-10" y="318" width="410" height="90" fill="url(#bruma)" />
 
       {/* cerros cercanos */}

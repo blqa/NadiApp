@@ -23,3 +23,17 @@
 .reacciona { display: grid; grid-template-columns: repeat(5, 1fr); }
 .reacciona button { display: grid; justify-items: center; gap: .4rem; font-size: .82rem; font-weight: 580; padding: .5rem 0; text-align: center; }
 .reacciona button:active svg { transform: scale(1.200) rotate(-6deg); } .reacciona svg { transition: transform .2s var(--resorte); }
+
+/* ---------- En la computadora: cada día es un renglón de papelitos ---------- */
+:root[data-pc] {
+  .buzon .dia { display: grid; grid-template-columns: 9rem 1fr; gap: 1.500rem; margin-top: 0; padding: 1.900rem 0 1rem; border-top: 1px solid var(--linea); }
+  .buzon .dia > h2 { font-size: 1.400rem; line-height: 1.150; margin: .4rem 0 0; }
+  .buzon .notas { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.100rem 1.900rem; }
+  .buzon .nota, .buzon .nota.mia { width: 17.500rem; margin: 0; }
+  .buzon .nota.mia footer { justify-content: flex-start; }
+  .buzon .nota .hojita { transition: transform .3s var(--resorte); }
+  .buzon .nota:not(.con-ramo):hover .hojita { transform: rotate(0) translateY(-4px); }
+  .buzon .nota.mia .reaccion { left: auto; right: -.7rem; }
+  .reacciona button { border-radius: 18px; } .reacciona button:hover svg { transform: scale(1.160) rotate(-6deg); }
+}
+:root[data-pc="media"] .buzon .dia { grid-template-columns: 1fr; gap: .6rem; }

@@ -8,3 +8,31 @@
 .luz-l { opacity: 0; } :root[data-tema="noche"] .luz-l { opacity: .3; } .foquito circle { opacity: .75; } :root[data-tema="noche"] .foquito circle { opacity: 1; filter: drop-shadow(0 0 5px #ffd98a); animation: foquito 2.600s ease-in-out infinite; animation-delay: inherit; } @keyframes foquito { 50% { opacity: .45; } }
 .cortina { transform-origin: 12px 12px; animation: cortina 6s ease-in-out infinite; } .cortina.der { transform-origin: 138px 12px; animation-direction: reverse; } @keyframes cortina { 50% { transform: skewX(2deg); } }
 .bajo-cuarto { margin: 1.400rem var(--lado) 0; }
+
+/* ---------- En la computadora: el cuarto completo, de pared a pared ----------
+   Todo se mide en --u (una unidad del dibujo) y desde el piso hacia arriba. */
+.yo.cuarto-ancho { --u: min(100cqh / 620, 100cqw / 1060); position: relative; height: 100dvh; min-height: 28rem; padding: 0; overflow: hidden; container-type: size; background: var(--pared); }
+.cuarto-ancho > * { position: absolute; }
+.pared-a { inset: 0 0 calc(136 * var(--u)); background-image: radial-gradient(circle, var(--pared-2) calc(4.600 * var(--u)), transparent calc(4.900 * var(--u))), radial-gradient(circle, var(--pared-2) calc(4.600 * var(--u)), transparent calc(4.900 * var(--u))); background-size: calc(58 * var(--u)) calc(58 * var(--u)); background-position: 0 0, calc(29 * var(--u)) calc(29 * var(--u)); }
+:root[data-yo="luis"] .pared-a { background: repeating-linear-gradient(90deg, var(--pared-2) 0 calc(15 * var(--u)), transparent calc(15 * var(--u)) calc(58 * var(--u))); }
+.zoclo-a { left: 0; right: 0; bottom: calc(135 * var(--u)); height: calc(15 * var(--u)); background: var(--zoclo); }
+.piso-a { left: 0; bottom: 0; width: 100%; height: calc(136 * var(--u)); }
+.luces-a { left: 0; right: 0; bottom: calc(500 * var(--u)); height: calc(70 * var(--u)); } .luces-a svg { position: absolute; top: 0; left: calc(var(--k) * 487 * var(--u)); width: calc(488 * var(--u)); overflow: visible; }
+.cuarto-ancho > header { z-index: 6; left: var(--lado); right: var(--lado); top: 1.500rem; display: flex; justify-content: space-between; align-items: center; } .cuarto-ancho > header h1 { font-size: 3.300rem; } .cuarto-ancho > header .redondo:hover { background: color-mix(in srgb, var(--hoja) 60%, transparent); }
+.cuarto-ancho .cosa { gap: 0; inset: auto; }
+.cuarto-ancho .letrero { position: absolute; z-index: 3; left: 50%; top: calc(100% + 3 * var(--u)); margin: 0; transform: translateX(-50%); font-size: 1rem; transition: background-color .2s, color .2s; }
+.cuarto-ancho button.cosa:hover .dib { transform: translateY(calc(-5 * var(--u))) rotate(-1.500deg) scale(1.030); } .cuarto-ancho button.cosa:active .dib { transform: scale(1.050, .95); }
+.cuarto-ancho button.cosa:hover .letrero { background: var(--tinta); color: var(--fondo); }
+.cuarto-ancho .ventana { left: calc(14% - 107 * var(--u)); bottom: calc(246 * var(--u)); width: calc(214 * var(--u)); } .cuarto-ancho .ventana .letrero { top: calc(100% - 7 * var(--u)); }
+.cuarto-ancho .bolsa { left: calc(15% - 61 * var(--u)); bottom: calc(48 * var(--u)); width: calc(122 * var(--u)); z-index: 3; }
+.g-escritorio { left: calc(37% - 135 * var(--u)); bottom: calc(108 * var(--u)); width: calc(270 * var(--u)); aspect-ratio: 210 / 194; } .g-escritorio > svg, .g-mueble > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cuarto-ancho .libreta { left: 42.700%; bottom: 51%; width: 46.400%; } .cuarto-ancho .libreta .letrero { top: calc(100% + 27 * var(--u)); }
+.cuarto-ancho .espejo { left: calc(41.500% - 59 * var(--u)); bottom: calc(368 * var(--u)); width: calc(118 * var(--u)); }
+.g-repisa { left: calc(55.500% - 66 * var(--u)); bottom: calc(268 * var(--u)); width: calc(132 * var(--u)); display: grid; justify-items: center; } .g-repisa > svg { width: 100%; } .cuarto-ancho .frasco-c { position: relative; width: calc(92 * var(--u)); } .cuarto-ancho .frasco-c .dib { width: 100%; } .cuarto-ancho .frasco-c .letrero { top: calc(100% + 26 * var(--u)); }
+.cuarto-ancho .cuadro { left: calc(100% - 412 * var(--u)); bottom: calc(362 * var(--u)); width: calc(104 * var(--u)); } .cuadro text { font-family: var(--rotulo); font-weight: 600; }
+.g-mueble { left: calc(100% - 292 * var(--u)); bottom: calc(108 * var(--u)); width: calc(256 * var(--u)); aspect-ratio: 164 / 202; } .cuarto-ancho .tele { left: 3.700%; bottom: 41%; width: 92.700%; } .cuarto-ancho .tele .letrero { top: calc(100% + 27 * var(--u)); left: 47%; }
+.planta-a { left: calc(100% - 402 * var(--u)); bottom: calc(92 * var(--u)); width: calc(92 * var(--u)); overflow: visible; }
+.tapete-a { left: calc(58% - 200 * var(--u)); bottom: calc(12 * var(--u)); width: calc(400 * var(--u)); }
+.cuarto-ancho .hijo { left: calc(57% - 68 * var(--u)); bottom: calc(44 * var(--u)); width: calc(136 * var(--u)); z-index: 2; }
+/* Tablet parada: el cuarto del teléfono, más grande */
+:root[data-pc] .yo:not(.cuarto-ancho) { max-width: none; padding: 0 0 4rem; } :root[data-pc] .bajo-cuarto { max-width: 40rem; margin-left: auto; margin-right: auto; }
