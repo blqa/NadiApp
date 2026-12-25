@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "ESNext", "moduleResolution": "bundler", "jsx": "react-jsx",
+    "strict": true, "skipLibCheck": true, "noEmit": true, "allowImportingTsExtensions": true,
+    "lib": ["ES2023", "DOM", "DOM.Iterable"], "types": ["vite/client"],
+    "paths": { "@/*": ["./src/*"], "@nube": ["./src/nube/firebase.ts"] }
+  },
+  "include": ["src"]
+}

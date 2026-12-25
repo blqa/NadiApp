@@ -1,0 +1,25 @@
+.pregunta .de-hoy { position: relative; background: var(--otro); color: var(--sobre-color); margin: 0 calc(var(--lado) * -.35) 2rem; padding: 1.500rem 1.500rem 1.900rem; border-radius: 34px; }
+.pregunta .de-hoy::after { content: ""; position: absolute; left: 1.900rem; top: calc(100% - 1px); width: 1.700rem; height: 1.250rem; background: inherit; clip-path: path("M0 0H27C20 4 11 12 3 19C5 12 4 5 0 0Z"); }
+.pregunta .de-hoy small { font-weight: 600; opacity: .88; }
+.pregunta .de-hoy h1 { font-size: clamp(2rem, 9.200vw, 2.600rem); line-height: 1.040; margin-top: .6rem; }
+.par { display: grid; gap: .9rem; }
+.par form { display: grid; gap: .7rem; }
+.par .caja { min-height: 7.500rem; font-size: 1.080rem; }
+.dijo { padding: 1rem 1.100rem .7rem; max-width: 94%; }
+.dijo p { font-size: 1.120rem; line-height: 1.48; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dijo footer { display: flex; align-items: center; gap: .5rem; margin-top: .6rem; font-weight: 640; font-size: .92rem; min-height: 2.300rem; }
+.dijo footer button { margin-left: auto; width: 2.750rem; height: 2.750rem; display: grid; place-items: center; opacity: .7; margin-right: -.5rem; } .dijo footer svg { width: 1.150rem; }
+.dijo.mio { background: var(--yo-suave); border-radius: 24px 24px 6px 24px; margin-left: auto; min-width: 70%; }
+.dijo.suyo { background: var(--otro-suave); border-radius: 24px 24px 24px 6px; min-width: 70%; }
+.dijo.tapado { position: relative; max-width: none; }
+.dijo.tapado p { filter: blur(7px); opacity: .5; user-select: none; }
+.dijo.tapado span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: .6rem; padding: 1rem; text-align: center; font-weight: 620; }
+.dijo.tapado svg { width: 1.200rem; flex: none; }
+.antes { border-top: 1px solid var(--linea); margin-bottom: 1rem; }
+.antes details { border-bottom: 1px solid var(--linea); }
+.antes summary { list-style: none; padding: .95rem 0; cursor: pointer; }
+.antes summary::-webkit-details-marker { display: none; }
+.antes summary span { display: grid; gap: .15rem; }
+.antes summary strong { font-weight: 620; line-height: 1.35; } .antes summary small { color: var(--tinta-2); font-size: .88rem; }
+.antes details[open] summary strong { font-family: var(--rotulo); font-weight: 600; font-size: 1.350rem; line-height: 1.140; }
+.antes .par { padding-bottom: 1.200rem; }

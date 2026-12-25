@@ -1,0 +1,62 @@
+.hoy { padding-bottom: calc(var(--barra) + var(--seguro-abajo) + 3.500rem); }
+.hoy-abajo { position: relative; padding: 1.600rem var(--lado) 0; }
+.hoy-abajo > * + * { margin-top: 2.400rem; }
+
+.animos { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.animos button { display: grid; justify-items: center; align-content: start; gap: .55rem; text-align: center; padding: .5rem .2rem; border-radius: 24px; }
+.animos svg { transition: transform .3s var(--resorte); color: var(--tinta-2); }
+.animos button:active svg { transform: scale(.9) rotate(-5deg); }
+.animos span { display: grid; gap: .1rem; }
+.animos b { font-family: var(--rotulo); font-weight: 600; font-size: 1.32rem; line-height: 1.1; }
+.animos small { color: var(--tinta-2); font-size: .9rem; line-height: 1.32; max-width: 18ch; overflow-wrap: anywhere; }
+
+.minis { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; min-height: 10rem; }
+.mini { display: grid; align-content: space-between; gap: .4rem; padding: .95rem; min-height: 10rem; background: var(--hoja); box-shadow: var(--sombra); transition: transform .2s var(--resorte); }
+.mini:active { transform: scale(.97); }
+.mini:first-child { border-radius: 28px 28px 10px 28px; } .mini:last-child { border-radius: 28px 28px 28px 10px; }
+.mini small { color: var(--tinta-2); font-size: .87rem; line-height: 1.3; }
+.mini strong { font-family: var(--rotulo); font-weight: 600; font-size: 1.42rem; line-height: 1.04; }
+
+.pregunta-hoy { display: grid; gap: 1.050rem; width: 100%; }
+.pregunta-hoy .globo { position: relative; display: grid; gap: .55rem; padding: 1.35rem 1.35rem 1.55rem; border-radius: 30px; background: var(--otro); color: var(--sobre-color); transition: transform .25s var(--resorte); }
+.pregunta-hoy .globo::after { content: ""; position: absolute; left: 1.500rem; top: calc(100% - 1px); width: 1.700rem; height: 1.250rem; background: inherit; clip-path: path("M0 0H27C20 4 11 12 3 19C5 12 4 5 0 0Z"); }
+.pregunta-hoy:active .globo { transform: scale(.98); }
+.pregunta-hoy .globo small { font-weight: 600; font-size: .93rem; opacity: .88; }
+.pregunta-hoy .globo strong { font-family: var(--rotulo); font-weight: 600; font-size: 1.85rem; line-height: 1.08; text-wrap: balance; }
+.pregunta-hoy .quienes { display: flex; align-items: center; padding-left: .3rem; }
+.pregunta-hoy .quienes > span { opacity: .35; filter: saturate(.3); transition: opacity .3s; }
+.pregunta-hoy .quienes > span + span { margin-left: -.5rem; }
+.pregunta-hoy .quienes > span .quien { box-shadow: 0 0 0 3px var(--fondo); }
+.pregunta-hoy .quienes > .si { opacity: 1; filter: none; }
+.pregunta-hoy em { font-style: normal; font-weight: 640; margin-left: .8rem; color: var(--tinta); }
+
+.recuerdo-hoy { display: block; width: 100%; }
+.recuerdo-hoy > span { display: grid; gap: .1rem; }
+.recuerdo-hoy .polaroid { position: relative; margin: 0 .3rem; padding: .65rem .65rem 1.150rem; background: #fffdf8; color: #2b2147; border-radius: 5px; transform: rotate(-1.300deg); box-shadow: var(--sombra-alta); transition: transform .35s var(--resorte); }
+.recuerdo-hoy:active .polaroid { transform: rotate(0) scale(.985); }
+.recuerdo-hoy img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 2px; background: #e5e0f3; margin-bottom: .75rem; }
+.recuerdo-hoy .polaroid > :not(img) { padding: 0 .4rem; }
+.recuerdo-hoy .polaroid::before { content: ""; position: absolute; left: 50%; top: -.8rem; width: 5.800rem; height: 1.600rem; margin-left: -2.900rem; background: var(--cempa-vivo); opacity: .82; transform: rotate(2.500deg); clip-path: polygon(0 0, 3% 20%, 0 40%, 3% 60%, 0 80%, 3% 100%, 97% 100%, 100% 80%, 97% 60%, 100% 40%, 97% 20%, 100% 0); }
+.recuerdo-hoy small { color: #a05f00; font-weight: 640; font-size: .9rem; }
+.recuerdo-hoy strong { font-family: var(--rotulo); font-weight: 600; font-size: 1.600rem; line-height: 1.080; }
+.recuerdo-hoy .polaroid > span { color: #6a6088; font-size: .92rem; }
+.recuerdo-hoy .sin-foto { padding: 1.200rem; border-radius: 22px; background: var(--cempa-suave); }
+:root[data-tema="noche"] .recuerdo-hoy .sin-foto small { color: var(--cempa); }
+
+.viene h2 { margin-bottom: .7rem; }
+.viene li + li { border-top: 1px solid var(--linea); }
+.viene li > * { display: grid; grid-template-columns: 4.200rem 1fr; gap: .9rem; align-items: center; width: 100%; padding: .85rem 0; min-height: 4.200rem; }
+.viene .cuanto { display: grid; justify-items: start; line-height: 1; }
+.viene .cuanto b { font-family: var(--rotulo); font-weight: 600; font-size: 2.150rem; color: var(--yo); font-variant-numeric: lining-nums; }
+.viene .cuanto small { font-size: .84rem; color: var(--tinta-2); margin-top: .1rem; }
+.viene span:last-child { display: grid; gap: .12rem; }
+.viene strong { font-weight: 640; font-size: 1.040rem; line-height: 1.25; }
+.viene span:last-child small { color: var(--tinta-2); font-size: .9rem; line-height: 1.35; }
+
+.razon-hoy { display: grid; grid-template-columns: 5.200rem 1fr; gap: 1.100rem; align-items: center; width: 100%; }
+.razon-hoy svg { width: 100%; transition: transform .3s var(--resorte); }
+.razon-hoy:active svg { transform: rotate(-7deg); }
+.razon-hoy > span { display: grid; gap: .2rem; }
+.razon-hoy small { color: var(--tinta-2); font-size: .9rem; }
+.razon-hoy strong { font-family: var(--rotulo); font-weight: 600; font-size: 1.500rem; line-height: 1.080; }
+.razon-hoy > span > span { font-size: .98rem; color: var(--tinta-2); line-height: 1.42; }

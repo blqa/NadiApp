@@ -1,0 +1,40 @@
+.lector { --papel: #fffcf4; --letra-c: #2f2347; --letra-2: #7a6c8f; position: fixed; inset: 0; z-index: 110; display: flex; flex-direction: column; max-width: 30rem; margin: 0 auto; background: var(--papel); color: var(--letra-c); }
+:root[data-tema="noche"] .lector { --papel: #1b1639; --letra-c: #efe8fb; --letra-2: #a99fcb; }
+.lector[data-noche] { --papel: #12101f; --letra-c: #e6e1f0; --letra-2: #968db0; }
+.lector header { flex: none; display: flex; align-items: center; gap: .1rem; padding: calc(var(--seguro-arriba) + .4rem) .6rem .3rem; }
+.lector header span { flex: 1; min-width: 0; text-align: center; font-weight: 600; font-size: .93rem; color: var(--letra-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lector header .redondo { color: inherit; } .lector header .redondo:active { background: color-mix(in srgb, var(--letra-c) 10%, transparent); }
+.lector .hojas { flex: 1; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.lector .hojas::-webkit-scrollbar { display: none; }
+.lector .adentro { padding: 1.200rem 1.600rem calc(var(--seguro-abajo) + 4rem); }
+.lector h1 { font-size: 2.300rem; line-height: 1.040; margin-bottom: 1.400rem; }
+.lector .sobre-titulo { display: block; color: var(--letra-2); font-size: .95rem; margin-bottom: .35rem; }
+.lector .texto { font-family: var(--lectura); font-size: 1.250rem; line-height: 1.58; font-weight: 440; overflow-wrap: break-word; }
+.lector.t1 .texto { font-size: 1.120rem; } .lector.t3 .texto { font-size: 1.420rem; } .lector.t4 .texto { font-size: 1.620rem; }
+.lector .texto p + p, .lector .texto p + div, .lector .texto div + p { margin-top: 1em; }
+.lector .texto strong { display: block; font-family: var(--rotulo); font-weight: 600; font-size: 1.360em; line-height: 1.150; margin: 2.400em 0 .8em; scroll-margin-top: 1rem; }
+.lector .texto section:first-child > strong:first-child { margin-top: .4em; }
+.lector .texto section + section { margin-top: 2.800em; }
+.lector .texto em { font-style: italic; }
+.lector .texto .dedicatoria { text-align: center; font-style: italic; padding: 2.500em 0; }
+.lector.poema .texto { font-size: 1.340rem; line-height: 1.62; } .lector.poema.t3 .texto { font-size: 1.500rem; } .lector.poema.t4 .texto { font-size: 1.700rem; }
+.lector.poema .texto p + p { margin-top: 1.500em; }
+.lector .firma { font-family: var(--rotulo); font-weight: 500; font-size: 2rem; margin-top: 1.800rem; transform: rotate(-3deg); transform-origin: left; }
+.lector .al-pie { margin-top: 2.600rem; display: grid; gap: .6rem; }
+.lector footer { flex: none; position: relative; padding: .5rem 1.600rem calc(var(--seguro-abajo) + .6rem); text-align: center; font-size: .87rem; color: var(--letra-2); }
+.lector footer i { position: absolute; left: 0; top: 0; right: 0; height: 2.500px; background: var(--cempa-vivo); transform-origin: left; }
+.lector .indice { position: absolute; z-index: 2; right: .8rem; left: .8rem; top: calc(var(--seguro-arriba) + 3.600rem); max-height: 62dvh; overflow-y: auto; background: var(--hoja); color: var(--tinta); border-radius: 24px 6px 24px 24px; box-shadow: var(--sombra-alta); padding: .4rem 0; }
+.lector .indice button { display: block; width: 100%; padding: .8rem 1.200rem; font-weight: 560; line-height: 1.350; } .lector .indice button + button { border-top: 1px solid var(--linea); }
+.lector .opciones { display: grid; gap: .7rem; margin-top: 2rem; }
+
+/* ---------- Se abre el sobre ---------- */
+.abriendo { position: fixed; inset: 0; z-index: 105; display: grid; place-items: center; background: var(--velo); perspective: 900px; }
+.abriendo .entero { position: relative; width: min(19rem, 78vw); aspect-ratio: 1.45; }
+.abriendo .atras, .abriendo .frente { position: absolute; inset: 0; border-radius: 8px; }
+.abriendo .atras { background: color-mix(in srgb, var(--c) 78%, #2b2147); }
+.abriendo .papel-sale { position: absolute; left: 6%; right: 6%; top: 6%; bottom: 6%; background: #fffcf4; border-radius: 4px; padding: 1.300rem; }
+.abriendo .papel-sale i { display: block; height: .45rem; border-radius: 9px; background: #e4dbe9; margin-bottom: .7rem; } .abriendo .papel-sale i:last-child { width: 55%; }
+.abriendo .frente { background: var(--c); clip-path: polygon(0 12%, 50% 62%, 100% 12%, 100% 100%, 0 100%); }
+.abriendo .frente::after { content: ""; position: absolute; inset: 0; background: linear-gradient(145deg, #fff3, #2b214714); }
+.abriendo .solapa { position: absolute; left: 0; right: 0; top: 0; height: 66%; background: color-mix(in srgb, var(--c) 90%, #2b2147); clip-path: polygon(0 0, 100% 0, 53% 96%, 50% 100%, 47% 96%); transform-origin: 50% 0; border-radius: 8px 8px 0 0; }
+.abriendo .lacre { position: absolute; left: 50%; top: 58%; width: 3.600rem; height: 3.600rem; margin: -1.800rem; }

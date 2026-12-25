@@ -1,0 +1,21 @@
+.cuidado { display: grid; gap: .9rem; }
+.cuidado .su-cara { position: relative; justify-self: center; width: 9.5rem; height: 9.8rem; margin-top: .4rem; }
+.cuidado .globito { position: absolute; left: 78%; top: 4%; white-space: nowrap; padding: .45rem .8rem; border-radius: 16px 16px 16px 4px; background: var(--hoja); font-weight: 620; font-size: .92rem; box-shadow: var(--sombra); animation: sale .25s var(--resorte); }
+@keyframes sale { from { opacity: 0; transform: translateY(8px) scale(.85); } }
+.su-panza { display: grid; gap: .4rem; font-size: .94rem; font-weight: 560; text-align: center; }
+.su-panza i { height: .7rem; border-radius: 9px; background: var(--hoja-2); overflow: hidden; position: relative; }
+.su-panza i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--nopal); transform-origin: left; transform: scaleX(var(--p)); transition: transform .8s var(--suave), background-color .4s; }
+.su-panza i[data-poca]::after { background: var(--cempa-vivo); }
+.comidas { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+.comidas button { display: grid; justify-items: center; gap: .25rem; padding: .75rem .3rem .65rem; border-radius: 20px; background: var(--hoja); font-weight: 600; font-size: .9rem; box-shadow: var(--sombra); transition: transform .18s var(--resorte); }
+.comidas button:active { transform: scale(.93); }
+.comidas svg { width: 3rem; height: 3rem; }
+
+.paseo { position: fixed; z-index: 41; left: max(0px, calc(50vw - 15rem)); bottom: calc(var(--barra) + var(--seguro-abajo) - 1px); width: 2.9rem; height: 3rem; pointer-events: none; transition: opacity .3s; will-change: transform; }
+.paseo.sin-barra { bottom: var(--seguro-abajo); }
+.paseo button { display: block; width: 100%; height: 100%; pointer-events: auto; }
+.paseo .giro { height: 100%; transition: transform .25s; }
+.paseo .dice { position: absolute; bottom: calc(100% + .3rem); left: 55%; white-space: nowrap; padding: .4rem .7rem; border-radius: 14px 14px 14px 4px; background: var(--tinta); color: var(--fondo); font-weight: 600; font-size: .84rem; animation: sale .25s var(--resorte); }
+.paseo .dice.izq { left: auto; right: 55%; border-radius: 14px 14px 4px 14px; }
+:root[data-escribiendo] .paseo { opacity: 0; } :root[data-escribiendo] .paseo button { pointer-events: none; }
+

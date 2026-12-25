@@ -1,0 +1,13 @@
+.mapa-pagina { position: relative; height: 100dvh; overflow: hidden; }
+.el-mapa { position: absolute; inset: 0 0 calc(var(--barra) + var(--seguro-abajo)); z-index: 0; }
+.mapa-pagina .encima { position: absolute; z-index: 2; left: 0; right: 0; top: 0; padding: calc(var(--seguro-arriba) + .7rem) var(--lado) 0; pointer-events: none; }
+.mapa-pagina .encima .cabeza { margin: 0; } .mapa-pagina .encima button { pointer-events: auto; background: var(--hoja); box-shadow: var(--sombra-alta); }
+.mapa-pagina h1 { font-size: 1.350rem; width: max-content; margin: 0 auto; padding: .5rem 1.100rem .6rem; border-radius: 99px; background: var(--hoja); box-shadow: var(--sombra-alta); }
+.mapa-pagina .sitios { position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(var(--barra) + var(--seguro-abajo) + 1.900rem); display: flex; gap: .8rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 1rem 11%; scrollbar-width: none; align-items: flex-end; }
+.mapa-pagina .sitios::-webkit-scrollbar { display: none; }
+.sitios article { flex: none; width: 100%; max-width: 19rem; padding: .7rem; border-radius: 26px 26px 26px 10px; background: var(--hoja); box-shadow: var(--sombra-alta); scroll-snap-align: center; }
+.sitios article > button:first-child { display: grid; grid-template-columns: auto 1fr; gap: .85rem; align-items: center; width: 100%; }
+.sitios img { width: 5rem; height: 5rem; border-radius: 18px; object-fit: cover; }
+.sitios span { display: grid; gap: .15rem; padding: .2rem .3rem; } .sitios strong { font-family: var(--rotulo); font-weight: 600; font-size: 1.250rem; line-height: 1.100; } .sitios small { color: var(--tinta-2); font-size: .89rem; line-height: 1.350; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sitios .enlace { padding: 0 .3rem; min-height: 2.400rem; margin-top: .15rem; font-size: .95rem; }
+.mapa-pagina .leaflet-bottom { bottom: 0; }

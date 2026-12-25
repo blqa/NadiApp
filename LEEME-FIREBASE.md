@@ -1,6 +1,6 @@
 # Firebase de NadiApp (proyecto `nadiapp-b44ae`)
 
-Todo NadiApp usa **una sola sesión**: al abrir cualquier página aparece
+Todo NadiApp usa **una sola sesión**: al abrirla aparece
 “¿Quién eres?”, eliges **Nadia** o **Luis** y escribes tu contraseña.
 Luis es el admin (por ejemplo, puede leer los libros de la Biblioteca
 que todavía no se abren).
@@ -30,16 +30,23 @@ Opciones: borrar el usuario y crearlo otra vez con la misma dirección
 vieja), o pedirle a Claude que haga una página temporal para cambiarla
 estando dentro de la sesión.
 
-## Qué página usa qué
+## Qué guarda cada pantalla
 
-| Página | Qué guarda en Firestore |
-|---|---|
-| LuNad | `artifacts/…/users/{uid}/…` (ciclos, registros, ajustes) |
-| Mis Películas | `artifacts/…/users/{uid}/ratings` y `artifacts/…/public/data/community_ratings` |
-| Mi Personalidad | `artifacts/personalidad/public/data/resultados/{Nadia o Luis}` |
-| NaDinero | `artifacts/finanad/public/data/estado/nadia` (un solo documento con créditos, gastos fijos, sueldos, extras, festivos y color) |
-| Nadia y Luis | `buzon`, `pienso`, `respuestas`, `compartido/suenos`, `compartido/dedicadas` |
-| Granjita | `granjita/estado` (+ `parcelas`, `cofre`, `encargos`, `jugadores`) y `granjita/mascota` |
-| Hijitos (y el que pasea en todas las páginas) | `hijitos/{id}` |
-| Menú, Escritos, Cumple 28 | Nada (solo piden la sesión) |
-| Invitación (`invite.html`) | Nada y **no pide sesión** (es para invitados) |
+| Pantalla | Dónde lo guarda en Firestore | Quién lo ve |
+|---|---|---|
+| LuNad | `artifacts/1:458286198231:web:…/users/{uid}/…` (`settings`, `cycles`, `logs`) | Solo su dueña |
+| Diario | `artifacts/nadiapp/users/{uid}/diario` | Solo quien lo escribe |
+| Regalos en secreto (Deseos) | `artifacts/nadiapp/users/{uid}/secretos` | Solo quien lo marca |
+| Películas | `artifacts/nadiapp-b44ae/users/{uid}/ratings` y `…/public/data/community_ratings` | Los dos |
+| Match y "Por ver" | `artifacts/nadiapp/public/data/pelis_match` y `pelis_ver` | Los dos |
+| Deseos | `artifacts/nadiwish/public/data/deseos` | Los dos |
+| NaDinero | `artifacts/finanad/public/data/estado/nadia` (un solo documento) | Los dos |
+| Personalidad | `artifacts/personalidad/public/data/resultados/{Nadia o Luis}` | Los dos |
+| Buzón, "pienso en ti", pregunta del día | `buzon`, `pienso`, `respuestas` | Los dos |
+| Sueños y canciones de antes | `compartido/suenos`, `compartido/dedicadas` | Los dos |
+| Granjita e hijitos | `granjita/…`, `hijitos/{id}` | Los dos |
+| Recuerdos, fotos, cartas, ánimos, vales, razones, canciones, juegos | `artifacts/nadiapp/public/data/…` | Los dos |
+| Invitación (`invite.html`) | Nada, y **no pide sesión** | Quien tenga el enlace |
+
+Las fotos se achican en el teléfono antes de subirse y se guardan en
+Firestore (`…/fotos/{id}`), así que no hace falta activar Storage.

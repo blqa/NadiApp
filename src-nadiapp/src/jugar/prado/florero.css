@@ -1,0 +1,1 @@
+.florero { display: block; width: 100%; max-height: 52dvh; margin: 0 auto; } .florero.abre .fl-d { animation: brota-p .6s cubic-bezier(.2, .8, .2, 1.200) both; } @keyframes brota-p { from { transform: scale(0); opacity: 0; } } .florero .fl { transform-box: view-box; }

@@ -1,0 +1,22 @@
+{
+  "name": "NadiApp",
+  "short_name": "NadiApp",
+  "description": "La app de Nadia y Luis",
+  "lang": "es-MX",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#efedf8",
+  "theme_color": "#2c7ccb",
+  "icons": [
+    { "src": "./app/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./app/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./app/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "El buzón", "url": "./#/buzon", "icons": [{ "src": "./app/icono-192.png", "sizes": "192x192" }] },
+    { "name": "La granjita", "url": "./#/granjita", "icons": [{ "src": "./app/icono-192.png", "sizes": "192x192" }] },
+    { "name": "¿Qué vemos hoy?", "url": "./#/match", "icons": [{ "src": "./app/icono-192.png", "sizes": "192x192" }] }
+  ]
+}

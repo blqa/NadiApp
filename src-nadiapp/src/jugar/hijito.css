@@ -1,0 +1,45 @@
+/* Cómo se mueven los hijitos */
+.hj { position: relative; width: 100%; height: 100%; }
+.hj-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.hj .hj-ojos-felices, .hj .hj-ojos-dormidos, .hj .hj-boca-abierta, .hj .hj-boca-triste { display: none; }
+.hj .hj-ojos { transform-origin: 32px 33px; animation: hj-parpadeo 4.2s infinite; }
+@keyframes hj-parpadeo { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+.hj .hj-cuerpo-todo { transform-origin: 32px 60px; animation: hj-respira 3s ease-in-out infinite; }
+@keyframes hj-respira { 50% { transform: scale(1.025, .975); } }
+.hj .hj-oreja-i { transform-origin: 26px 19px; animation: hj-oreja 3.6s ease-in-out infinite; }
+.hj .hj-oreja-d { transform-origin: 38px 19px; animation: hj-oreja 3.6s ease-in-out infinite reverse; }
+@keyframes hj-oreja { 50% { transform: rotate(-6deg); } }
+.hj .hj-luz { animation: hj-luz 2.4s ease-in-out infinite; }
+@keyframes hj-luz { 50% { opacity: .45; } }
+.hj.hj-camina .hj-cuerpo-todo { animation: hj-rebota .42s ease-in-out infinite; }
+@keyframes hj-rebota { 50% { transform: translateY(-2.5px); } }
+.hj.hj-camina .hj-pie-i { animation: hj-pie .42s ease-in-out infinite; }
+.hj.hj-camina .hj-pie-d { animation: hj-pie .42s ease-in-out infinite reverse; }
+@keyframes hj-pie { 0% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.hj.hj-feliz .hj-ojos, .hj.hj-come .hj-ojos { display: none; }
+.hj.hj-feliz .hj-ojos-felices, .hj.hj-come .hj-ojos-felices { display: inline; }
+.hj.hj-feliz .hj-boca, .hj.hj-come .hj-boca, .hj.hj-hambre .hj-boca { display: none; }
+.hj.hj-feliz .hj-boca-abierta { display: inline; }
+.hj.hj-feliz .hj-cuerpo-todo { animation: hj-salta .5s cubic-bezier(.3,.7,.3,1) 2; }
+@keyframes hj-salta { 40% { transform: translateY(-9px) scale(.96, 1.05); } }
+.hj.hj-feliz .hj-brazo-d { transform-origin: 52px 46px; animation: hj-saluda .3s ease-in-out infinite alternate; }
+@keyframes hj-saluda { to { transform: rotate(-35deg); } }
+.hj.hj-come .hj-boca-abierta { display: inline; transform-origin: 32px 42px; animation: hj-mastica .28s ease-in-out infinite alternate; }
+@keyframes hj-mastica { to { transform: scaleY(.35); } }
+.hj.hj-hambre .hj-boca-triste { display: inline; }
+.hj.hj-hambre .hj-pupilas { transform: translateY(1.2px); }
+.hj.hj-duerme .hj-ojos, .hj.hj-duerme .hj-boca { display: none; }
+.hj.hj-duerme .hj-ojos-dormidos { display: inline; }
+.hj.hj-duerme .hj-cuerpo-todo { animation: hj-respira-lento 3.4s ease-in-out infinite; }
+@keyframes hj-respira-lento { 50% { transform: scale(1.05, .95) translateY(1px); } }
+.hj.hj-duerme .hj-oreja { animation: none; }
+.hj.hj-duerme .hj-oreja-i { transform: rotate(-24deg); } .hj.hj-duerme .hj-oreja-d { transform: rotate(24deg); }
+.hj.hj-duerme .hj-luz { opacity: .25; animation: none; }
+.hj-zzz { position: absolute; right: -6%; top: -18%; font: 700 12px/1 var(--letra); color: #8b6fd6; pointer-events: none; }
+.hj-zzz i { position: absolute; font-style: normal; animation: hj-z 2.4s ease-out infinite; opacity: 0; }
+.hj-zzz i:nth-child(2) { animation-delay: .8s; font-size: 14px; } .hj-zzz i:nth-child(3) { animation-delay: 1.6s; font-size: 16px; }
+@keyframes hj-z { 0% { opacity: 0; transform: translate(0, 0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(12px, -22px); } }
+.hj-corazones { position: absolute; left: 50%; top: -10%; pointer-events: none; }
+.hj-corazones i { position: absolute; font-style: normal; color: #ff6f9a; font-size: 14px; animation: hj-corazon 1.3s ease-out forwards; }
+@keyframes hj-corazon { from { opacity: 1; transform: translate(0, 0) scale(.6); } to { opacity: 0; transform: translate(var(--x, 0), -34px) scale(1.2); } }
+@media (prefers-reduced-motion: reduce) { .hj *, .hj { animation: none !important; } }

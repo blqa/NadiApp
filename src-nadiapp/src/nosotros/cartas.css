@@ -1,0 +1,42 @@
+.cartas .titulo { margin-bottom: .9rem; }
+.pagina .ficha .hay { width: .55rem; height: .55rem; border-radius: 50%; background: var(--otro); }
+.cajon { position: relative; margin: 1.700rem 0 0; padding-bottom: 5.500rem; }
+.sobre { position: relative; display: grid; grid-template-columns: 1fr auto; gap: .8rem; width: 100%; height: 9.600rem; padding: 1rem 1rem 0 1.150rem; background: var(--c); color: #2b2147; border-radius: 12px; align-items: start; box-shadow: 0 -7px 14px -9px rgba(43, 33, 71, .42); transition: transform .3s var(--resorte); }
+.sobre + .sobre { margin-top: -3.900rem; }
+.sobre::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(170deg, #ffffff40, transparent 45%); pointer-events: none; }
+.sobre:active { transform: translateY(-1.100rem); }
+.sobre > span:first-child { display: grid; gap: .1rem; min-width: 0; }
+.sobre strong { font-family: var(--rotulo); font-weight: 600; font-size: 1.380rem; line-height: 1.080; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; padding-bottom: .16em; }
+.sobre small { font-size: .87rem; color: #5b4f7a; line-height: 1.300; } .sobre small b { color: #b01350; font-weight: 700; }
+.estampilla { width: 3.300rem; padding: .28rem; background: #fffdf8; transform: rotate(3deg); box-shadow: 0 2px 4px #2b214730; -webkit-mask: radial-gradient(circle at 50% 50%, #0000 1.600px, #000 1.900px) -4px -4px / 8px 8px, linear-gradient(#000 0 0) center / calc(100% - 8px) calc(100% - 8px) no-repeat; mask: radial-gradient(circle at 50% 50%, #0000 1.600px, #000 1.900px) -4px -4px / 8px 8px, linear-gradient(#000 0 0) center / calc(100% - 8px) calc(100% - 8px) no-repeat; }
+.estampilla svg { width: 100%; background: #f1ecfa; }
+.frente-cajon { position: absolute; left: calc(var(--lado) * -.4); right: calc(var(--lado) * -.4); bottom: 0; height: 6.900rem; border-radius: 8px 8px 18px 18px; background: linear-gradient(var(--tabla-1) 9%, var(--tabla-2) 9%); box-shadow: 0 -8px 16px -8px rgba(43, 33, 71, .4), var(--sombra-alta); }
+.frente-cajon::after { content: ""; position: absolute; left: 50%; top: 52%; width: 5.200rem; height: 1.700rem; margin: -.85rem -2.600rem; border-radius: 6px 6px 99px 99px; background: #ffc555; box-shadow: inset 0 -.45rem 0 #d6922a; }
+.cuandos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.500rem 1.100rem; }
+.cuandos button { display: grid; justify-items: center; text-align: center; align-content: start; gap: .15rem; }
+.cuandos .sobrecito { position: relative; width: 100%; aspect-ratio: 1.42; border-radius: 10px; background: var(--c); overflow: hidden; margin-bottom: .55rem; box-shadow: var(--sombra-alta); transition: transform .3s var(--resorte); }
+.cuandos button:active .sobrecito { transform: scale(.96) rotate(-2deg); }
+.cuandos .sobrecito::before { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--c) 86%, #2b2147); clip-path: polygon(0 0, 100% 0, 50% 64%); }
+.cuandos .sobrecito::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, #fff5, transparent 55%); }
+.cuandos .sobrecito svg { position: absolute; z-index: 1; left: 50%; top: 58%; width: 2.900rem; margin: -1.450rem; }
+.cuandos strong { font-family: var(--rotulo); font-weight: 600; font-size: 1.180rem; line-height: 1.120; text-wrap: balance; } .cuandos small { color: var(--tinta-2); font-size: .87rem; }
+.poemas { display: grid; gap: 1.400rem; margin-top: 1.500rem; }
+.poemas button { padding: 1.400rem 1.300rem 1.200rem; background: #fffcf4; color: #2f2347; border-radius: 3px 3px 40px 3px; box-shadow: var(--sombra-alta); transform: rotate(-.6deg); }
+.poemas button:nth-child(even) { transform: rotate(.7deg); }
+.poemas strong { display: block; font-family: var(--rotulo); font-weight: 600; font-size: 1.700rem; line-height: 1.080; margin-bottom: .7rem; }
+.poemas p { font-family: var(--lectura); font-size: 1.180rem; line-height: 1.5; white-space: pre-line; color: #55486e; -webkit-mask: linear-gradient(#000 30%, transparent); mask: linear-gradient(#000 30%, transparent); }
+.poemas small { color: #7a6c8f; }
+.capsulas { display: grid; margin-top: 1.300rem; }
+.capsulas button { display: grid; grid-template-columns: 4.200rem 1fr auto; gap: .8rem; align-items: center; padding: 1rem 0; } .capsulas button + button { border-top: 1px solid var(--linea); }
+.capsulas .capsula { width: 4.200rem; } .capsulas button:active .capsula { animation: tiembla .3s; } @keyframes tiembla { 25% { transform: rotate(-9deg); } 75% { transform: rotate(9deg); } }
+.capsulas span { display: grid; gap: .1rem; } .capsulas strong { font-family: var(--rotulo); font-weight: 600; font-size: 1.260rem; line-height: 1.100; } .capsulas small { color: var(--tinta-2); font-size: .89rem; line-height: 1.350; }
+.capsulas em { display: grid; justify-items: center; font-style: normal; font-size: .83rem; color: var(--tinta-2); line-height: 1.1; } .capsulas em b { font-family: var(--rotulo); font-weight: 600; font-size: 1.700rem; color: var(--yo); }
+:root[data-tema="noche"] :is(.sobre, .sobrecito, .poemas button, .estampilla) { filter: brightness(.94); }
+
+.papel-carta { position: relative; background: #fffcf4; color: #2f2347; border-radius: 4px; padding: 1.500rem 1.300rem 1.100rem; box-shadow: var(--sombra-alta); display: grid; }
+.papel-carta input, .papel-carta textarea { border: 0; background: none; outline: none; width: 100%; padding: 0; resize: none; color: inherit; }
+.papel-carta input { font-family: var(--rotulo); font-weight: 600; font-size: 1.800rem; line-height: 1.1; margin-bottom: 1rem; }
+.papel-carta textarea { font-family: var(--lectura); font-size: 1.260rem; line-height: 1.58; min-height: 19rem; field-sizing: content; }
+.papel-carta ::placeholder { color: #b3a6c4; opacity: 1; }
+.papel-carta .firma { font-family: var(--rotulo); font-weight: 500; font-size: 1.700rem; justify-self: end; transform: rotate(-3deg); margin-top: .6rem; }
+.de-capsula { margin-bottom: 1.200rem; } .de-capsula small { display: block; margin-top: .5rem; color: var(--tinta-2); }

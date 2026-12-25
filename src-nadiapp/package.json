@@ -1,0 +1,35 @@
+{
+  "name": "nadiapp",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "NadiApp: la app de Nadia y Luis (TypeScript + React)",
+  "scripts": {
+    "dev": "vite",
+    "prueba": "vite --mode prueba",
+    "build": "vite build && node publicar.mjs",
+    "build:prueba": "vite build --mode prueba --outDir /tmp/nadiapp-prueba --emptyOutDir",
+    "tipos": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/alegreya": "^6.0.0",
+    "@fontsource-variable/onest": "^6.0.0",
+    "@fontsource-variable/sansita-swashed": "^6.0.0",
+    "firebase": "^11.6.1",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.96.0",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "suncalc": "^2.1.4"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.23",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/suncalc": "^1.9.2",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

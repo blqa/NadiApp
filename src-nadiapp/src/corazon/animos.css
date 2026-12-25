@@ -1,0 +1,22 @@
+.animos-mes .mes { display: grid; grid-template-columns: auto 1fr auto; align-items: center; text-align: center; margin: .6rem -.5rem .8rem; }
+.animos-mes .mes h2 { font-size: 1.400rem; }
+.animos-mes .mes .redondo:disabled { opacity: .25; }
+.calendario { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .2rem 0; margin: 0 -.3rem; }
+.calendario .dsem { text-align: center; font-size: .82rem; font-weight: 600; color: var(--tinta-3); padding-bottom: .3rem; }
+.calendario button { display: grid; justify-items: center; align-content: start; gap: .15rem; min-height: 3.900rem; padding: .3rem 0; border-radius: 14px; }
+.calendario button:active { background: var(--hoja-2); }
+.calendario button:disabled { opacity: .3; }
+.calendario small { font-size: .8rem; font-weight: 560; color: var(--tinta-2); line-height: 1.2; }
+.calendario .es-hoy small { background: var(--yo); color: var(--sobre-color); border-radius: 99px; min-width: 1.500rem; text-align: center; font-weight: 700; }
+.calendario button > span { position: relative; width: 2.500rem; height: 2.300rem; }
+.calendario button > span > * { position: absolute; }
+.calendario button > span > :first-child { left: 0; top: 0; }
+.calendario button > span > :last-child { right: 0; bottom: 0; }
+.calendario em { width: 1.300rem; height: 1.300rem; margin: .12rem; border-radius: 50%; border: 1.5px dashed var(--linea); }
+.resumen-animo { display: grid; gap: .9rem; margin-bottom: 1.600rem; }
+.resumen-animo > div { display: flex; align-items: center; gap: .8rem; }
+.resumen-animo p { color: var(--tinta-2); }
+.ese-dia { display: grid; gap: 1rem; }
+.ese-dia > div { display: flex; align-items: center; gap: 1rem; color: var(--tinta-2); }
+.ese-dia span { display: grid; } .ese-dia b { font-family: var(--rotulo); font-size: 1.300rem; font-weight: 600; color: var(--tinta); }
+.ese-dia small { font-size: .98rem; }

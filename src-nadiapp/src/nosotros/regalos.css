@@ -1,0 +1,6 @@
+.regalo { display: block; width: 100%; border-radius: 30px; overflow: hidden; background: var(--hoja); box-shadow: var(--sombra-alta); margin-bottom: 1.300rem; text-decoration: none; color: var(--tinta); transition: transform .25s var(--resorte); } .regalo:active { transform: scale(.98); }
+.regalo svg { width: 100%; } .regalo > span { display: grid; gap: .15rem; padding: 1rem 1.250rem 1.250rem; } .regalo strong { font-family: var(--rotulo); font-weight: 600; font-size: 1.500rem; line-height: 1.080; } .regalo small { color: var(--tinta-2); font-size: .94rem; line-height: 1.4; }
+.regalo.mes { border-radius: 30px 30px 30px 10px; } .regalo.codigo { border-radius: 30px 10px 30px 30px; }
+.regalo pre { margin: 0; padding: 1.300rem 1.250rem; background: #1a1547; color: #e6defb; font: 500 .95rem/1.55 ui-monospace, "SF Mono", Menlo, monospace; }
+.regalo.mira { background: none; box-shadow: none; border-top: 1px solid var(--linea); border-radius: 0; } .regalo.mira > span { padding: 1.100rem 0; }
+.llamita { animation: llamita .9s ease-in-out infinite alternate; } @keyframes llamita { to { transform: scale(.86, 1.12) skewX(4deg); } }

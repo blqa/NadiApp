@@ -1,0 +1,17 @@
+.reloj { margin-top: -.4rem; } .reloj b { display: block; font-family: var(--rotulo); font-weight: 600; font-size: clamp(7rem, 38vw, 10rem); line-height: .82; letter-spacing: -.03em; color: var(--yo); margin-left: -.04em; }
+.reloj p { font-size: 1.220rem; font-weight: 560; margin: 1.100rem 0 .5rem; line-height: 1.35; max-width: 21ch; } .reloj i { font-style: normal; font-variant-numeric: tabular-nums; }
+.numeros .nota { margin: -.55rem 0 1rem; }
+.cuentas li { display: grid; grid-template-columns: minmax(6.400rem, auto) 1fr; gap: 1rem; align-items: baseline; padding: .7rem 0; border-top: 1px solid var(--linea); }
+.cuentas b { font-family: var(--rotulo); font-weight: 600; font-size: 1.620rem; line-height: 1.1; } .cuentas span { color: var(--tinta-2); line-height: 1.38; }
+.barras-mes { display: grid; grid-template-columns: repeat(11, 1fr); height: 12rem; margin: .4rem -.2rem 1.500rem; border-bottom: 1px solid var(--linea); padding-bottom: 0; }
+.barras-mes button { display: grid; grid-template-rows: 1fr 0; align-items: end; justify-items: center; position: relative; }
+.barras-mes i { width: min(1.250rem, 72%); border-radius: 4px 4px 0 0; background: var(--marca-luis); opacity: .5; transform: scaleY(0); transform-origin: bottom; transition: transform .6s var(--suave), opacity .2s; } .barras-mes.ya i { transform: none; } .barras-mes [aria-pressed="true"] i { opacity: 1; }
+.barras-mes small { position: absolute; top: calc(100% + .35rem); font-size: .76rem; color: var(--tinta-2); } .barras-mes [aria-pressed="true"] small { color: var(--tinta); font-weight: 700; }
+.barras-mes + .cuentas { margin-top: 2.600rem; }
+.leyenda { display: flex; justify-content: space-between; font-weight: 640; margin-bottom: .5rem; } .leyenda span { display: inline-flex; align-items: center; gap: .45rem; } .leyenda span + span { flex-direction: row-reverse; } .leyenda i { width: .85rem; height: .85rem; border-radius: 50%; }
+.numeros i.l { background: var(--marca-luis); } .numeros i.n { background: var(--marca-nadia); }
+.duelo > div { padding: .6rem 0; } .duelo p { display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; gap: .5rem; } .duelo p b { font-weight: 640; font-size: .95rem; font-variant-numeric: tabular-nums; } .duelo p b:last-child { text-align: right; } .duelo p span { font-size: .93rem; color: var(--tinta-2); }
+.duelo > div > div { display: flex; justify-content: center; gap: 2px; margin-top: .3rem; position: relative; height: .8rem; }
+.duelo > div > div i { position: absolute; height: 100%; top: 0; transform: scaleX(0); transition: transform .7s var(--suave); } .duelo.ya > div > div i { transform: none; }
+.duelo i.l { right: calc(50% + 1px); border-radius: 4px 0 0 4px; transform-origin: right; } .duelo i.n { left: calc(50% + 1px); border-radius: 0 4px 4px 0; transform-origin: left; }
+.emojis { display: flex; justify-content: space-between; margin-top: 1.300rem; } .emojis span { display: grid; justify-items: center; font-size: 1.900rem; line-height: 1.2; } .emojis small { font-size: .84rem; color: var(--tinta-2); }

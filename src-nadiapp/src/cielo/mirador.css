@@ -1,0 +1,47 @@
+.mirador { position: relative; height: clamp(29rem, 74svh, 40rem); isolation: isolate; z-index: 1; color: #fff; touch-action: pan-y; background: linear-gradient(var(--s-c1) 6%, var(--s-c2) 50%, var(--s-c3) 68%); -webkit-user-select: none; user-select: none; }
+.mirador > *, .mirador .escena > * { position: absolute; }
+.mirador .escena { inset: 0; overflow: hidden; }
+.mirador canvas { inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.mirador .estrellas { z-index: 1; }
+.mirador .astro { z-index: 2; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
+.mirador .astro > * { position: absolute; transform: translate(-50%, -50%); }
+.mirador .sol i { width: 22rem; height: 22rem; background: radial-gradient(closest-side, #fffdf0 0 12%, #ffe99c 17.500%, #ffd968 19%, #ffe9a59c 19.600%, #ffeab652 38%, #fff0c81c 66%, #fff0c800); }
+.mirador .sol.bajo i { background: radial-gradient(closest-side, #fff4dc 0 9%, #ffc06a 16%, #ff8a58 20%, #ffa06a99 20.600%, #ff9a7450 42%, #ff9a7a1c 70%, #ff9a7a00); }
+.mirador .luna svg { width: 3.7rem; height: 3.7rem; overflow: visible; filter: drop-shadow(0 0 16px #fff6d8aa) drop-shadow(0 0 48px #cfc4ff66); }
+.mirador .nubes { inset: 0 0 38% 0; z-index: 3; pointer-events: none; }
+.mirador .nubes svg { position: absolute; left: 0; fill: var(--s-nube); overflow: visible; animation: pasa linear infinite; }
+@keyframes pasa { from { transform: translateX(-12rem); } to { transform: translateX(34rem); } }
+.mirador .gris { inset: 0; z-index: 2; background: linear-gradient(#5e6880, #a9b0c2 60%); opacity: var(--gris, 0); transition: opacity 1.2s; pointer-events: none; }
+:root[data-tema="noche"] .mirador .gris { background: linear-gradient(#14142f, #3b3a5f 60%); }
+.mirador .paisaje { inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
+.mirador .frente { z-index: 5; }
+.mirador .neblina { left: -20%; right: -20%; top: 44%; height: 40%; z-index: 5; pointer-events: none; opacity: 0; transition: opacity 2s; background: radial-gradient(40% 50% at 25% 50%, #ffffffb0, transparent 70%), radial-gradient(45% 50% at 72% 45%, #ffffffa0, transparent 70%); animation: vaho 26s ease-in-out infinite alternate; }
+.mirador.con-neblina .neblina { opacity: .8; }
+@keyframes vaho { from { transform: translateX(-7%); } to { transform: translateX(7%); } }
+
+.paisaje .ventanas { opacity: var(--s-ventanas); }
+.paisaje .tita { animation: tita 6s steps(1) infinite; }
+@keyframes tita { 0%, 62% { opacity: 1; } 64%, 92% { opacity: .1; } }
+.paisaje .gente { filter: brightness(var(--s-ropa)); }
+.paisaje .nosotros { animation: respiran 5.5s ease-in-out infinite; transform-origin: 276px 477px; }
+@keyframes respiran { 50% { transform: translate(276px, 477px) scaleY(1.012); } from, to { transform: translate(276px, 477px); } }
+.paisaje .macizos { filter: brightness(calc(var(--s-ropa) * 1.02)); }
+.paisaje .flor { animation: mece 5s ease-in-out infinite alternate; }
+@keyframes mece { from { transform: rotate(-3deg); } to { transform: rotate(3deg) translateY(-.8px); } }
+.paisaje .fumarola circle { fill: var(--s-nube); opacity: 0; animation: humo 11s ease-out infinite; }
+@keyframes humo { 0% { opacity: 0; transform: translate(0, 0); } 12% { opacity: .5; } 100% { opacity: 0; transform: translate(46px, -52px) ; } }
+.paisaje .foquitos circle { animation: foco 2.6s ease-in-out infinite; }
+@keyframes foco { 50% { opacity: .35; } }
+
+.mirador .saluda { z-index: 6; left: var(--lado); right: var(--lado); top: calc(var(--seguro-arriba) + 1.15rem); pointer-events: none; text-shadow: 0 1px 18px color-mix(in srgb, var(--s-c1) 70%, transparent); transition: opacity .3s; }
+.mirador .saluda h1 { font-size: clamp(2.6rem, 12.4vw, 3.3rem); line-height: .96; max-width: 8.5em; }
+.mirador .saluda p { margin-top: .6rem; max-width: 23ch; font-size: 1.05rem; line-height: 1.36; font-weight: 520; text-wrap: pretty; }
+.mirador.moviendo .saluda { opacity: 0; }
+.mirador .hora { z-index: 7; left: 50%; top: calc(var(--seguro-arriba) + 1.1rem); transform: translateX(-50%); font-family: var(--rotulo); font-weight: 600; font-size: 2rem; opacity: 0; transition: opacity .25s; pointer-events: none; white-space: nowrap; text-shadow: 0 2px 20px #0004; }
+.mirador.moviendo .hora { opacity: 1; }
+.mirador .estrella-dice { z-index: 8; width: max-content; max-width: min(15.5rem, calc(100% - 2rem)); padding: .7rem .95rem; border-radius: 16px 16px 16px 5px; background: #fffdf4; color: #2b2147; font-size: .93rem; line-height: 1.35; box-shadow: 0 16px 34px -14px #000a; text-align: left; }
+.mirador .estrella-dice b { display: block; font-family: var(--rotulo); font-weight: 600; font-size: 1.12rem; line-height: 1.12; margin-bottom: .15rem; }
+.mirador .estrella-dice span { color: #6b4a00; font-weight: 640; font-size: .87rem; }
+.mirador .clima { z-index: 6; right: var(--lado); bottom: 1rem; }
+.mirador .toca { z-index: 7; border-radius: 30px; }
+.mirador .flores-muro { z-index: 6; overflow: visible; pointer-events: none; }

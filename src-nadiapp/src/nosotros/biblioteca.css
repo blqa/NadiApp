@@ -1,0 +1,17 @@
+.portada { position: relative; display: flex; flex-direction: column; justify-content: space-between; width: 100%; aspect-ratio: .69; padding: 1.100rem .9rem .8rem 1.350rem; background: linear-gradient(90deg, #0000 .5rem, #ffffff26 .5rem .62rem, #0002 .62rem .8rem, #0000 .8rem), linear-gradient(120deg, #ffffff24, #0000 45%), var(--f); color: var(--t); border-radius: 4px 9px 9px 4px; box-shadow: 3px 0 0 -1px #fffaf0, 5px 1px 0 -1px #d9cfc0, 0 18px 24px -14px rgba(25, 16, 56, .75); text-align: left; transform-origin: 0 50%; transition: transform .35s var(--resorte); }
+button:active > .portada { transform: perspective(700px) rotateY(-16deg); }
+.portada strong { font-family: var(--rotulo); font-weight: 600; line-height: 1.080; overflow-wrap: anywhere; }
+.portada em { font-style: normal; font-size: .82rem; opacity: .8; }
+.portada > svg:only-child { margin: auto; width: 2.200rem; height: 2.200rem; opacity: .85; }
+.portada .motivo { width: 74%; margin: auto auto .2rem; opacity: .92; } .sigue-leyendo .motivo { display: none; }
+.portada i { position: absolute; right: .8rem; top: -.35rem; width: 1rem; height: 2.700rem; background: var(--cempa-vivo); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
+.sigue-leyendo { display: grid; grid-template-columns: 5.600rem 1fr; gap: 1.200rem; align-items: center; width: 100%; margin-bottom: 2.200rem; }
+.sigue-leyendo .portada { padding: .7rem .5rem .5rem .95rem; } .sigue-leyendo .portada strong { font-size: .78rem !important; } .sigue-leyendo .portada em { display: none; }
+.sigue-leyendo > span:last-child { display: grid; gap: .2rem; } .sigue-leyendo small { color: var(--tinta-2); font-size: .9rem; }
+.sigue-leyendo > span:last-child strong { font-family: var(--rotulo); font-weight: 600; font-size: 1.500rem; line-height: 1.080; }
+.sigue-leyendo > span:last-child i { height: .5rem; border-radius: 9px; background: var(--hoja-2); margin-top: .5rem; overflow: hidden; } .sigue-leyendo > span:last-child i::after { content: ""; display: block; height: 100%; width: calc(var(--p) * 100%); background: var(--cempa-vivo); border-radius: inherit; }
+.estante { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.700rem 1.500rem; }
+.estante button { display: grid; gap: .75rem; align-content: start; } .estante small { color: var(--tinta-2); font-size: .87rem; line-height: 1.3; }
+.cuentos { display: grid; gap: .3rem; }
+.cuentos button { display: grid; grid-template-columns: 3.600rem 1fr; gap: 1rem; align-items: center; padding: .55rem 0; }
+.cuentos svg { width: 3.600rem; } .cuentos span { display: grid; gap: .1rem; } .cuentos strong { font-family: var(--rotulo); font-weight: 600; font-size: 1.260rem; line-height: 1.100; } .cuentos small { color: var(--tinta-2); font-size: .91rem; line-height: 1.380; }
