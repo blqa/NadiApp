@@ -38,6 +38,7 @@ clima con `&clima=61`.
 | `yo/` | El cuarto: LuNad, NaDinero, deseos, películas, diario y ajustes |
 | `dormir/` | Los sonidos para dormir. `motor.ts` explica cómo siguen sonando con el teléfono bloqueado |
 | `util/suena.ts` | Los sonidos de los botones (se prenden en Ajustes) |
+| `avisos/` | Los avisos del teléfono: prenderlos, escoger cuáles y avisarle al otro (`contarle`). Quien los manda está en `/avisos-cloudflare` |
 | `nube/` | Firebase. `prueba.ts` es la nube de mentiras para probar |
 
 Las fuentes de los textos (historia, cartas, poemas, libros) están en

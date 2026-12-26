@@ -74,7 +74,7 @@ export default function Yo() {
       </div></div>
       <div className="lista bajo-cuarto">
         <button type="button" className="fila" onClick={() => ir("personalidad")}><span className="medio"><b>Quién eres</b><small>{quien}</small></span><ChevronRight /></button>
-        <button type="button" className="fila" onClick={() => ir("ajustes")}><span className="medio"><b>Ajustes</b><small>Día o noche, tu compañía y tu cuenta</small></span><ChevronRight /></button>
+        <button type="button" className="fila" onClick={() => ir("ajustes")}><span className="medio"><b>Ajustes</b><small>Avisos, sonidos, día o noche y tu cuenta</small></span><ChevronRight /></button>
       </div>
     </main>
   );

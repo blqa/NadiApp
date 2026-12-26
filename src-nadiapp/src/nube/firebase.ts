@@ -40,4 +40,6 @@ export const alCambiarCuenta = (cb: (u: { uid: string; email: string } | null) =
   onAuthStateChanged(auth, u => cb(u ? { uid: u.uid, email: String(u.email ?? "").toLowerCase() } : null));
 export const entrar = (correo: string, clave: string) => signInWithEmailAndPassword(auth, correo, clave).then(() => {});
 export const salir = () => signOut(auth);
-export const DE_PRUEBA = false;
+/** La prueba de que hay sesión, para el cartero de los avisos (avisos/cartero.ts) */
+export const credencial = async () => { const u = auth.currentUser; if (!u) throw new Error("sin sesión"); return u.getIdToken(); };
+export const DE_PRUEBA = false as boolean;

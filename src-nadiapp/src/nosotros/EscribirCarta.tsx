@@ -7,6 +7,7 @@ import { avisar, intentar } from "@/piezas/avisos";
 import { fiesta } from "@/piezas/chispas";
 import { idDia, masDias } from "@/util/fechas";
 import { usePC } from "@/util/pc";
+import { contarle } from "@/avisos/cartero";
 
 const BORRADOR = "nadiapp-carta";
 const TIPOS = [
@@ -24,7 +25,7 @@ export function EscribirCarta() {
     if (tipo === "capsula" && (!abre || abre < manana)) return avisar("Elige una fecha de mañana en adelante");
     setVa(true);
     const r = await intentar(agregar(`${NUESTRO}/cartas`, { de: yo.nombre, para: tipo === "capsula" && dos ? "Los dos" : yo.otro, tipo, titulo: t.trim(), texto: x.trim(), abre: tipo === "capsula" ? abre : null, creado: Date.now() }));
-    setVa(false); if (!r) return;
+    setVa(false); if (!r) return; contarle(tipo as "carta", tipo === "capsula" ? { abre, dos } : undefined);
     try { localStorage.removeItem(BORRADOR); } catch { /* nada */ }
     fiesta(4); avisar(tipo === "capsula" ? "Cápsula enterrada" : `Ya está en el cajón de ${yo.otro}`); ir("cartas", { reemplazar: true, paso: "atras" });
   }

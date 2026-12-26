@@ -21,6 +21,7 @@ import { ESCENAS, Escena } from "./Cuartos";
 import { ACOMPANANTE, aLugar, apapachar, banar, caracterDe, comoAnda, comoEsta, cumpleMes, darDeComer, decorar, duerme, esNoche, favorita, fuera, guardar, jugo, luz, MAL, nivelDe, noLeGusta, platica, podarDiario, recibir, salir, useAcompanante, useDiario, urge, useGuardado, vestir, yaSabe, type Falta, type Hijo, type Nota } from "./cuidar";
 import { Comida, Mascota, type Modo } from "./Mascota";
 import { escogerTesoro, SALIDAS, Tesoro, TESOROS } from "./tesoros";
+import { contarle, descontar } from "@/avisos/cartero";
 
 type Que = "comer" | "vestir" | "cuarto" | "paseo" | "cosas" | "jugar" | null;
 const prendaN = (k: string) => ROPA[k]?.n.toLowerCase() ?? "ropa", comidaN = (k: string) => COMIDAS.find(c => c[0] === k)?.[1].toLowerCase() ?? "algo rico";
@@ -105,7 +106,7 @@ function Bano({ listo }: { listo: () => void }) {
 /** A dónde lo mandan: lugares de su propio mapa */
 function Pasear({ h, listo }: { h: Hijo; listo: () => void }) {
   const { puntos } = useLinea(), [cual, setCual] = useState(1), [todos] = useState(() => revolver([...new Set(puntos.map(p => p.lugar?.nombre?.split(",")[0]).filter(Boolean) as string[])]).slice(0, 5)), l = [...todos, "la tiendita", "la Luna"].slice(0, 6), [a, setA] = useState(l[0]);
-  return <div className="pasear"><p className="tenue">Se va con su mochila y regresa con un tesoro. Mientras más tarda, más raro.</p><div className="fichas">{l.map(x => <button key={x} type="button" className="ficha" aria-pressed={a === x} onClick={() => setA(x)}>{x}</button>)}</div><div className="tiempos">{SALIDAS.map((s, i) => <button key={s.n} type="button" aria-pressed={cual === i} onClick={() => setCual(i)}><b>{s.n}</b><small>{s.dice}</small></button>)}</div><button type="button" className="boton ancho" onClick={() => { suena("salto"); intentar(salir(h, a, SALIDAS[cual].horas, escogerTesoro(cual, h.tesoros)).then(() => true)).then(r => { if (r) avisar(`${h.nombre} se fue ${aLugar(a)}`); }); listo(); }}>Que se vaya {aLugar(a)}</button></div>;
+  return <div className="pasear"><p className="tenue">Se va con su mochila y regresa con un tesoro. Mientras más tarda, más raro.</p><div className="fichas">{l.map(x => <button key={x} type="button" className="ficha" aria-pressed={a === x} onClick={() => setA(x)}>{x}</button>)}</div><div className="tiempos">{SALIDAS.map((s, i) => <button key={s.n} type="button" aria-pressed={cual === i} onClick={() => setCual(i)}><b>{s.n}</b><small>{s.dice}</small></button>)}</div><button type="button" className="boton ancho" onClick={() => { suena("salto"); intentar(salir(h, a, SALIDAS[cual].horas, escogerTesoro(cual, h.tesoros)).then(() => true)).then(r => { if (r) { contarle("regreso", { nombre: h.nombre, id: h.id }, { cuando: Date.now() + SALIDAS[cual].horas * 36e5, clave: "paseo:" + h.id, dos: true }); avisar(`${h.nombre} se fue ${aLugar(a)}`); } }); listo(); }}>Que se vaya {aLugar(a)}</button></div>;
 }
 const DICE: Record<Nota["q"], (x: string) => string> = { come: x => `le dio ${comidaN(x)}`, favorita: x => `descubrió su favorita: ${comidaN(x)}`, bano: () => "lo bañó", duerme: () => "le apagó la luz", despierta: () => "lo despertó", juega: () => "jugó con él", viste: x => `le puso ${prendaN(x)}`, sale: x => `lo mandó de paseo ${aLugar(x)}`, llega: x => `lo recibió. Trajo: ${TESOROS[x]?.[0].toLowerCase() ?? "algo"}`, nace: () => "lo vio nacer", cuarto: x => `lo mudó a: ${ESCENAS[x]?.n.toLowerCase() ?? "otro lugar"}` };
 function Cosas({ h }: { h: Hijo }) {
@@ -128,6 +129,6 @@ function Editar({ h, listo }: { h: Hijo; listo: () => void }) {
   const yo = useYo(), [v, setV] = useState({ color: h.color, especie: h.especie ?? "lunito" }), [n, setN] = useState(h.nombre), [seg, setSeg] = useState(false);
   return <div className="editar-h"><div className="muestra"><Mascota h={h} color={v.color} especie={v.especie} modo="feliz" /></div><Elegir v={v} cambiar={setV} /><input className="caja" value={n} maxLength={20} onChange={e => setN(e.target.value)} aria-label="Nombre" /><button type="button" className="boton ancho" disabled={!n.trim()} onClick={() => { intentar(cambiar(`hijitos/${h.id}`, { ...v, nombre: n.trim().slice(0, 20) }), "Listo"); listo(); }}>Guardar</button>
     {h.paseo && fuera(h) && <button type="button" className="boton suave ancho" onClick={() => setSeg(true)}>Que se regrese ya</button>}
-    <Seguro abierta={seg} cerrar={() => setSeg(false)} titulo={`¿Que ${h.nombre} regrese ya?`} texto="Vuelve sin tesoro." si="Sí, que vuelva" hacer={() => { intentar(cambiar(`hijitos/${h.id}`, { paseo: nada() }), `${h.nombre} ya está en casa, ${yo.nombre}`); listo(); }} /></div>;
+    <Seguro abierta={seg} cerrar={() => setSeg(false)} titulo={`¿Que ${h.nombre} regrese ya?`} texto="Vuelve sin tesoro." si="Sí, que vuelva" hacer={() => { descontar("paseo:" + h.id); intentar(cambiar(`hijitos/${h.id}`, { paseo: nada() }), `${h.nombre} ya está en casa, ${yo.nombre}`); listo(); }} /></div>;
 }
 

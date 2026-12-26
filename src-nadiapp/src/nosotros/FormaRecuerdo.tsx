@@ -11,6 +11,7 @@ import { achicar } from "@/util/imagen";
 import type { Recuerdo } from "@/hoy/doradas";
 import { buscarLugar } from "./buscarLugar";
 import { ElegirLugar } from "./ElegirLugar";
+import { contarle } from "@/avisos/cartero";
 
 const TOPE = 6;
 interface F { id: string; mini: string; grande?: string }
@@ -40,7 +41,7 @@ function Forma({ r, cerrar, listo }: { r?: Con<Recuerdo>; cerrar: () => void; li
       for (const f of r?.fotos ?? []) if (!fs.some(y => y.id === f)) quitar(`${NUESTRO}/fotos/${f}`).catch(() => {});
       bien = true;
     })());
-    setVa(""); if (!bien) return;
+    setVa(""); if (!bien) return; if (!r) contarle("recuerdo", { id });
     try { sessionStorage.removeItem("nadiapp-recuerdo"); } catch { /* nada */ }
     cerrar(); avisar(r ? "Recuerdo cambiado" : "Ya hay una estrella nueva en su cielo"); if (!r) fiesta(5); setTimeout(() => listo(id), 350);
   }

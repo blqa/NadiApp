@@ -9,6 +9,7 @@ import { deId, fechaConDia, fechaLarga, idDia, mayus } from "@/util/fechas";
 import { toque } from "@/util/toque";
 import { preguntaDe, useRespuestas, type Respuesta } from "./pregunta";
 import "./pregunta.css";
+import { contarle } from "@/avisos/cartero";
 
 export default function Pregunta() {
   const yo = useYo(), { valor: rs, cargando } = useRespuestas(), hoy = idDia(), [cuantas, setCuantas] = useState(8);
@@ -49,7 +50,7 @@ function Par({ dia, mia, suya }: { dia: string; mia?: Respuesta; suya?: Respuest
     const texto = (t ?? "").trim(); if (!texto) return;
     setVa(true); let bien = false;
     await intentar(poner(`respuestas/${dia}_${yo.uid}`, { uid: yo.uid, nombre: yo.nombre, dia, texto: texto.slice(0, 1200), pregunta: preguntaDe(dia), creado: mia?.creado ?? ahora() }).then(() => { bien = true; }), suya ? undefined : `Listo. Cuando conteste ${yo.otro}, se ven las dos`);
-    setVa(false); if (bien) { setT(null); toque([8, 40, 12]); if (suya) chispasEn(b, { cuantas: 22 }); }
+    setVa(false); if (bien) { if (!mia && dia === idDia()) contarle("pregunta", { listos: !!suya }); setT(null); toque([8, 40, 12]); if (suya) chispasEn(b, { cuantas: 22 }); }
   }
   return (
     <div className="par">

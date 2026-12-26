@@ -8,6 +8,7 @@ import { fiesta } from "@/piezas/chispas";
 import { cambia, dormir, pausa, toca, useDormir } from "@/dormir/motor";
 import { toque } from "@/util/toque";
 import { guardarVoz, quitarVoz, traerVoz, type Voz } from "./datos";
+import { contarle } from "@/avisos/cartero";
 
 const reloj = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const TOPE_MIN = 15, TOPE_MB = 7;
@@ -89,7 +90,7 @@ function Grabadora({ clave, vieja, cerrar }: { clave: string; vieja?: Voz; cerra
   }
   async function guardar() {
     if (!blob.current) return; if (!navigator.onLine) return avisar("Sin internet no se puede guardar. No cierres el cuento", undefined, "error"); a.current?.pause(); setSuena(false); setVa("Guardando…");
-    const r = await intentar(guardarVoz(clave, blob.current, seg, yo.nombre, vieja, setVa).then(() => true)); setVa(""); if (r) { fiesta(5); avisar(`Listo. ${yo.otro} ya puede oírlo con tu voz`, undefined, "listo"); cerrar(); }
+    const r = await intentar(guardarVoz(clave, blob.current, seg, yo.nombre, vieja, setVa).then(() => true)); setVa(""); if (r) { contarle("voz"); fiesta(5); avisar(`Listo. ${yo.otro} ya puede oírlo con tu voz`, undefined, "listo"); cerrar(); }
   }
   return (
     <div className="oir grabando" data-fase={fase}>

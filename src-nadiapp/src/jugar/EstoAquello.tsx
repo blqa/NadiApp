@@ -14,6 +14,7 @@ import { usePC, useTeclas } from "@/util/pc";
 import { alReves, BANCO, cruzada, dicho, iguales, lados, pregunta, TEMAS, type Tema } from "./esto/preguntas";
 import { coinciden, diaPerfecto, frase, guardarAdivina, guardarEsto, guardarMoneda, juntosDe, POR_DIA, useCuentas, useEsto } from "./esto/datos";
 import "./esto.css";
+import { contarle } from "@/avisos/cartero";
 
 type E = ReturnType<typeof useEsto>;
 export default function EstoAquello({ partes }: { partes: string[] }) {
@@ -82,7 +83,7 @@ function Jugada({ e, cola, titulo, alFin }: { e: E; cola: number[]; titulo: stri
 function DeHoy({ e }: { e: E }) {
   const [cola] = useState(() => (e.deHoy?.q ?? []).filter(i => e.m[i] == null)), fin = () => ir("esto/dia/" + e.hoy, { reemplazar: true });
   useEffect(() => { if (!cola.length) ir(e.deHoy ? "esto/dia/" + e.hoy : "esto", { reemplazar: true, paso: "nada" }); }, []); // eslint-disable-line
-  return cola.length ? <Jugada e={e} cola={cola} titulo="Las de hoy" alFin={() => { suena("fiesta"); fin(); }} /> : <Cargando />;
+  return cola.length ? <Jugada e={e} cola={cola} titulo="Las de hoy" alFin={() => { suena("fiesta"); contarle("esto", { listos: (e.deHoy?.q ?? []).every(i => e.s[i] != null) }); fin(); }} /> : <Cargando />;
 }
 function Libre({ e, tema }: { e: E; tema?: Tema }) {
   const nueva = () => { const hoy = new Set(e.deHoy?.q ?? []), l = BANCO.map((_, i) => i).filter(i => e.m[i] == null && !hoy.has(i) && (!tema || BANCO[i].t === tema)); return revolver(l).sort((a, b) => +(e.s[b] != null) - +(e.s[a] != null)).slice(0, POR_DIA); };
@@ -127,7 +128,7 @@ function DelDia({ e, dia }: { e: E; dia: string }) {
     if (d.m || gira || i == null) return; const v = Math.random() < .5 ? 0 : 1; setGira(true); toque([10, 60, 10, 60, 20]); [0, 180, 360, 540, 760].forEach(ms => setTimeout(() => suena("tic"), ms));
     setTimeout(() => { setGira(false); intentar(guardarMoneda(dia, { i, v, por: yo.nombre })); suena("listo"); chispasEn(moneda.current, { cuantas: 18 }); }, 1100);
   }
-  const recado = () => intentar(agregar("buzon", { uid: yo.uid, nombre: yo.nombre, texto: `Ya contesté las ${q.length} de hoy en ¿Esto o aquello? Te toca.`, creado: ahora() }).then(() => { setAvise(true); }), `Listo, le dejaste un recado a ${yo.otro}`);
+  const recado = () => intentar(agregar("buzon", { uid: yo.uid, nombre: yo.nombre, texto: `Ya contesté las ${q.length} de hoy en ¿Esto o aquello? Te toca.`, creado: ahora() }).then(() => { setAvise(true); contarle("nota"); }), `Listo, le dejaste un recado a ${yo.otro}`);
   return <>
     <section className="e-del-dia">
       <small>{dia === hoy ? "Hoy" : fechaLarga(deId(dia))}</small>

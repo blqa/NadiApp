@@ -56,3 +56,9 @@ estando dentro de la sesión.
 
 Las fotos se achican en el teléfono antes de subirse y se guardan en
 Firestore (`…/fotos/{id}`), así que no hace falta activar Storage.
+
+## Los avisos del teléfono
+
+No viven en Firebase sino en un programita de Cloudflare: está explicado en
+`avisos-cloudflare/LEEME.md`. Usa la misma sesión de Firebase para saber
+quién pide, así que solo funciona con las cuentas de Nadia y Luis.

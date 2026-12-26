@@ -11,6 +11,7 @@ import { fiesta } from "@/piezas/chispas";
 import { fechaLarga } from "@/util/fechas";
 import { toque } from "@/util/toque";
 import "./vales.css";
+import { contarle } from "@/avisos/cartero";
 
 export interface Vale { de: string; para: string; titulo: string; nota?: string; icono: string; creado: number; usado?: number }
 const ICONOS: Record<string, LucideIcon> = { manos: HandHeart, comida: Utensils, cafe: Coffee, peli: Clapperboard, abrazo: Heart, helado: IceCreamCone, paseo: MapPinned, dormir: Moon, musica: Music, bano: Bath, compra: ShoppingBag, regalo: Gift, sorpresa: Sparkles };
@@ -20,7 +21,7 @@ export default function Vales({ partes }: { partes: string[] }) {
   const yo = useYo(), { valor, cargando } = useCol<Vale>(`${NUESTRO}/vales`), [forma, setForma] = useState(partes[0] === "nuevo"), [usar, setUsar] = useState<Con<Vale> | null>(null), [roto, setRoto] = useState("");
   useEffect(() => { if (partes[0] === "nuevo") setForma(true); }, [partes[0]]);
   const l = useMemo(() => [...(valor ?? [])].sort((a, b) => b.creado - a.creado), [valor]), mios = l.filter(v => v.para === yo.nombre && (!v.usado || v.id === roto)), dados = l.filter(v => v.de === yo.nombre && !v.usado), usados = l.filter(v => v.usado && v.id !== roto).sort((a, b) => b.usado! - a.usado!);
-  function gastar(v: Con<Vale>) { setRoto(v.id); toque([12, 60, 20]); intentar(cambiar(`${NUESTRO}/vales/${v.id}`, { usado: Date.now() })); setTimeout(() => { fiesta(4); avisar(`Listo. Enséñaselo a ${yo.otro}`); }, 420); setTimeout(() => setRoto(""), 1500); }
+  function gastar(v: Con<Vale>) { setRoto(v.id); toque([12, 60, 20]); intentar(cambiar(`${NUESTRO}/vales/${v.id}`, { usado: Date.now() }).then(() => contarle("usado"))); setTimeout(() => { fiesta(4); avisar(`Listo. Enséñaselo a ${yo.otro}`); }, 420); setTimeout(() => setRoto(""), 1500); }
   return (
     <main className="pagina vales">
       <Cabeza casa="nosotros" derecha={<button type="button" className="boton chiquito" onClick={() => setForma(true)}><Plus />Regalar</button>} />
@@ -49,7 +50,7 @@ function Boleto({ v, accion, roto }: { v: Con<Vale>; accion: React.ReactNode; ro
 }
 function Forma({ listo }: { listo: () => void }) {
   const yo = useYo(), [t, setT] = useState(""), [ic, setIc] = useState("sorpresa"), [n, setN] = useState("");
-  const dar = async () => { if (!t.trim()) return avisar("¿Vale por qué?"); if (await intentar(agregar(`${NUESTRO}/vales`, { de: yo.nombre, para: yo.otro, titulo: t.trim(), nota: n.trim(), icono: ic, creado: Date.now() }))) { listo(); fiesta(3); avisar(`${yo.otro} ya tiene su vale`); } };
+  const dar = async () => { if (!t.trim()) return avisar("¿Vale por qué?"); if (await intentar(agregar(`${NUESTRO}/vales`, { de: yo.nombre, para: yo.otro, titulo: t.trim(), nota: n.trim(), icono: ic, creado: Date.now() }))) { contarle("vale"); listo(); fiesta(3); avisar(`${yo.otro} ya tiene su vale`); } };
   return (
     <>
       <label className="campo"><span>Vale por…</span><input className="caja" value={t} onChange={e => setT(e.target.value)} maxLength={80} placeholder="Escríbelo o elige una idea" /></label>

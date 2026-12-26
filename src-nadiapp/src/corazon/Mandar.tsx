@@ -18,6 +18,7 @@ import { cabeza, FLORES } from "./flores";
 import { escribirRamo, PAPELES, Ramo, TOPE, type Flores } from "./Ramo";
 import { useEnVivo } from "./novedades";
 import "./mandar.css";
+import { contarle } from "@/avisos/cartero";
 
 type Paso = "inicio" | "nota" | "dibujo" | "ramo" | "animo";
 interface Pienso { nombre?: string; n?: number; ultimo?: any; fuerza?: number }
@@ -54,7 +55,7 @@ function Latido() {
     const fuerza = 1 + Math.round(r.current.v * 9), q = b.current!.getBoundingClientRect(); setCarga(0); r.current.v = 0;
     for (let i = 0; i < Math.min(5, Math.ceil(fuerza / 2)); i++) setTimeout(() => chispas(q.left + q.width / 2, q.top + q.height * .45, { cuantas: 8 + fuerza * 3, fuerza: .8 + fuerza * .08 }), i * 110);
     toque([10, 40, 10 + fuerza * 5]); suena("corazon");
-    intentar(poner(`pienso/${yo.uid}`, { nombre: yo.nombre, n: mas(1), ultimo: ahora(), fuerza })).then(() => setListo(true));
+    intentar(poner(`pienso/${yo.uid}`, { nombre: yo.nombre, n: mas(1), ultimo: ahora(), fuerza }).then(() => contarle("pienso"))).then(() => setListo(true));
   };
   useEffect(() => () => cancelAnimationFrame(r.current.id), []);
   return (
@@ -104,7 +105,7 @@ function Inicio({ elegir }: { elegir: (p: Paso) => void }) {
 
 function Nota({ listo }: { listo: (t: string) => void }) {
   const yo = useYo(), [t, setT] = useState(""), [c, setC] = useState(0), [va, setVa] = useState(false);
-  const mandar = async () => { if (!t.trim()) return; setVa(true); const r = await intentar(agregar("buzon", { uid: yo.uid, nombre: yo.nombre, texto: t.trim().slice(0, 1500), creado: ahora(), color: c })); setVa(false); if (r) listo("Notita en su buzón"); };
+  const mandar = async () => { if (!t.trim()) return; setVa(true); const r = await intentar(agregar("buzon", { uid: yo.uid, nombre: yo.nombre, texto: t.trim().slice(0, 1500), creado: ahora(), color: c })); setVa(false); if (r) { contarle("nota"); listo("Notita en su buzón"); } };
   return (
     <div className="hacer">
       <textarea className="caja papelito" style={{ background: PAPEL[c] }} value={t} onChange={e => setT(e.target.value)} maxLength={1500} autoFocus placeholder={`Algo cortito para ${yo.otro}`} aria-label="Tu notita" />
@@ -117,7 +118,7 @@ function Dibujar({ listo }: { listo: (t: string) => void }) {
   const yo = useYo(), [d, setD] = useState<DatosDibujo>({ f: 0, t: [] }), [t, setT] = useState(""), [va, setVa] = useState(false);
   const mandar = async () => {
     const s = JSON.stringify(d); if (s.length > 700_000) { avisar("Es demasiado dibujo. Quita unos trazos."); return; }
-    setVa(true); const r = await intentar(agregar("buzon", { uid: yo.uid, nombre: yo.nombre, texto: t.trim() || "Un dibujito", creado: ahora(), dibujo: s })); setVa(false); if (r) listo("Dibujito en su buzón");
+    setVa(true); const r = await intentar(agregar("buzon", { uid: yo.uid, nombre: yo.nombre, texto: t.trim() || "Un dibujito", creado: ahora(), dibujo: s })); setVa(false); if (r) { contarle("dibujo"); listo("Dibujito en su buzón"); }
   };
   return (
     <div className="hacer">
@@ -130,7 +131,7 @@ function Dibujar({ listo }: { listo: (t: string) => void }) {
 function HacerRamo({ listo }: { listo: (t: string) => void }) {
   const yo = useYo(), [f, setF] = useState<Flores>([]), [p, setP] = useState(0), [t, setT] = useState(""), [va, setVa] = useState(false), [tono, setTono] = useState<Record<number, number>>({});
   const pon = (i: number) => { if (f.length >= TOPE) { avisar("Ya no cabe ni una flor más"); return; } toque(7); suena("flor", i); const c = tono[i] ?? 0; setF([...f, [i, c]]); setTono({ ...tono, [i]: (c + 1) % FLORES[i].colores.length }); };
-  const mandar = async () => { setVa(true); const r = await intentar(agregar("buzon", { uid: yo.uid, nombre: yo.nombre, texto: t.trim() || "Un ramo para ti", creado: ahora(), ramo: escribirRamo(f), papel: p })); setVa(false); if (r) listo("Tu ramo va en camino"); };
+  const mandar = async () => { setVa(true); const r = await intentar(agregar("buzon", { uid: yo.uid, nombre: yo.nombre, texto: t.trim() || "Un ramo para ti", creado: ahora(), ramo: escribirRamo(f), papel: p })); setVa(false); if (r) { contarle("ramo"); listo("Tu ramo va en camino"); } };
   return (
     <div className="hacer">
       <div className="mesa"><Ramo f={f} papel={p} liston={yo.esLuis ? "#6c50c0" : "#c2255c"} />{!f.length && <p>Toca las flores para juntarlas</p>}{f.length > 0 && <button type="button" className="boton suave chiquito" onClick={() => setF(f.slice(0, -1))}>Quitar una</button>}</div>

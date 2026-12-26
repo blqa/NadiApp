@@ -128,6 +128,15 @@ export const salir = async () => { yo = null; cbs.forEach(f => f(null)); };
 
 Object.entries(semillaDatos()).forEach(([k, v]) => docs.set(k, v));
 
+/* Un cartero de mentiras: apunta en window.__avisos lo que se le pidió */
+export const credencial = async () => "prueba";
+const casa = { gustos: { cartas: true, buzon: true, pienso: true, juegos: true, cosas: true, hijitos: true, noche: { si: false, de: 1380, a: 420 } }, otro: !new URLSearchParams(location.search).has("solo"), telefonos: [{ id: 1, aparato: "iPhone", desde: Date.now() - 3e8, este: true }, { id: 2, aparato: "Computadora con Windows", desde: Date.now() - 9e8, este: false }] };
+const cartero = (q: string, d: any, j: (x: any) => Response) => {
+  ((window as any).__avisos ??= []).push([q, d]); if (new URLSearchParams(location.search).has("sincartero")) throw new TypeError("sin red");
+  if (q === "gustos") casa.gustos = d.gustos; if (q === "quitar") casa.telefonos = casa.telefonos.filter(t => t.id !== d.id);
+  return j(q === "prueba" ? { llego: true, por: "ok" } : q === "avisar" ? { llego: 1 } : structuredClone(casa));
+};
+
 /* Respuestas de mentira para lo que viene de internet */
 const real = window.fetch.bind(window);
 const PELIS = ["Coco", "Orgullo y prejuicio", "Intensa-Mente", "La La Land", "El castillo ambulante", "Cuestión de tiempo", "Antes del amanecer", "Encanto", "Wall-E", "Amélie", "Interestelar", "Soul"];
@@ -136,6 +145,7 @@ window.fetch = async (u: any, o?: any) => {
   const s = String(u?.url ?? u);
   const j = (x: any) => new Response(JSON.stringify(x), { headers: { "content-type": "application/json" } });
   if (s.includes("api.open-meteo.com")) return j({ current: { temperature_2m: 17.4, weather_code: Number(new URLSearchParams(location.search).get("clima") ?? 1), cloud_cover: 30, precipitation: 0 } });
+  if (s.includes("nadiapp-avisos.")) return cartero(s.split("/").pop()!, JSON.parse(o?.body ?? "{}"), j);
   if (s.includes("nominatim.openstreetmap.org")) return j([{ name: "Santiago Xonacatlán", display_name: "Santiago Xonacatlán, Cuyoaco, Puebla, México", lat: "19.6227780", lon: "-97.6094440", address: { village: "Santiago Xonacatlán", county: "Cuyoaco", state: "Puebla", country: "México", country_code: "mx" } }, { name: "Xonacatlán", display_name: "Xonacatlán, Estado de México, México", lat: "19.4087", lon: "-99.5298", address: { town: "Xonacatlán", county: "Xonacatlán", state: "Estado de México", country: "México", country_code: "mx" } }]);
   if (s.includes("api.themoviedb.org")) {
     if (/\/movie\/\d+\?/.test(s)) return j({ runtime: 112, genres: [{ name: "Romance" }, { name: "Comedia" }] });

@@ -15,6 +15,7 @@ import { acomodar, aTexto, codificar, comoImagen, decodificar, JARRONES, MAX, sv
 import { Florero } from "./EnFlorero";
 import { horaReal, montarPrado, type Hora, type Tiempo } from "./motor";
 import "./prado.css";
+import { contarle } from "@/avisos/cartero";
 
 const HORAS: [string, string][] = [["ahora", "Ahorita"], ["amanecer", "Amanecer"], ["dia", "Día"], ["atardecer", "Atardecer"], ["noche", "Noche"]], TIEMPOS: [string, string][] = [["ahora", "Como está"], ["despejado", "Despejado"], ["nublado", "Nublado"], ["lluvia", "Lluvia"], ["neblina", "Neblina"], ["nieve", "Nieve"]];
 const REAL: Record<string, Tiempo> = { despejado: "despejado", nubes: "despejado", nublado: "nublado", neblina: "neblina", lluvia: "lluvia", tormenta: "lluvia" };
@@ -29,7 +30,7 @@ export default function Prado({ partes }: { partes: string[] }) {
   useEffect(() => { const p = () => motor.current?.cielo(c.hora === "ahora" ? horaReal() : (c.hora as Hora), c.clima === "ahora" ? REAL[clima?.tipo ?? "despejado"] : (c.clima as Tiempo)); p(); try { localStorage.setItem("nyl-prado", JSON.stringify(c)); } catch { /* nada */ } const t = setInterval(p, 60e3); return () => clearInterval(t); }, [c, clima]);
   const abrir = () => { setRamo(acomodar(ramo.map(f => ({ ...f })))); setVer(true); }, r: RamoP = { v, n: nota.trim().slice(0, 280), d: yo.nombre, f: ramo };
   const vaciar = () => { setVer(false); setNota(""); setRamo([]); };
-  async function mandar() { setVa(true); const ok = await intentar(agregar("buzon", { uid: yo.uid, nombre: yo.nombre, texto: r.n || "Un ramo del prado", creado: ahora(), florero: aTexto(r) })); setVa(false); if (ok) { fiesta(6); avisar(`${yo.otro} lo va a encontrar en el buzón`); vaciar(); } }
+  async function mandar() { setVa(true); const ok = await intentar(agregar("buzon", { uid: yo.uid, nombre: yo.nombre, texto: r.n || "Un ramo del prado", creado: ahora(), florero: aTexto(r) })); setVa(false); if (ok) { contarle("ramo"); fiesta(6); avisar(`${yo.otro} lo va a encontrar en el buzón`); vaciar(); } }
   async function enlace() { const url = `${location.origin}${location.pathname}#/prado/r=${codificar(r)}`; try { if (navigator.share) await navigator.share({ title: "Un ramo para ti", text: `${yo.nombre} te juntó un ramo`, url }); else { await navigator.clipboard.writeText(url); avisar("Enlace copiado"); } } catch { /* cambió de idea */ } }
   async function bajar(x: RamoP, firma: string) { try { const b = await comoImagen(x, firma), a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "ramo-para-ti.jpg"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); } catch { avisar("No se pudo guardar la imagen"); } }
   const ult = ramo.slice(-3);

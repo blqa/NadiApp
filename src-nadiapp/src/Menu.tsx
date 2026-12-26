@@ -20,7 +20,7 @@ export function Menu({ ruta }: { ruta: string }) {
     { id: "hoy", n: "Hoy", i: on => <Hoy on={on} />, subs: [["pregunta", "La pregunta"], ["animos", "Cómo andamos"], ["buzon", "El buzón"]] },
     { id: "nosotros", n: "Nosotros", i: on => <Nosotros on={on} />, subs: [["historia", "Nuestra historia"], ["mapa", "Mapa"], ["cartas", "Cartas"], ["biblioteca", "Biblioteca"], ["razones", "Razones"], ["canciones", "Canciones"], ["suenos", "Sueños"], ["vales", "Vales"], ["numeros", "Números"], ["codigo", "Regalos"]] },
     { id: "jugar", n: "Jugar", i: on => <Jugar on={on} />, subs: [["granjita", "La granjita"], ["hijitos", "Hijitos"], ["ruleta", "Ruleta de planes"], ["esto", "Esto o aquello"], ["match", "Match de pelis"], ["personalidad", "Personalidad"], ["prado", "El prado"]] },
-    { id: "yo", n: "Tu cuarto", i: () => <Quien n={yo.nombre} tam="1.700rem" />, subs: [...(yo.esLuis ? [] : [["luna", "LuNad"] as [string, string]]), ["nadinero", "NaDinero"], ["diario", "Diario"], ["pelis", "Películas"], ["deseos", "Deseos"], ["dormir", "Para dormir"], ["ajustes", "Ajustes"]] },
+    { id: "yo", n: "Tu cuarto", i: () => <Quien n={yo.nombre} tam="1.700rem" />, subs: [...(yo.esLuis ? [] : [["luna", "LuNad"] as [string, string]]), ["nadinero", "NaDinero"], ["diario", "Diario"], ["pelis", "Películas"], ["deseos", "Deseos"], ["dormir", "Para dormir"], ["avisos", "Avisos"], ["ajustes", "Ajustes"]] },
   ];
   const abierto = G.find(g => g.id === n || g.subs.some(s => s[0] === n))?.id ?? "hoy";
   const punto: Record<string, boolean> = { buzon: nuevo.buzon, cartas: nuevo.cartas, pelis: nuevo.pelis };

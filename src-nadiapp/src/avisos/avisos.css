@@ -1,0 +1,20 @@
+/* La pantalla bloqueada de muestra */
+.bloqueada { position: relative; overflow: hidden; height: 15.500rem; border-radius: 40px 40px 14px 40px; background: linear-gradient(#191353, #43309a 78%); color: #fff; display: flex; flex-direction: column; align-items: center; padding: 1.500rem 1rem 1rem; box-shadow: var(--sombra-alta); }
+.bloqueada::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 12% 18%, #fff 0 1.300px, transparent 2px), radial-gradient(circle at 84% 12%, #fff 0 1.100px, transparent 2px), radial-gradient(circle at 24% 40%, #fff9 0 1px, transparent 2px), radial-gradient(circle at 92% 34%, #fff 0 1.200px, transparent 2px), radial-gradient(circle at 68% 8%, #fff9 0 1px, transparent 2px); }
+.b-monte { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 6.500rem; }
+.bloqueada > p { position: relative; text-align: center; line-height: 1; } .bloqueada > p span { font-weight: 600; font-size: .95rem; opacity: .9; } .bloqueada > p b { display: block; font: 600 4.300rem/1.050 var(--rotulo); font-variant-numeric: tabular-nums; }
+.b-caja { position: relative; width: 100%; max-width: 25rem; margin-top: auto; }
+.b-aviso { position: relative; display: flex; align-items: center; gap: .75rem; min-height: 4.500rem; padding: .7rem .85rem; border-radius: 24px; background: #fbfafe; color: #2b2147; box-shadow: 0 12px 26px -14px #0009; } .b-aviso img { width: 2.700rem; height: 2.700rem; border-radius: 13px; flex: none; } .b-aviso span { flex: 1; min-width: 0; line-height: 1.250; } .b-aviso strong { display: block; font-weight: 660; font-size: .97rem; padding-right: 2.400rem; } .b-aviso small { display: block; font-size: .88rem; color: #5f5583; } .b-aviso em { position: absolute; top: .7rem; right: .85rem; font-style: normal; font-size: .76rem; color: #5f5583; }
+.bloqueada.apagada .b-aviso { background: #ffffff14; border: 2px dashed #ffffff66; box-shadow: none; } .bloqueada.apagada > p { opacity: .75; }
+
+.avisos-p .titulo { margin-bottom: 1rem; } .av-pon { display: grid; gap: 1.300rem; margin-top: 1.300rem; } .av-pon > .seccion { margin: 0; } .av-pon > .seccion > h2 { margin-bottom: .8rem; }
+.av-estado { display: grid; gap: .9rem; } .av-estado h2 { display: flex; align-items: center; gap: .6rem; font-size: 1.650rem; } .av-estado h2 svg { width: 1.700rem; color: var(--cempa); flex: none; } .av-dice { font-size: 1.150rem; } .av-botones { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.300rem; } .av-botones .enlace { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.750rem; } .av-botones .enlace svg { width: 1.150rem; }
+.av-otro { display: flex; align-items: center; gap: .9rem; padding: .95rem 1.100rem; border-radius: 24px 24px 24px 9px; background: var(--hoja-2); line-height: 1.350; } .av-otro b { font-weight: 660; }
+.av-horas { margin-top: 1rem; }
+
+/* La invitación en Hoy */
+.av-tarjeta { position: relative; display: flex; align-items: center; gap: 1rem; padding: 1rem 3rem 1rem 1rem; border-radius: 28px 28px 28px 10px; background: var(--cempa-suave); color: #4a3200; } :root[data-tema="noche"] .av-tarjeta { background: #473308; color: #ffe9b8; }
+.av-tarjeta > svg { width: 4.200rem; flex: none; } .av-tarjeta b { display: block; font: 600 1.350rem/1.150 var(--rotulo); margin-bottom: .6rem; } .av-tarjeta > .redondo { position: absolute; top: .3rem; right: .3rem; background: none; box-shadow: none; color: inherit; }
+
+/* En la computadora: la muestra a un lado */
+:root[data-pc="grande"] .av-dos { display: grid; grid-template-columns: minmax(17rem, 22rem) minmax(0, 34rem); gap: 4rem; align-items: start; } :root[data-pc="grande"] .av-ver { position: sticky; top: 2rem; } :root[data-pc="grande"] .bloqueada { height: 27rem; padding-top: 2.600rem; } :root[data-pc="grande"] .b-caja { margin: 2.600rem 0 auto; } :root[data-pc="grande"] .b-monte { height: 9.500rem; } :root[data-pc="grande"] .av-pon { margin-top: 0; gap: 1.900rem; } :root[data-pc="media"] .av-dos { max-width: 40rem; }

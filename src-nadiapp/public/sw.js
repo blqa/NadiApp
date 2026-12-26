@@ -7,6 +7,7 @@
      que se oyen, en su propia caja, para no bajarlos otra vez.
    - contenido/ (lo que se edita a mano): primero la red.
    Todo lo demás (invite.html, Firebase, fotos…) no se toca.
+   Al final: qué hacer cuando llega un aviso (los manda avisos-cloudflare/).
    publicar.mjs llena la versión y la lista de archivos.
    ========================================================= */
 const VERSION = "__VERSION__", ARCHIVOS = ["__ARCHIVOS__"], MP3 = ["__SONIDOS__"];
@@ -59,4 +60,24 @@ self.addEventListener("fetch", e => {
     return n;
   })));
   else if (/^contenido\/[\w.-]+\.js$/.test(p)) e.respondWith(red(r, BASE + p, true));
+});
+
+/* ---------- Los avisos ---------- */
+self.addEventListener("push", e => {
+  let m = {}; try { m = e.data.json(); } catch { /* llegó vacío */ }
+  const n = m.notification ?? {};
+  e.waitUntil(Promise.all([
+    self.registration.showNotification(n.title ?? "Hay algo nuevo en NadiApp", { body: n.body ?? "", lang: "es-MX", icon: BASE + "app/icono-192.png", badge: BASE + "app/insignia.png", tag: n.tag, renotify: !!n.tag, data: { r: n.data?.r ?? "hoy" } }),
+    m.app_badge && self.navigator.setAppBadge ? self.navigator.setAppBadge(m.app_badge).catch(() => {}) : null,
+  ]));
+});
+/** Al tocarlo se abre la app justo en lo que llegó. Si ya estaba abierta, se usa esa */
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  const r = String(e.notification.data?.r ?? "hoy"), u = new URL(BASE + "#/" + r, self.location).href;
+  e.waitUntil((async () => {
+    const l = (await self.clients.matchAll({ type: "window", includeUncontrolled: true })).filter(c => { const p = new URL(c.url).pathname; return p === BASE || p === BASE + "index.html"; }), c = l.find(x => x.visibilityState === "visible") ?? l[0];
+    if (!c) return self.clients.openWindow(u);
+    c.postMessage({ ir: r }); try { await c.focus(); } catch { await self.clients.openWindow(u); }
+  })());
 });

@@ -11,6 +11,7 @@ import { nuevoId } from "@/util/azar";
 import { esNoche } from "@/tema";
 import { aReloj, aSegundos, leerYoutube } from "./youtube";
 import "./canciones.css";
+import { contarle } from "@/avisos/cartero";
 
 interface C { id: string; de?: Nombre; titulo: string; artista?: string; parte?: string; link: string; fecha?: string; creado?: number; desde?: number; hasta?: number }
 export default function Canciones() {
@@ -59,7 +60,7 @@ function Forma({ listo }: { listo: () => void }) {
     if (h != null && h <= (d ?? y.inicio ?? 0)) return setMal("“Termina en” va después de donde empieza.");
     setMal(""); setVa(true); let bien = false;
     await intentar(poner(`${NUESTRO}/canciones/${nuevoId()}`, { de: yo.nombre, titulo: f.titulo.trim(), artista: f.artista.trim(), parte: f.parte.trim().slice(0, 600), link: f.link.trim(), creado: Date.now(), ...(d != null ? { desde: d } : {}), ...(h != null ? { hasta: h } : {}) }).then(() => { bien = true; }));
-    setVa(false); if (bien) { listo(); avisar("Ya está su canción"); }
+    setVa(false); if (bien) { contarle("cancion"); listo(); avisar("Ya está su canción"); }
   }
   return (
     <form onSubmit={guardar} noValidate>

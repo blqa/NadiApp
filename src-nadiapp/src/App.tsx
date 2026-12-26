@@ -14,6 +14,7 @@ import { Cargando } from "./piezas/comunes";
 import { Paseo } from "./jugar/Paseo";
 import { Capsula } from "./dormir/Capsula";
 import { Novedades } from "./piezas/Novedades";
+import { useCartero } from "./avisos/useCartero";
 import Hoy from "./hoy/Hoy";
 
 type Pantalla = ComponentType<{ partes: string[] }>;
@@ -51,6 +52,7 @@ const LUGARES: Record<string, Lugar> = {
   yo: { traer: () => import("./yo/Yo"), paseo: false },
   dormir: { traer: () => import("./dormir/Dormir"), barra: false, paseo: false, cielo: true },
   ajustes: { traer: () => import("./yo/Ajustes") },
+  avisos: { traer: () => import("./avisos/Pantalla") },
   diario: { traer: () => import("./yo/Diario") },
   deseos: { traer: () => import("./yo/Deseos") },
   pelis: { traer: () => import("./yo/Pelis") },
@@ -67,7 +69,7 @@ const TAB: Record<string, string> = {
   hoy: "hoy", pregunta: "hoy", animos: "hoy",
   nosotros: "nosotros", historia: "nosotros", mapa: "nosotros", numeros: "nosotros", suenos: "nosotros", cartas: "nosotros", biblioteca: "nosotros", razones: "nosotros", canciones: "nosotros", vales: "nosotros", codigo: "nosotros", detras: "nosotros", cumple: "nosotros",
   jugar: "jugar", hijitos: "jugar", ruleta: "jugar", esto: "jugar", personalidad: "jugar", granjita: "jugar", prado: "jugar", match: "jugar",
-  yo: "yo", ajustes: "yo", diario: "yo", deseos: "yo", pelis: "yo", luna: "yo", nadinero: "yo", dormir: "yo",
+  yo: "yo", ajustes: "yo", avisos: "yo", diario: "yo", deseos: "yo", pelis: "yo", luna: "yo", nadinero: "yo", dormir: "yo",
 };
 
 /** Si se publicó una versión nueva mientras la app estaba abierta, el código viejo ya no existe: se recarga una vez */
@@ -97,6 +99,9 @@ function Vista({ ruta }: { ruta: string }) {
   );
   return P ? <P key={nombre === "resumen" ? ruta : nombre} partes={partes} /> : <Cargando />;
 }
+
+/** Los avisos del teléfono: solo con la sesión abierta */
+function Cartero() { useCartero(); return null; }
 
 export function App() {
   const { fase } = useSesion(), ruta = useRuta(), n = ruta.split("/")[0], lugar = LUGARES[n] ?? LUGARES.hoy, pc = usePC();
@@ -131,6 +136,7 @@ export function App() {
       {pc !== "grande" && (pc || lugar.barra !== false) && <Barra tab={TAB[n] ?? (pc && n === "buzon" ? "hoy" : "")} />}
       {n !== "dormir" && (pc === "media" ? <Capsula donde="riel" /> : !pc && lugar.barra !== false && <Capsula donde="barra" />)}
       {pc !== "grande" && lugar.paseo !== false && <Paseo />}
+      <Cartero />
       <Novedades />
       <Avisos />
     </MotionConfig>

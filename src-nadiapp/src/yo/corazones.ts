@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { nada, NUESTRO, poner, quitar, useCol } from "@/nube";
 import { useYo } from "@/nube/sesion";
 import type { Peli } from "./tmdb";
+import { contarle } from "@/avisos/cartero";
 
 export interface Guardada { t: string; p: string; y: string; c?: number }
 export interface Voto { id: string; si?: Record<string, Guardada>; no?: Record<string, number | true> }
@@ -20,7 +21,7 @@ export function useCorazones() {
     return [Promise.all([
       poner(`${VOTOS}/${yo.nombre}`, si ? { si: { [m.id]: { ...d, c: Date.now() } } } : { no: { [m.id]: Date.now() } }),
       coinciden && poner(`${COLA}/${m.id}`, { ...d, por: "match", quien: yo.nombre, creado: Date.now() }),
-    ]), coinciden];
+    ]).then(() => { if (coinciden) contarle("match"); }), coinciden];
   };
   /** Como si nunca hubiera votado por ella. Si estaba en "Por ver" solo porque coincidieron, también sale de ahí */
   const olvidar = (id: number) => Promise.all([poner(`${VOTOS}/${yo.nombre}`, { si: { [id]: nada() }, no: { [id]: nada() } }), fila?.find(x => x.id === String(id))?.por === "match" && quitar(`${COLA}/${id}`)]);

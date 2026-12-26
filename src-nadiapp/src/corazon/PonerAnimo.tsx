@@ -5,6 +5,7 @@ import { intentar } from "@/piezas/avisos";
 import { idDia } from "@/util/fechas";
 import { toque } from "@/util/toque";
 import { ANIMOS, Cara } from "./caras";
+import { contarle } from "@/avisos/cartero";
 
 export interface UnAnimo { a: string; t?: string; h: number }
 export type DiaAnimo = Partial<Record<"Nadia" | "Luis", UnAnimo>>;
@@ -13,7 +14,7 @@ export type DiaAnimo = Partial<Record<"Nadia" | "Luis", UnAnimo>>;
 export function ElegirAnimo({ listo }: { listo: () => void }) {
   const yo = useYo(), ruta = `${NUESTRO}/animo/${idDia()}`, previo = useDoc<DiaAnimo>(ruta).valor?.[yo.nombre];
   const [a, setA] = useState(previo?.a ?? ""), [t, setT] = useState(previo?.t ?? ""), [va, setVa] = useState(false);
-  const guardar = async () => { setVa(true); let bien = false; await intentar(poner(ruta, { [yo.nombre]: { a, t: t.trim().slice(0, 120), h: Date.now() } }).then(() => { bien = true; })); setVa(false); if (bien) listo(); };
+  const guardar = async () => { setVa(true); let bien = false; await intentar(poner(ruta, { [yo.nombre]: { a, t: t.trim().slice(0, 120), h: Date.now() } }).then(() => { bien = true; })); setVa(false); if (bien) { if (a !== previo?.a) contarle("animo"); listo(); } };
   return (
     <div className="hacer">
       <div className="caras" role="radiogroup" aria-label="Tu ánimo">

@@ -20,6 +20,7 @@ import { REACCIONES, Reaccion } from "./reacciones";
 import { buzonVisto, marcarBuzon, msDe, useNotas, type Nota } from "./novedades";
 import "./mandar.css";
 import "./buzon.css";
+import { contarle } from "@/avisos/cartero";
 
 type N = Con<Nota & { ramo?: string; florero?: string; papel?: number; color?: number }>;
 type Reac = Partial<Record<"Nadia" | "Luis", string>>;
@@ -53,7 +54,7 @@ export default function Buzon() {
       })}
       <Seguro abierta={!!borrar} cerrar={() => setBorrar(null)} titulo="¿Quitar esta nota?" texto={`También se quita del buzón de ${yo.otro}.`} si="Quitarla" hacer={() => borrar && intentar(quitar(`buzon/${borrar.id}`), "Nota quitada")} />
       <Hoja abierta={!!reaccionar} cerrar={() => setReaccionar(null)} titulo="¿Qué te pareció?">
-        <div className="reacciona">{REACCIONES.map(r => <button key={r.id} type="button" aria-label={r.nombre} onClick={e => { const n = reaccionar!; toque(10); chispasEn(e.currentTarget, { cuantas: 9, fuerza: .7 }); setReaccionar(null); intentar(poner(`${NUESTRO}/reacciones/${n.id}`, { [yo.nombre]: r.id })); }}><Reaccion id={r.id} tam="3.200rem" /><span>{r.nombre}</span></button>)}</div>
+        <div className="reacciona">{REACCIONES.map(r => <button key={r.id} type="button" aria-label={r.nombre} onClick={e => { const n = reaccionar!; toque(10); chispasEn(e.currentTarget, { cuantas: 9, fuerza: .7 }); setReaccionar(null); intentar(poner(`${NUESTRO}/reacciones/${n.id}`, { [yo.nombre]: r.id }).then(() => { if (n.uid !== yo.uid) contarle("reaccion"); })); }}><Reaccion id={r.id} tam="3.200rem" /><span>{r.nombre}</span></button>)}</div>
       </Hoja>
     </main>
   );

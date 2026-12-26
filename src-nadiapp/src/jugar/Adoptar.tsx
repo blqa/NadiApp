@@ -11,6 +11,7 @@ import { toque } from "@/util/toque";
 import { COLORES, ESPECIES } from "./hijito";
 import { anotar } from "./cuidar";
 import { Mascota } from "./Mascota";
+import { contarle } from "@/avisos/cartero";
 
 const TOQUES = 9;
 /** El cascarón, con más grietas mientras más se calienta (n de 0 a 1) */
@@ -29,7 +30,7 @@ export function Adoptar({ primero, listo }: { primero: boolean; listo: (id: stri
   async function adoptar() {
     if (!n.trim()) return avisar("Primero un nombre"); setVa(true); const h = Date.now();
     const id = await intentar(agregar("hijitos", { nombre: n.trim().slice(0, 20), ...v, creadoAt: h, creadoPor: yo.nombre, nacioAt: h, comidaAt: h, comidaPor: yo.nombre, ultimaComida: "🥛", banoAt: h, luz: true, carino: 10 })); setVa(false);
-    if (id) { anotar({ id }, "nace"); avisar(`Bienvenido a la casa, ${n.trim()}`); listo(id); }
+    if (id) { contarle("nace", { nombre: n.trim(), id }); anotar({ id }, "nace"); avisar(`Bienvenido a la casa, ${n.trim()}`); listo(id); }
   }
   return (
     <section className="adoptar">

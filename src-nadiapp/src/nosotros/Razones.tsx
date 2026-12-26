@@ -12,6 +12,7 @@ import { toque } from "@/util/toque";
 import { hoy0 } from "@/util/fechas";
 import { Frasco } from "./objetos";
 import "./razones.css";
+import { contarle } from "@/avisos/cartero";
 
 interface R { de: Nombre; titulo: string; texto: string; creado: number }
 export default function Razones() {
@@ -25,7 +26,7 @@ export default function Razones() {
     if (!l.length) return; let n = i < 0 ? Math.floor(+hoy0() / 864e5) % l.length : Math.floor(Math.random() * l.length); if (n === i && l.length > 1) n = (n + 1) % l.length;
     toque([6, 30, 6]); chispasEn(fr.current, { cuantas: 7, formas: ["corazon"], fuerza: .8 }); setI(n);
   };
-  const guardar = async () => { if (!t.trim() || !x.trim()) return avisar("Faltan el título o la razón"); if (await intentar(agregar(`${NUESTRO}/razones`, { de: yo.nombre, titulo: t.trim(), texto: x.trim(), creado: Date.now() }))) { setForma(false); setT(""); setX(""); setDe(yo.otro); avisar(`Un papelito más en el frasco de ${yo.otro}`); } };
+  const guardar = async () => { if (!t.trim() || !x.trim()) return avisar("Faltan el título o la razón"); if (await intentar(agregar(`${NUESTRO}/razones`, { de: yo.nombre, titulo: t.trim(), texto: x.trim(), creado: Date.now() }))) { contarle("razon"); setForma(false); setT(""); setX(""); setDe(yo.otro); avisar(`Un papelito más en el frasco de ${yo.otro}`); } };
   const busca = q.trim().toLowerCase(), ven = l.map((r, k) => ({ ...r, k })).filter(r => !busca || (r.titulo + " " + r.texto).toLowerCase().includes(busca)), r = l[i];
   return (
     <main className="pagina razones">

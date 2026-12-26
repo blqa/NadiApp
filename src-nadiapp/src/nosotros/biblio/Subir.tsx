@@ -13,6 +13,7 @@ import { toque } from "@/util/toque";
 import { capitulos, guardarTomo, minutos, quitarTomo, traerTexto, type Tomo, type Voz } from "./datos";
 import { ACEPTA, leerArchivo, NoSePudo } from "./leerArchivo";
 import { DibujoCuento, Motivo, MOTIVOS, nombreMotivo, Portada, TINTAS } from "./Portada";
+import { contarle } from "@/avisos/cartero";
 
 type Tipo = Tomo["tipo"];
 const LARGO = 60_000; // más que esto no se edita a mano: el cuadro se pone lento en el teléfono
@@ -51,7 +52,7 @@ function Forma({ tipo, x, voz, cerrar, listo }: { tipo: Tipo; x?: Con<Tomo>; voz
     setVa("Guardando…");
     const id = await intentar(guardarTomo({ tipo, titulo: f.titulo.trim().slice(0, 120), autor: f.autor.trim().slice(0, 80) || yo.nombre, resumen: f.resumen.trim().slice(0, 300), color: f.color, tinta: f.tinta, motivo: f.motivo, mini: f.mini, abre: fecha ? f.abre : "", por: x?.por ?? yo.nombre, creado: x?.creado ?? Date.now() }, toco ? texto!.trim() : null, x, setVa));
     setVa(""); if (!id) return; guardado.current = true; try { localStorage.removeItem(BORRADOR(tipo)); } catch { /* nada */ }
-    if (!x) fiesta(5); avisar(x ? "Guardado" : cuento ? `Listo, ya está con los cuentos de los dos` : "Listo, ya está en el estante de los dos", undefined, "listo"); cerrar(); listo(id);
+    if (!x) { contarle(tipo, fecha && f.abre ? { abre: f.abre } : undefined); fiesta(5); } avisar(x ? "Guardado" : cuento ? `Listo, ya está con los cuentos de los dos` : "Listo, ya está en el estante de los dos", undefined, "listo"); cerrar(); listo(id);
   }
   const entradas = <><input ref={archivo} type="file" accept={ACEPTA} hidden onChange={e => abrir(e.target.files?.[0])} /><input ref={foto} type="file" accept="image/*" hidden onChange={e => ponerFoto(e.target.files?.[0])} /></>;
 
