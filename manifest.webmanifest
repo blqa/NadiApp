@@ -15,6 +15,7 @@
     { "src": "./app/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
+    { "name": "Para dormir", "url": "./#/dormir", "icons": [{ "src": "./app/dormir-512.png", "sizes": "512x512" }] },
     { "name": "El buzón", "url": "./#/buzon", "icons": [{ "src": "./app/icono-192.png", "sizes": "192x192" }] },
     { "name": "La granjita", "url": "./#/granjita", "icons": [{ "src": "./app/icono-192.png", "sizes": "192x192" }] },
     { "name": "¿Qué vemos hoy?", "url": "./#/match", "icons": [{ "src": "./app/icono-192.png", "sizes": "192x192" }] }

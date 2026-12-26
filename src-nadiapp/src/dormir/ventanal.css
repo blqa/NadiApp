@@ -1,0 +1,50 @@
+/* La ventana de noche. Todo se mueve con transform y opacity, y nada se mueve si no suena nada. */
+.ventanal { position: relative; overflow: hidden; background: #0a0822; isolation: isolate; transition: filter 1.200s; }
+.ventanal:not(.suena) { filter: brightness(.74) saturate(.86); }
+.ventanal .lz { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+.ventanal * { animation-play-state: paused; } .ventanal.suena * { animation-play-state: running; }
+.ventanal .hj * { animation-play-state: running; }
+.cosa-d { opacity: 0; visibility: hidden; transition: opacity .9s var(--suave), transform 1s var(--suave), visibility 0s .9s; } .cosa-d * { animation-name: none; }
+
+.con-mar .de-mar, .con-tren .de-tren, .con-rio .de-rio, .con-fogata .de-fogata, .con-grillos .de-grillos, .con-pajaritos .de-pajaritos, .con-nubes .de-nubes, .con-viento .de-viento, .con-ronroneo .de-ronroneo, .con-latido .de-latido, .con-cajita .de-cajita, .con-ventilador .de-ventilador, .con-ruido .de-ruido { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.de-mar { transform: translateY(40px); } .de-nubes { transform: translateY(-70px); } .de-pajaritos { transform: translateX(60px); } .de-ronroneo, .de-latido, .de-cajita, .de-ventilador, .de-ruido { transform: translateY(16px); transition-timing-function: ease, var(--resorte), linear; }
+.con-nubes .de-nubes { opacity: .86; }
+
+.tita-d { animation: tita-d 4.600s ease-in-out infinite; } @keyframes tita-d { 50% { opacity: .15; } }
+.luna-d { transition: transform 1.600s var(--suave); }
+.reflejo { transform: translateX(var(--x-luna)); transition: transform 1.600s var(--suave); }
+.con-mar .reflejo rect { animation: riela 3.400s ease-in-out infinite; } @keyframes riela { 50% { transform: translateX(7px); opacity: .22; } }
+.con-mar .ola { animation: ola-d 7s linear infinite; } .con-mar .ola.b { animation: ola-e 9s linear infinite; } .con-mar .ola.c { animation: ola-f 11s linear infinite; }
+@keyframes ola-d { to { transform: translateX(64px); } } @keyframes ola-e { to { transform: translateX(-88px); } } @keyframes ola-f { to { transform: translateX(120px); } }
+.tren-d { transform: translateX(520px); } .con-tren .tren-d { animation: tren-d 17s linear infinite; } @keyframes tren-d { 0% { transform: translateX(560px); } 82%, 100% { transform: translateX(-460px); } }
+.con-rio .agua { animation: agua-d 1.800s linear infinite; } @keyframes agua-d { to { stroke-dashoffset: -44; } }
+.flama { transform-box: fill-box; transform-origin: 50% 100%; } .con-fogata .flama { animation: flama 1.100s ease-in-out infinite alternate; } .con-fogata .flama.b { animation-duration: .7s; animation-direction: alternate-reverse; } @keyframes flama { 0% { transform: scale(1, .9) skewX(4deg); } 50% { transform: scale(.93, 1.080) skewX(-3deg); } 100% { transform: scale(1.050, 1) skewX(-5deg); } }
+.con-fogata .lumbre, .con-fogata .tibio { animation: lumbre 2.300s ease-in-out infinite; } @keyframes lumbre { 0%, 100% { opacity: .82; } 30% { opacity: 1; } 55% { opacity: .7; } 80% { opacity: .94; } }
+.con-fogata .tibio { opacity: .7; animation-name: tibio; } @keyframes tibio { 0%, 100% { opacity: .62; } 30% { opacity: .85; } 60% { opacity: .5; } }
+.brasa { opacity: 0; } .con-fogata .brasa { animation: brasa 3.500s ease-out infinite; } @keyframes brasa { 12% { opacity: 1; } 100% { transform: translate(var(--x), -78px); opacity: 0; } }
+.lucier { opacity: .15; } .con-grillos .lucier { animation: lucier 9s ease-in-out infinite; } @keyframes lucier { 0%, 100% { transform: none; opacity: 0; } 18% { opacity: 1; } 34% { opacity: .1; transform: translate(14px, -16px); } 52% { opacity: 1; } 70% { transform: translate(-10px, -28px); opacity: .1; } 84% { opacity: .9; } }
+.con-pajaritos .pajaro { animation: pajaro 2.600s ease-in-out infinite; transform-origin: 0 0; } @keyframes pajaro { 0%, 62%, 100% { transform: none; } 70% { transform: translateY(-3px) rotate(-5deg); } 78% { transform: none; } 86% { transform: translateY(-2.500px) rotate(4deg); } }
+.nota-d, .erre, .zeta { opacity: 0; } .con-pajaritos .de-pajaritos .nota-d, .con-cajita .de-cajita .nota-d { animation: nota-d 3.300s ease-out infinite; } @keyframes nota-d { 0% { opacity: 0; } 20% { opacity: .9; } 100% { opacity: 0; translate: -10px -42px; } }
+.nube-d { transform: translateX(0); } .con-nubes .nube-d { animation: nube-d 34s ease-in-out infinite alternate; } @keyframes nube-d { from { transform: translateX(-26px); } to { transform: translateX(26px); } }
+.racha { opacity: 0; stroke-dashoffset: 150; } .con-viento .racha { animation: racha 5.700s ease-in-out infinite; } @keyframes racha { 0% { stroke-dashoffset: 150; opacity: 0; } 14% { opacity: .5; } 46% { stroke-dashoffset: 0; opacity: .5; } 78%, 100% { stroke-dashoffset: -150; opacity: 0; } }
+.hoja-d { transform: translate(-60px, var(--y)); opacity: 0; } .con-viento .hoja-d { animation: hoja-d 7s linear infinite; } @keyframes hoja-d { 0% { transform: translate(-60px, var(--y)); opacity: 1; } 40% { transform: translate(130px, calc(var(--y) - 26px)) rotate(170deg); } 70% { transform: translate(290px, calc(var(--y) + 24px)) rotate(330deg); } 100% { transform: translate(480px, calc(var(--y) - 10px)) rotate(520deg); opacity: 1; } }
+
+/* La lluvia: dos hojas de rayitas que bajan sin fin */
+.gotas { position: absolute; inset: -320px -40px 0; opacity: 0; transition: opacity 1.200s; pointer-events: none; will-change: transform; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='320'%3E%3Cg stroke='%23cfdcff' stroke-width='1.500' stroke-linecap='round'%3E%3Cpath d='M21 14l-5 30M74 52l-5 28M128 8l-6 34M186 40l-5 27M44 118l-5 30M102 140l-6 33M160 110l-5 28M207 158l-5 26M16 214l-5 28M70 232l-6 34M134 206l-5 29M184 246l-6 32M96 284l-4 24M38 290l-4 22M154 180l-4 20'/%3E%3C/g%3E%3C/svg%3E"); }
+.gotas.lejos { background-size: 130px 190px; inset: -190px -40px 0; }
+.suena.con-nubes .gotas { opacity: calc(.24 + var(--agua) * .42); animation: gotas .62s linear infinite; } .suena.con-nubes .gotas.lejos { opacity: calc(.12 + var(--agua) * .3); animation: gotas-l .7s linear infinite; }
+@keyframes gotas { to { transform: translate(-38px, 320px); } } @keyframes gotas-l { to { transform: translate(-22px, 190px); } }
+.vidrio { opacity: 0; transition: opacity 1.500s; } .suena.con-nubes .vidrio { opacity: 1; } .resbala { transform: translateY(-20px); } .con-nubes .resbala { animation: resbala 10.400s ease-in infinite; } @keyframes resbala { 0% { transform: translateY(-20px); } 22% { transform: translateY(70px); } 38% { transform: translateY(96px); } 70% { transform: translateY(260px); } 100% { transform: translateY(420px); } }
+.rayo-d { opacity: 0; animation: rayo-d .75s linear !important; } @keyframes rayo-d { 0% { opacity: .9; } 14% { opacity: .15; } 24% { opacity: .8; } 100% { opacity: 0; } }
+.destello { position: absolute; inset: 0; opacity: 0; background: radial-gradient(90% 90% at 50% 0, #cdbcff, #8f7be0 60%, transparent); pointer-events: none; } .ventanal .destello { animation: destello .9s linear; } @keyframes destello { 0% { opacity: .4; } 14% { opacity: .08; } 24% { opacity: .34; } 100% { opacity: 0; } }
+
+/* Las cortinas y lo de la repisa */
+.cortina-d { position: absolute; left: 0; bottom: 0; height: 100%; width: calc(100% * 70 / 390); min-width: 3.600rem; max-width: 9rem; transform-origin: 0 0; animation: vuela 4.200s ease-in-out infinite alternate; } .cortina-d.der { left: auto; right: 0; transform-origin: 100% 0; animation-name: vuela-d; animation-delay: -1.300s; }
+@keyframes vuela { to { transform: skewX(calc(var(--aire) * -8deg)) scaleX(calc(1 + var(--aire) * .12)); } } @keyframes vuela-d { to { transform: skewX(calc(var(--aire) * -5deg)) scaleX(calc(1 + var(--aire) * .16)); } }
+.gato { transform-origin: 290px 367px; } .con-ronroneo .gato { animation: respira-g 3.214s ease-in-out infinite; } @keyframes respira-g { 46% { transform: scale(1.018, 1.050); } }
+.cola { transform-origin: 328px 356px; } .con-ronroneo .cola { animation: cola 6.400s ease-in-out infinite; } @keyframes cola { 0%, 70%, 100% { transform: none; } 80% { transform: rotate(-3deg) translateY(-1.500px); } 90% { transform: rotate(1.500deg); } }
+.erre, .zeta { font: 700 15px var(--rotulo); fill: #f4b06c; } .zeta { fill: #c9baff; font-size: 14px; } .con-ronroneo .erre, .suena .zeta { animation: sube-l 3.200s ease-out infinite; } @keyframes sube-l { 0% { opacity: 0; transform: none; } 25% { opacity: .95; } 100% { opacity: 0; transform: translate(12px, -34px) rotate(14deg); } }
+.corazon-d { transform-origin: 216px 344px; } .con-latido .corazon-d { animation: late-d 1.071s ease-in-out infinite; } @keyframes late-d { 0%, 100% { transform: none; } 12% { transform: scale(1.100); } 26% { transform: scale(1); } 40% { transform: scale(1.060); } 56% { transform: none; } }
+.baila { transform-origin: 163px 332px; } .con-cajita .baila { animation: baila 3.333s linear infinite; } @keyframes baila { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(-1); } } .manija { transform-origin: 185px 356px; } .con-cajita .manija { animation: manija 1.667s linear infinite; } @keyframes manija { 50% { transform: scaleY(-1); } }
+.aspas { transform-origin: 356px 316px; } .con-ventilador .aspas { animation: gira .55s linear infinite; }
+.onda-r { transform-origin: 36px 343px; opacity: 0; } .con-ruido .onda-r { animation: onda-r 3s ease-out infinite; } .con-ruido .onda-r.b { animation-delay: -1.500s; } @keyframes onda-r { 0% { opacity: .7; } 100% { opacity: 0; transform: scale(1.750); } }

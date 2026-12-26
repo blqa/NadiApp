@@ -22,3 +22,10 @@
 :root[data-pc] .cuidado .su-cara { width: 11.500rem; height: 11.900rem; }
 :root[data-pc] .paseo { left: 0; transition: opacity .3s; } :root[data-pc] .paseo button:hover .giro { filter: brightness(1.060); }
 :root[data-pc="media"] .paseo { bottom: .5rem; }
+
+/* La resbaladilla sale de atrás del corazón y luego se guarda */
+.resbaladilla { position: fixed; z-index: 39; left: 50%; bottom: calc(var(--barra) + var(--seguro-abajo) - 1px); width: 9.750rem; margin-left: -1.500rem; pointer-events: none; transform-origin: 1.500rem 100%; transform: scaleX(var(--d, 1)) translateY(1.600rem) scale(.12); opacity: 0; transition: transform .22s ease-in, opacity .05s .19s; } .resbaladilla svg { display: block; width: 100%; overflow: visible; }
+.resbaladilla[data-sale] { transform: scaleX(var(--d, 1)); opacity: 1; transition: transform .42s cubic-bezier(.2, .9, .25, 1.250), opacity .05s; } .resbaladilla .bandera { transform-origin: -15px -66px; animation: bandera 1.100s ease-in-out infinite alternate; } @keyframes bandera { from { transform: skewY(-5deg); } to { transform: skewY(7deg) scaleX(.9); } }
+:root[data-escribiendo] .resbaladilla { opacity: 0; }
+.paseo button { transform-origin: 50% 94%; } .paseo:is([data-va="nace"], [data-va="brinca"], [data-va="baja"], [data-va="frena"]) .hj-cuerpo-todo { animation: none !important; } .paseo[data-va="baja"] .hj-brazo-i { transform-origin: 12px 45px; transform: rotate(58deg) translateY(-3px); } .paseo[data-va="baja"] .hj .hj-brazo-d { transform-origin: 52px 45px; animation: none; transform: rotate(-58deg) translateY(-3px); }
+.polvo { position: absolute; left: 50%; bottom: .1rem; width: .55rem; height: .55rem; border-radius: 50%; background: var(--tinta-3); pointer-events: none; }

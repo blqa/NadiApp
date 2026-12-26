@@ -7,6 +7,7 @@ import { chispas } from "@/piezas/chispas";
 import { Cargando } from "@/piezas/comunes";
 import { cuando } from "@/util/fechas";
 import { toque } from "@/util/toque";
+import { suena } from "@/util/suena";
 import { useTeclas } from "@/util/pc";
 import { conectar, idCasilla, type Granja, type Herramienta, type Resultado } from "./nube";
 import { CULTIVOS, NOMBRE, otro, type CultivoId, type DecorId, type Jugador } from "./datos";
@@ -33,7 +34,7 @@ export default function Granjita() {
   }, [g]);
 
   const hacer = useCallback(async (p: Promise<Resultado>, callado = false) => {
-    try { const r = await p; if (r.msg && !(callado && !r.dorada && !r.amor)) avisar(r.msg); return r; }
+    try { const r = await p; if (r.msg && !(callado && !r.dorada && !r.amor)) avisar(r.msg, undefined, !r.ok ? "aviso" : /moneditas$|^\+\d+ semillas? de|comprada$|creció/.test(r.msg) ? "monedas" : null); return r; }
     catch (e) { console.error(e); if (!callado) avisar(navigator.onLine ? "No se pudo. Intenta otra vez" : "La granjita necesita internet"); return null; }
   }, []);
 
@@ -51,7 +52,7 @@ export default function Granjita() {
     setOcupadas(s => { const n = new Set(s); n.delete(id); return n; });
     if (!r?.ok) return;
     g.presencia({ fila: f, col: c, accion: { arar: "aró la tierra", sembrar: `sembró ${CULTIVOS[semilla].nombre.toLowerCase()}`, regar: "regó", cosechar: "cosechó", decorar: "decoró", mano: "" }[h] });
-    toque(r.dorada ? [20, 40, 20] : 8);
+    toque(r.dorada ? [20, 40, 20] : 8); suena(({ arar: "tierra", sembrar: "semilla", regar: "agua", cosechar: "cosecha", decorar: "pof", mano: "toca" } as const)[h]);
     if (caja && (h === "cosechar" || r.amor)) chispas(caja.left + caja.width / 2, caja.top + caja.height / 2, { cuantas: r.dorada ? 26 : 9, formas: r.amor && h === "regar" ? ["corazon"] : ["petalo", "estrella"], colores: r.dorada ? ["#ffcf4a", "#ffe7a8", "#f2b632"] : undefined, arriba: false, fuerza: r.dorada ? .9 : .55 });
   }, [g, herr, semilla, decor, ocupadas, hacer]);
 

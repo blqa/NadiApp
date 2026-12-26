@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { abrirCapa, cerrarCapa, quitarCapa } from "@/ruta";
 import { trabar, usePC } from "@/util/pc";
+import { suena } from "@/util/suena";
 
 /** Hoja que sube desde abajo. Se cierra jalándola, tocando afuera o con "atrás".
     En la computadora es una ventana al centro. */
@@ -19,13 +20,14 @@ export function Hoja({ abierta, cerrar, titulo, children, pie, clase = "" }: {
 
   useEffect(() => {
     if (!abierta) return;
+    suena("abre");
     const antes = document.activeElement as HTMLElement | null;
     const c = abrirCapa(() => cer.current());
     const suelta = trabar();
     const t = setTimeout(() => { if (!ref.current?.contains(document.activeElement)) ref.current?.focus({ preventScroll: true }); }, 60);
     const tecla = (e: KeyboardEvent) => { if (e.key === "Escape") cerrarCapa(); };
     addEventListener("keydown", tecla);
-    return () => { clearTimeout(t); removeEventListener("keydown", tecla); suelta(); quitarCapa(c); antes?.focus?.({ preventScroll: true }); };
+    return () => { suena("cierra"); clearTimeout(t); removeEventListener("keydown", tecla); suelta(); quitarCapa(c); antes?.focus?.({ preventScroll: true }); };
   }, [abierta]);
 
   return createPortal(

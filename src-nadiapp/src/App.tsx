@@ -4,7 +4,7 @@ import { cieloDe } from "./cielo/astro";
 import { alPreparar, useRuta } from "./ruta";
 import { useSesion } from "./nube/sesion";
 import { olvidarTodo } from "./nube";
-import { ponerCieloTema } from "./tema";
+import { aOscuras, barraDeColor, ponerCieloTema } from "./tema";
 import { Barra } from "./Barra";
 import { Menu } from "./Menu";
 import { usePC } from "./util/pc";
@@ -12,6 +12,8 @@ import { Puerta } from "./Puerta";
 import { Avisos } from "./piezas/avisos";
 import { Cargando } from "./piezas/comunes";
 import { Paseo } from "./jugar/Paseo";
+import { Capsula } from "./dormir/Capsula";
+import { Novedades } from "./piezas/Novedades";
 import Hoy from "./hoy/Hoy";
 
 type Pantalla = ComponentType<{ partes: string[] }>;
@@ -46,6 +48,7 @@ const LUGARES: Record<string, Lugar> = {
   cumple: { traer: () => import("./nosotros/Cumple"), cielo: true },
   granjita: { traer: () => import("./jugar/granjita/Granjita"), barra: false, paseo: false, cielo: true },
   yo: { traer: () => import("./yo/Yo"), paseo: false },
+  dormir: { traer: () => import("./dormir/Dormir"), barra: false, paseo: false, cielo: true },
   ajustes: { traer: () => import("./yo/Ajustes") },
   diario: { traer: () => import("./yo/Diario") },
   deseos: { traer: () => import("./yo/Deseos") },
@@ -63,7 +66,7 @@ const TAB: Record<string, string> = {
   hoy: "hoy", pregunta: "hoy", animos: "hoy",
   nosotros: "nosotros", historia: "nosotros", mapa: "nosotros", numeros: "nosotros", suenos: "nosotros", cartas: "nosotros", biblioteca: "nosotros", razones: "nosotros", canciones: "nosotros", vales: "nosotros", codigo: "nosotros", cumple: "nosotros",
   jugar: "jugar", hijitos: "jugar", ruleta: "jugar", esto: "jugar", personalidad: "jugar", granjita: "jugar", prado: "jugar", match: "jugar",
-  yo: "yo", ajustes: "yo", diario: "yo", deseos: "yo", pelis: "yo", luna: "yo", nadinero: "yo",
+  yo: "yo", ajustes: "yo", diario: "yo", deseos: "yo", pelis: "yo", luna: "yo", nadinero: "yo", dormir: "yo",
 };
 
 /** Si se publicó una versión nueva mientras la app estaba abierta, el código viejo ya no existe: se recarga una vez */
@@ -98,7 +101,8 @@ export function App() {
   const { fase } = useSesion(), ruta = useRuta(), n = ruta.split("/")[0], lugar = LUGARES[n] ?? LUGARES.hoy, pc = usePC();
 
   useEffect(() => {
-    const ver = () => { const c = cieloDe(new Date()); ponerCieloTema(c.noche, c.p.c1); };
+    const ver = () => { const c = cieloDe(new Date()); ponerCieloTema(c.noche, c.p.c1); if (n === "dormir") barraDeColor("#0a0822"); };
+    aOscuras(n === "dormir");
     if (n !== "hoy") ver();
     const t = setInterval(() => { if (n !== "hoy") ver(); }, 60e3);
     return () => clearInterval(t);
@@ -124,7 +128,9 @@ export function App() {
       {pc === "grande" && <Menu ruta={ruta} />}
       <Red key={n}><Vista ruta={ruta} /></Red>
       {pc !== "grande" && (pc || lugar.barra !== false) && <Barra tab={TAB[n] ?? (pc && n === "buzon" ? "hoy" : "")} />}
+      {n !== "dormir" && (pc === "media" ? <Capsula donde="riel" /> : !pc && lugar.barra !== false && <Capsula donde="barra" />)}
       {pc !== "grande" && lugar.paseo !== false && <Paseo />}
+      <Novedades />
       <Avisos />
     </MotionConfig>
   );

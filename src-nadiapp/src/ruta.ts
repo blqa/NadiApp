@@ -55,6 +55,7 @@ interface Capa { cerrar: () => void }
 const capas: Capa[] = [];
 let despues: (() => void) | null = null;
 let saliendo = false; // ya va un "atrás" en camino
+let destino = ""; // la pantalla a la que se está regresando, mientras se pinta
 export function abrirCapa(cerrar: () => void): Capa {
   const c = { cerrar };
   capas.push(c);
@@ -96,15 +97,15 @@ addEventListener("popstate", async e => {
   while (capas.length > queda) capas.pop()!.cerrar();
   const nueva = leer(), i = st.i ?? 0;
   if (nueva !== actual || i !== indice) {
-    const paso: Paso = i < indice ? "atras" : "adelante";
+    const paso: Paso = i < indice ? "atras" : "adelante"; destino = nueva;
     scrolls.set(indice, scrollY); indice = i;
     await lista(nueva);
     const propio = (e as any).hasUAVisualTransition || Date.now() - orilla < 1400;
-    pintar(propio ? "nada" : paso, () => { actual = nueva; }, scrolls.get(i) ?? 0);
+    pintar(propio ? "nada" : paso, () => { actual = nueva; destino = ""; }, scrolls.get(i) ?? 0);
   }
   if (despues) {
     if (capas.length) { saliendo = true; history.go(-capas.length); }
     else { const f = despues; despues = null; f(); }
   }
 });
-addEventListener("hashchange", () => { const n = leer(); if (n !== actual && !capas.length) pintar("nada", () => { actual = n; }); });
+addEventListener("hashchange", () => { const n = leer(); if (n !== actual && n !== destino && !capas.length) pintar("nada", () => { actual = n; }); });

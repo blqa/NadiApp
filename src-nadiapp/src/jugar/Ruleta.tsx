@@ -8,6 +8,7 @@ import { avisar, intentar } from "@/piezas/avisos";
 import { fiesta } from "@/piezas/chispas";
 import { nuevoId } from "@/util/azar";
 import { sinMovimiento, toque } from "@/util/toque";
+import { suena } from "@/util/suena";
 import { usePC } from "@/util/pc";
 import "./ruleta.css";
 
@@ -23,7 +24,7 @@ const cuna = (i: number, n: number, r: number) => { const a = (i / n) * 2 * Math
 export default function Ruleta() {
   const ruta = `${NUESTRO}/planes/ruleta`, d = useDoc<{ listas?: L[] }>(ruta).valor, ls = d?.listas?.length ? d.listas : BASE, [cual, setCual] = useState("hacer"), l = ls.find(x => x.id === cual) ?? ls[0];
   const giro = useMotionValue(0), [rueda, setRueda] = useState(false), [sale, setSale] = useState<string | null>(null), [edita, setEdita] = useState(false), aguja = useRef<HTMLElement>(null), ultimo = useRef(0), n = l.ops.length, pc = usePC() === "grande";
-  useMotionValueEvent(giro, "change", v => { const k = Math.floor(v / (360 / n)); if (k !== ultimo.current) { ultimo.current = k; if (rueda) { toque(4); aguja.current?.animate([{ transform: "translateX(-50%) rotate(-16deg)" }, { transform: "translateX(-50%)" }], { duration: 110 }); } } });
+  useMotionValueEvent(giro, "change", v => { const k = Math.floor(v / (360 / n)); if (k !== ultimo.current) { ultimo.current = k; if (rueda) { toque(4); suena("tic"); aguja.current?.animate([{ transform: "translateX(-50%) rotate(-16deg)" }, { transform: "translateX(-50%)" }], { duration: 110 }); } } });
   function girar(fuerza = 1) {
     if (rueda || n < 2) return; setSale(null); setRueda(true); const g = Math.floor(Math.random() * n), paso = 360 / n, meta = giro.get() - (giro.get() % 360) + 360 * Math.round(4 + fuerza * 2) + (360 - (g + .16 + Math.random() * .68) * paso);
     animate(giro, meta, { duration: sinMovimiento() ? .1 : 4.4, ease: [.12, .72, .12, 1] }).then(() => { setRueda(false); setSale(l.ops[g]); fiesta(4); toque([14, 50, 24]); });

@@ -6,6 +6,7 @@ import { Cabeza, Cargando, Quien } from "@/piezas/comunes";
 import { intentar } from "@/piezas/avisos";
 import { chispas } from "@/piezas/chispas";
 import { toque } from "@/util/toque";
+import { suena } from "@/util/suena";
 import { usePC, useTeclas } from "@/util/pc";
 import "./esto.css";
 
@@ -29,7 +30,7 @@ export default function EstoAquello() {
   useTeclas(k => { const v = k === "ArrowLeft" ? 0 : k === "ArrowRight" ? 1 : -1, b = v < 0 || lista || !p ? null : document.querySelectorAll<HTMLElement>(".partida:last-of-type .lado")[v]; if (!b) return; const r = b.getBoundingClientRect(); elegir(v, { clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }); });
   if (d === undefined) return <main className="pagina"><Cabeza casa="jugar" /><Cargando /></main>;
   function elegir(v: number, e: { clientX: number; clientY: number }) {
-    if (ver != null) return; setVer(i); const c = s[i] === v; toque(c ? [10, 40, 16] : 8);
+    if (ver != null) return; setVer(i); const c = s[i] === v; toque(c ? [10, 40, 16] : 8); suena(c ? "listo" : "elige");
     if (c) chispas(e.clientX, e.clientY, { cuantas: 24, arriba: false }); intentar(poner(ruta, { [yo.nombre]: { [i]: v } }));
     setTimeout(() => setVer(null), s[i] == null ? 700 : 1700);
   }

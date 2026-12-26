@@ -15,11 +15,11 @@ for (const f of ["index.html", "manifest.webmanifest"]) cpSync(join(dist, f), jo
 
 /* 2. Lo que se guarda en el teléfono para abrir sin internet */
 const sirve = f => !/latin-ext|vietnamese|cyrillic|greek/.test(f);
-const archivos = readdirSync(join(raiz, "app")).filter(sirve).sort().map(f => `./app/${f}`);
+const todos = readdirSync(join(raiz, "app")).filter(sirve).sort().map(f => `./app/${f}`), sonidos = todos.filter(f => f.endsWith(".mp3")), archivos = todos.filter(f => !f.endsWith(".mp3")); // los sonidos pesan: se bajan solo si se usan
 const contenido = readdirSync(join(raiz, "contenido")).filter(f => f.endsWith(".js")).map(f => `./contenido/${f}`);
 const huella = createHash("sha256"); for (const f of ["./index.html", ...archivos]) huella.update(readFileSync(join(raiz, f)));
 const version = huella.digest("hex").slice(0, 10);
-writeFileSync(join(raiz, "sw.js"), readFileSync(join(dist, "sw.js"), "utf8").replace("__VERSION__", version).replace('["__ARCHIVOS__"]', JSON.stringify([...archivos, ...contenido, "./manifest.webmanifest"])));
+writeFileSync(join(raiz, "sw.js"), readFileSync(join(dist, "sw.js"), "utf8").replace("__VERSION__", version).replace('["__ARCHIVOS__"]', JSON.stringify([...archivos, ...contenido, "./manifest.webmanifest"])).replace('["__SONIDOS__"]', JSON.stringify(sonidos)));
 
 /* 3. Las direcciones de antes siguen funcionando: mandan a su pantalla nueva */
 const VIEJAS = {
@@ -47,4 +47,4 @@ for (const [archivo, ruta] of Object.entries(VIEJAS)) {
 `);
 }
 const peso = archivos.reduce((n, f) => n + statSync(join(raiz, f)).size, 0);
-console.log(`✓ Publicada la versión ${version}: ${archivos.length} archivos, ${(peso / 1048576).toFixed(1)} MB`);
+console.log(`✓ Publicada la versión ${version}: ${archivos.length} archivos, ${(peso / 1048576).toFixed(1)} MB, y ${sonidos.length} sonidos aparte`);

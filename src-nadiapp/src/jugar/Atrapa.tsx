@@ -9,6 +9,7 @@ import { trabar, usePC } from "@/util/pc";
 import { fiesta } from "@/piezas/chispas";
 import { intentar } from "@/piezas/avisos";
 import { toque } from "@/util/toque";
+import { suena } from "@/util/suena";
 import { Comida, Mascota, type Modo } from "./Mascota";
 import type { Hijo } from "./cuidar";
 import "./atrapa.css";
@@ -30,7 +31,7 @@ export function Atrapa({ h, cerrar }: { h: Hijo; cerrar: () => void }) {
   useEffect(() => {
     if (fase !== "juego") return; const z = s.current, W = caja.current!.clientWidth, H = caja.current!.clientHeight; Object.assign(z, { x: W / 2, meta: W / 2, cs: [], pts: 0, vid: 3, t: 0, sig: 300 }); setPuntos(0); setVidas(3); setSeg(40); setCosas([]);
     let id = 0, antes = performance.now(), cara = 0; const pon = (m: Modo, ms: number) => { setModo(m); clearTimeout(cara); cara = window.setTimeout(() => setModo("quieto"), ms); };
-    const fin = () => { cancelAnimationFrame(id); setFase("fin"); setModo("feliz"); toque([20, 60, 30]); };
+    const fin = () => { cancelAnimationFrame(id); setFase("fin"); setModo("feliz"); toque([20, 60, 30]); suena("listo"); };
     const f = (t: number) => {
       const d = Math.min(40, t - antes); antes = t; z.t += d; z.sig -= d; if (flecha.current) z.meta = Math.max(30, Math.min(W - 30, z.meta + flecha.current * d * .62)); z.x += (z.meta - z.x) * Math.min(1, d * .018);
       pet.current!.style.transform = `translateX(${z.x - 44}px)`;
@@ -39,7 +40,7 @@ export function Atrapa({ h, cerrar }: { h: Hijo; cerrar: () => void }) {
       let cambio = false; const suelo = H - 128;
       for (const c of z.cs) {
         c.y += c.v * d; c.g += d * .09; if (c.e) c.e.style.transform = `translate(${c.x - 23}px, ${c.y - 23}px) rotate(${c.g}deg)`;
-        if (c.y > suelo - 12 && c.y < suelo + 56 && Math.abs(c.x - z.x) < 45) { c.y = 9999; cambio = true; if (c.q === "chile") { z.vid--; setVidas(z.vid); pon("come", 500); toque([30, 30, 30]); caja.current!.animate([{ transform: "translateX(-7px)" }, { transform: "translateX(7px)" }, { transform: "none" }], { duration: 190 }); } else { z.pts += c.q === "estrella" ? 5 : 1; setPuntos(z.pts); pon("feliz", 380); toque(c.q === "estrella" ? 20 : 7); } } else if (c.y > H + 60) cambio = true;
+        if (c.y > suelo - 12 && c.y < suelo + 56 && Math.abs(c.x - z.x) < 45) { c.y = 9999; cambio = true; if (c.q === "chile") { z.vid--; setVidas(z.vid); pon("come", 500); toque([30, 30, 30]); suena("chile"); caja.current!.animate([{ transform: "translateX(-7px)" }, { transform: "translateX(7px)" }, { transform: "none" }], { duration: 190 }); } else { z.pts += c.q === "estrella" ? 5 : 1; setPuntos(z.pts); pon("feliz", 380); toque(c.q === "estrella" ? 20 : 7); suena(c.q === "estrella" ? "listo" : "atrapa", z.pts); } } else if (c.y > H + 60) cambio = true;
       }
       if (cambio) { z.cs = z.cs.filter(c => c.y < H + 60); setCosas([...z.cs]); }
       const q = Math.max(0, 40 - Math.floor(z.t / 1000)); setSeg(q); if (z.vid <= 0 || z.t >= 40000) return fin(); id = requestAnimationFrame(f);

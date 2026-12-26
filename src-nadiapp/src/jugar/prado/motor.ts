@@ -2,6 +2,7 @@
    la lluvia, la nieve, las luciérnagas o los pétalos encima. */
 import { cabeza, FLORES, hoja } from "@/corazon/flores";
 import { sinMovimiento, toque } from "@/util/toque";
+import { suena } from "@/util/suena";
 import { alguno } from "@/util/azar";
 
 const azar = (a: number, b: number) => a + Math.random() * (b - a), entero = (a: number, b: number) => Math.floor(azar(a, b + 1));
@@ -45,7 +46,7 @@ export function montarPrado(prado: HTMLElement, o: { destino: () => Element | nu
   /* ---------- Juntar ---------- */
   function cortar(el: HTMLElement | null) {
     if (!el || el.classList.contains("cortada") || !o.cabe()) return;
-    el.classList.add("cortada"); const t = +el.dataset.t!, c = +el.dataset.c!, y = +el.dataset.y!, a = el.querySelector(".cabeza")!.getBoundingClientRect(), b = o.destino()?.getBoundingClientRect(); o.juntar(t, c); toque(8);
+    el.classList.add("cortada"); const t = +el.dataset.t!, c = +el.dataset.c!, y = +el.dataset.y!, a = el.querySelector(".cabeza")!.getBoundingClientRect(), b = o.destino()?.getBoundingClientRect(); o.juntar(t, c); toque(8); suena("flor", t);
     if (b && !sinMovimiento()) {
       const v = document.createElement("div"), k = Math.max(a.width, a.height, 30), dx = b.left + b.width / 2 - a.left - a.width / 2, dy = b.top + b.height / 2 - a.top - a.height / 2;
       v.className = "flor-vuela"; v.style.cssText = `left:${a.left + a.width / 2 - k / 2}px;top:${a.top + a.height / 2 - k / 2}px;width:${k}px;height:${k}px`; v.innerHTML = `<svg viewBox="-30 -30 60 60">${cabeza(t, c)}</svg>`; prado.append(v);

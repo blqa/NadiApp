@@ -5,3 +5,6 @@
 /* ---------- En la computadora ---------- */
 :root[data-pc="grande"] .partes-a { columns: 2; column-gap: 4.500rem; } :root[data-pc="grande"] .partes-a > .seccion { margin: 0; padding: 1.300rem 0 1.700rem; break-inside: avoid; }
 :root[data-pc] .modos button:hover svg { transform: translateY(-3px); } :root[data-pc] .modos svg { transition: box-shadow .2s, transform .25s var(--resorte); }
+
+/* A qué suena */
+.timbres { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin: 1rem 0 .9rem; } .timbres button { display: grid; justify-items: center; gap: .4rem; padding: .7rem .2rem .6rem; border-radius: 20px; font-size: .84rem; font-weight: 600; transition: background-color .2s, transform .2s var(--resorte), box-shadow .2s; } .timbres button:active { transform: scale(.94); } .timbres svg { width: 2.900rem; height: 2.900rem; transition: transform .3s var(--resorte); } .timbres [aria-checked="true"] { background: var(--hoja); box-shadow: inset 0 0 0 2px var(--yo); } .timbres [aria-checked="true"] svg { transform: scale(1.080) rotate(-5deg); }

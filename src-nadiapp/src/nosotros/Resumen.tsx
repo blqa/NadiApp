@@ -18,6 +18,7 @@ import { barraDeColor } from "@/tema";
 import { hoy0, masDias, miles, numeroDeDia } from "@/util/fechas";
 import { semilla } from "@/util/azar";
 import { usePC } from "@/util/pc";
+import { suena } from "@/util/suena";
 import "./resumen.css";
 
 interface Hoja { fondo: string; tinta?: string; dice: ReactNode; n?: number; u?: string; abajo?: ReactNode; adorno?: ReactNode }
@@ -73,7 +74,7 @@ export default function Resumen({ partes }: { partes: string[] }) {
   const a = Number(partes[0]) || new Date().getFullYear(), v = use2025(), o = useAno(a), hs = a === 2025 ? v : o, fijas = useRef<Hoja[] | null>(null);
   if (hs && (!fijas.current || fijas.current.length === 0)) fijas.current = hs; // que no cambien mientras las ves
   const l = fijas.current, [i, setI] = useState(0), [pausa, setPausa] = useState(false), t0 = useRef(0), DURA = 5200, h = l?.[i], pc = usePC();
-  const paso = (d: number) => { if (!l) return; const n = i + d; if (n < 0) return; if (n >= l.length) return atras("nosotros"); setI(n); if (n === l.length - 1) setTimeout(() => fiesta(7), 500); };
+  const paso = (d: number) => { if (!l) return; const n = i + d; if (n < 0) return; if (n >= l.length) return atras("nosotros"); suena("pagina"); setI(n); if (n === l.length - 1) setTimeout(() => fiesta(7), 500); };
   const pasoR = useRef(paso); pasoR.current = paso;
   useEffect(() => { if (!l || pausa) return; const t = setTimeout(() => { if (i < l.length - 1) pasoR.current(1); }, i === 0 ? 3600 : DURA); return () => clearTimeout(t); }, [i, !!l, pausa]); // eslint-disable-line
   useEffect(() => { if (h) barraDeColor(h.fondo); }, [h]);

@@ -16,6 +16,7 @@ import { Cuidar } from "@/jugar/Cuidar";
 import { deId, diasJuntos, difDias, fechaLarga, hoy0, idDia, miles, proximoAniversario, proximoMesiversario, saludo, son2222 } from "@/util/fechas";
 import { semilla } from "@/util/azar";
 import { useMedia, usePC } from "@/util/pc";
+import { YaDormir } from "@/dormir/YaDormir";
 import { doradasDe, linea, type Punto, type Recuerdo } from "./doradas";
 import { preguntaDe, useRespuestas } from "./pregunta";
 import "./hoy.css";
@@ -26,9 +27,9 @@ const Patio = lazy(() => import("./Patio"));
 
 /* En qué orden va cada cosa: en el teléfono una debajo de otra, en la computadora por columnas */
 const COLUMNAS: Record<string, string[][]> = {
-  enorme: [["pregunta", "razon"], ["recuerdo"], ["viene"], ["animos", "minis", "patio"]],
-  grande: [["pregunta", "viene"], ["recuerdo", "razon"], ["animos", "minis", "patio"]],
-  media: [["pregunta", "recuerdo", "razon"], ["animos", "minis", "patio", "viene"]],
+  enorme: [["pregunta", "razon"], ["recuerdo"], ["viene"], ["dormir", "animos", "minis", "patio"]],
+  grande: [["pregunta", "viene"], ["recuerdo", "razon"], ["dormir", "animos", "minis", "patio"]],
+  media: [["pregunta", "recuerdo", "razon"], ["dormir", "animos", "minis", "patio", "viene"]],
 };
 
 /** La frase debajo del saludo: lo más importante de este momento */
@@ -55,6 +56,7 @@ export default function Hoy() {
   const [cuidar, setCuidar] = useState(false), pc = usePC(), enorme = useMedia("(min-width: 150rem)") && pc === "grande", justa = !useMedia("(min-width: 78rem)") && pc !== "", columnas = COLUMNAS[enorme ? "enorme" : justa ? "media" : pc];
   const P: Record<string, ReactNode> = {
     animos: <Animos key="animos" />,
+    dormir: <YaDormir key="dormir" />,
     minis: !yo.esLuis && <Suspense key="minis" fallback={<div className="minis" />}><div className="minis"><MiLuna /><MiDinero /></div></Suspense>,
     pregunta: <PreguntaDeHoy key="pregunta" />,
     recuerdo: <RecuerdoDeHoy key="recuerdo" puntos={puntos} />,
@@ -69,7 +71,7 @@ export default function Hoy() {
         <p>{fr.f} {fr.cielo}</p>
       </Mirador>
       <div className="hoy-abajo">
-        {columnas ? columnas.map((c, i) => <div key={i} className="col">{c.map(k => P[k])}</div>) : ["animos", "minis", "pregunta", "recuerdo", "patio", "viene", "razon"].map(k => P[k])}
+        {columnas ? columnas.map((c, i) => <div key={i} className="col">{c.map(k => P[k])}</div>) : ["animos", "dormir", "minis", "pregunta", "recuerdo", "patio", "viene", "razon"].map(k => P[k])}
       </div>
       <Cuidar h={h ?? null} abierta={cuidar} cerrar={() => setCuidar(false)} />
     </main>

@@ -45,14 +45,14 @@ export function useEnVivo() {
   useEffect(() => {
     if (!fila) return;
     const n = enFila.current && fila.find(m => !enFila.current!.has(m.id) && m.por === "match" && m.quien === yo.otro && m.creado > Date.now() - 60e3);
-    if (n) avisar(`A ${yo.otro} también le late ${n.t}`, { texto: "Ver", hacer: () => ir("pelis") });
+    if (n) avisar(`A ${yo.otro} también le late ${n.t}`, { texto: "Ver", hacer: () => ir("pelis") }, "llega");
     enFila.current = new Set(fila.map(m => m.id));
   }, [fila, yo.otro]);
   useEffect(() => {
     const o = pienso?.find(p => p.id !== yo.uid); if (!pienso) return;
     const n = o?.n ?? 0;
     if (antes.current != null && n > antes.current) {
-      avisar(`${yo.otro} está pensando en ti`);
+      avisar(`${yo.otro} está pensando en ti`, undefined, "llega");
       const f = Math.min(6, 1 + Math.round((o?.fuerza ?? 1) / 2));
       for (let i = 0; i < f; i++) setTimeout(() => chispas(innerWidth * (.15 + Math.random() * .7), innerHeight * .92, { cuantas: 14, fuerza: 1.5 }), i * 160);
     }
@@ -61,7 +61,7 @@ export function useEnVivo() {
   useEffect(() => {
     if (!notas) return;
     const u = notas.find((n: Con<Nota>) => n.uid !== yo.uid)?.id ?? "";
-    if (nota.current != null && u && u !== nota.current && msDe(notas.find(n => n.id === u)?.creado) > Date.now() - 60e3) avisar(`${yo.otro} te dejó una nota`, { texto: "Leer", hacer: () => ir("buzon") });
+    if (nota.current != null && u && u !== nota.current && msDe(notas.find(n => n.id === u)?.creado) > Date.now() - 60e3) avisar(`${yo.otro} te dejó una nota`, { texto: "Leer", hacer: () => ir("buzon") }, "llega");
     nota.current = u;
   }, [notas, yo.uid]);
 }

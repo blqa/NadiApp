@@ -8,6 +8,7 @@ import { avisar, intentar } from "@/piezas/avisos";
 import { chispas } from "@/piezas/chispas";
 import { cerrarCapa, ir } from "@/ruta";
 import { toque } from "@/util/toque";
+import { suena } from "@/util/suena";
 import { cuando, idDia, miles } from "@/util/fechas";
 import { useCol } from "@/nube";
 import { Cara } from "./caras";
@@ -27,7 +28,7 @@ export function Mandar({ abierta, cerrar }: { abierta: boolean; cerrar: () => vo
   useEnVivo();
   useEffect(() => { if (abierta) setPaso("inicio"); }, [abierta]);
   const titulos: Record<Paso, string> = { inicio: `Para ${yo.otro}`, nota: "Una notita", dibujo: "Un dibujito", ramo: "Un ramo", animo: "¿Cómo andas?" };
-  const listo = (t: string) => { cerrarCapa(); setTimeout(() => { avisar(t); chispas(innerWidth / 2, innerHeight - 60, { cuantas: 26, fuerza: 1.2 }); }, 180); toque([8, 50, 14]); };
+  const listo = (t: string) => { cerrarCapa(); setTimeout(() => { avisar(t, undefined, "envia"); chispas(innerWidth / 2, innerHeight - 60, { cuantas: 26, fuerza: 1.2 }); }, 180); toque([8, 50, 14]); };
   return (
     <Hoja abierta={abierta} cerrar={cerrar} clase={`mandar m-${paso}`} titulo={<span className="con-atras">{paso !== "inicio" && <button type="button" className="redondo" onClick={() => setPaso("inicio")} aria-label="Regresar"><ChevronLeft strokeWidth={2.400} /></button>}{titulos[paso]}</span>}>
       {paso === "inicio" && <Inicio elegir={setPaso} />}
@@ -44,15 +45,15 @@ function Latido() {
   const yo = useYo(), mios = useDoc<Pienso>(`pienso/${yo.uid}`).valor, todos = useCol<Pienso>("pienso").valor, suyo = todos?.find(p => p.id !== yo.uid);
   const [carga, setCarga] = useState(0), [listo, setListo] = useState(false), b = useRef<HTMLButtonElement>(null), r = useRef({ id: 0, ini: 0, v: 0 });
   const empieza = () => {
-    setListo(false); toque(8); r.current.ini = performance.now(); let previo = 0;
-    const f = (t: number) => { const v = Math.min(1, (t - r.current.ini) / 2300); r.current.v = v; setCarga(v); const q = Math.floor(v * 9); if (q > previo) { previo = q; toque(4 + q * 2); } if (v < 1) r.current.id = requestAnimationFrame(f); };
+    setListo(false); toque(8); suena("carga", 0); r.current.ini = performance.now(); let previo = 0;
+    const f = (t: number) => { const v = Math.min(1, (t - r.current.ini) / 2300); r.current.v = v; setCarga(v); const q = Math.floor(v * 9); if (q > previo) { previo = q; toque(4 + q * 2); suena("carga", q); } if (v < 1) r.current.id = requestAnimationFrame(f); };
     cancelAnimationFrame(r.current.id); r.current.id = requestAnimationFrame(f);
   };
   const suelta = () => {
     if (!r.current.ini) return; cancelAnimationFrame(r.current.id); r.current.ini = 0;
     const fuerza = 1 + Math.round(r.current.v * 9), q = b.current!.getBoundingClientRect(); setCarga(0); r.current.v = 0;
     for (let i = 0; i < Math.min(5, Math.ceil(fuerza / 2)); i++) setTimeout(() => chispas(q.left + q.width / 2, q.top + q.height * .45, { cuantas: 8 + fuerza * 3, fuerza: .8 + fuerza * .08 }), i * 110);
-    toque([10, 40, 10 + fuerza * 5]);
+    toque([10, 40, 10 + fuerza * 5]); suena("corazon");
     intentar(poner(`pienso/${yo.uid}`, { nombre: yo.nombre, n: mas(1), ultimo: ahora(), fuerza })).then(() => setListo(true));
   };
   useEffect(() => () => cancelAnimationFrame(r.current.id), []);
@@ -128,7 +129,7 @@ function Dibujar({ listo }: { listo: (t: string) => void }) {
 }
 function HacerRamo({ listo }: { listo: (t: string) => void }) {
   const yo = useYo(), [f, setF] = useState<Flores>([]), [p, setP] = useState(0), [t, setT] = useState(""), [va, setVa] = useState(false), [tono, setTono] = useState<Record<number, number>>({});
-  const pon = (i: number) => { if (f.length >= TOPE) { avisar("Ya no cabe ni una flor más"); return; } toque(7); const c = tono[i] ?? 0; setF([...f, [i, c]]); setTono({ ...tono, [i]: (c + 1) % FLORES[i].colores.length }); };
+  const pon = (i: number) => { if (f.length >= TOPE) { avisar("Ya no cabe ni una flor más"); return; } toque(7); suena("flor", i); const c = tono[i] ?? 0; setF([...f, [i, c]]); setTono({ ...tono, [i]: (c + 1) % FLORES[i].colores.length }); };
   const mandar = async () => { setVa(true); const r = await intentar(agregar("buzon", { uid: yo.uid, nombre: yo.nombre, texto: t.trim() || "Un ramo para ti", creado: ahora(), ramo: escribirRamo(f), papel: p })); setVa(false); if (r) listo("Tu ramo va en camino"); };
   return (
     <div className="hacer">

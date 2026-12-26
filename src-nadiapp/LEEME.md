@@ -33,6 +33,8 @@ clima con `&clima=61`.
 | `nosotros/` | Historia, cartas, biblioteca, mapa, canciones, razones, vales, sueños, números |
 | `jugar/` | Granjita, hijitos, ruleta, esto o aquello, prado, personalidad |
 | `yo/` | El cuarto: LuNad, NaDinero, deseos, películas, diario y ajustes |
+| `dormir/` | Los sonidos para dormir. `motor.ts` explica cómo siguen sonando con el teléfono bloqueado |
+| `util/suena.ts` | Los sonidos de los botones (se prenden en Ajustes) |
 | `nube/` | Firebase. `prueba.ts` es la nube de mentiras para probar |
 
 Las fuentes de los textos (historia, cartas, poemas, libros) están en

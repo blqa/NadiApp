@@ -9,6 +9,7 @@ import { chispasEn, fiesta } from "@/piezas/chispas";
 import { alguno } from "@/util/azar";
 import { cuando, fechaLarga } from "@/util/fechas";
 import { toque } from "@/util/toque";
+import { suena } from "@/util/suena";
 import { esPC } from "@/util/pc";
 import { cieloDe } from "@/cielo/astro";
 import { COLORES, COMIDAS, ESPECIES, pancita } from "./hijito";
@@ -44,11 +45,11 @@ function Cuarto({ h, cerca, jugar }: { h: Hijo; cerca: boolean; jugar: () => voi
   const acomp = useAcompanante()?.id === h.id, [pared, piso, fuerte] = CUARTO[h.color] ?? CUARTO.lila, c = cieloDe(new Date(ahora)).p;
   useEffect(() => { const t = setInterval(() => setAhora(Date.now()), 30e3); return () => clearInterval(t); }, []);
   const hacer = (m: Modo, t: string, ms: number) => { clearTimeout(r.current); setModo(m); setDice(t); r.current = window.setTimeout(() => { setModo(null); setDice(""); }, ms); };
-  function comer(e: string) { toque(9); hacer("come", "Ñam, ñam…", 1500); intentar(darDeComer(h, e)); setTimeout(() => { setCor(v => v + 1); hacer("feliz", alguno(["¡Qué rico!", "¡Mi favorito!", "¡Otra, otra!"]), 1500); }, 1500); }
-  function mimo() { toque([6, 40, 6]); setCor(v => v + 1); chispasEn(cara.current, { cuantas: 9, fuerza: .8 }); hacer("feliz", alguno(["Prrr…", "¡Más apapachos!", "Te quiero", "Ay, qué rico"]), 1400); intentar(apapachar(h)); }
+  function comer(e: string) { toque(9); suena("come"); setTimeout(() => suena("come"), 640); hacer("come", "Ñam, ñam…", 1500); intentar(darDeComer(h, e)); setTimeout(() => { setCor(v => v + 1); hacer("feliz", alguno(["¡Qué rico!", "¡Mi favorito!", "¡Otra, otra!"]), 1500); suena("marcianito"); }, 1500); }
+  function mimo() { toque([6, 40, 6]); suena("corazon"); setCor(v => v + 1); chispasEn(cara.current, { cuantas: 9, fuerza: .8 }); hacer("feliz", alguno(["Prrr…", "¡Más apapachos!", "Te quiero", "Ay, qué rico"]), 1400); intentar(apapachar(h)); }
   function bola() {
     const k = esPC() ? 1.7 : 1, va = (x: number, y: number, g: number) => `translate(${x * k}rem, ${y * k}rem) rotate(${g}deg)`; // en la computadora el cuarto es más grande
-    toque(8); clearTimeout(r.current); setDice(""); pelota.current!.animate([{ transform: "none" }, { transform: va(-7, -7, -200), offset: .3 }, { transform: va(-12.5, 0, -420), offset: .55 }, { transform: va(-6, -4, -200), offset: .8 }, { transform: "none" }], { duration: 2600, easing: "ease-in-out" });
+    toque(8); suena("salto"); [780, 1430, 2080].forEach(t => setTimeout(() => suena("pof"), t)); clearTimeout(r.current); setDice(""); pelota.current!.animate([{ transform: "none" }, { transform: va(-7, -7, -200), offset: .3 }, { transform: va(-12.5, 0, -420), offset: .55 }, { transform: va(-6, -4, -200), offset: .8 }, { transform: "none" }], { duration: 2600, easing: "ease-in-out" });
     setModo("camina"); setX(-74 * k); setTimeout(() => setX(46 * k), 1300); setTimeout(() => { setX(0); setCor(v => v + 1); hacer("feliz", "¡Otra vez!", 1400); }, 2300); intentar(cambiar(`hijitos/${h.id}`, { carino: mas(1), mimoAt: Date.now() }));
   }
   return (

@@ -5,6 +5,7 @@ import { intentar } from "@/piezas/avisos";
 import { chispasEn } from "@/piezas/chispas";
 import { ir } from "@/ruta";
 import { toque } from "@/util/toque";
+import { suena } from "@/util/suena";
 import { alguno } from "@/util/azar";
 import { cuando } from "@/util/fechas";
 import { COMIDAS, pancita } from "./hijito";
@@ -27,12 +28,12 @@ export function Cuidado({ h, verTodos }: { h: Hijo; verTodos?: boolean }) {
     v.style.cssText = `position:fixed;left:${a.left}px;top:${a.top}px;width:${a.width}px;z-index:400;pointer-events:none`;
     document.body.append(v);
     v.animate([{ transform: "none" }, { transform: `translate(${(c.left + c.width / 2 - a.left - a.width / 2) / 2}px, ${c.top - a.top - 40}px) scale(.9) rotate(-20deg)`, offset: .55 }, { transform: `translate(${c.left + c.width / 2 - a.left - a.width / 2}px, ${c.top + c.height * .58 - a.top - a.height / 2}px) scale(.25) rotate(30deg)`, opacity: .4 }], { duration: 560, easing: "ease-in" }).onfinish = () => {
-      v.remove(); hacer("come", "Ñam, ñam…", 1500);
-      setTimeout(() => { setCor(x => x + 1); hacer("feliz", alguno(["¡Qué rico!", "¡Mi favorito!", "¡Gracias!"]), 1500); toque(12); }, 1500);
+      v.remove(); hacer("come", "Ñam, ñam…", 1500); suena("come"); setTimeout(() => suena("come"), 620);
+      setTimeout(() => { setCor(x => x + 1); hacer("feliz", alguno(["¡Qué rico!", "¡Mi favorito!", "¡Gracias!"]), 1500); toque(12); suena("marcianito"); }, 1500);
       intentar(darDeComer(h, e));
     };
   }
-  function mimo() { toque([6, 40, 6]); setCor(x => x + 1); hacer("feliz", alguno(["Prrr…", "¡Más apapachos!", "Te quiero", "Aquí me quedo"])); chispasEn(cara.current, { cuantas: 7, fuerza: .7 }); intentar(apapachar(h)); }
+  function mimo() { toque([6, 40, 6]); suena("corazon"); setCor(x => x + 1); hacer("feliz", alguno(["Prrr…", "¡Más apapachos!", "Te quiero", "Aquí me quedo"])); chispasEn(cara.current, { cuantas: 7, fuerza: .7 }); intentar(apapachar(h)); }
 
   return (
     <div className="cuidado">

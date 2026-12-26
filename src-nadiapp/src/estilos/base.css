@@ -310,6 +310,8 @@ html[data-paso="tab"]::view-transition-old(root) { animation-name: desfunde; ani
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 
+:root[data-corte], :root[data-corte] * { transition: none !important; }
+
 /* ---------- Fotos en grande ---------- */
 .visor { position: fixed; inset: 0; z-index: 120; color: #fff; }
 .visor-fondo { position: absolute; inset: 0; background: #0b0820; }

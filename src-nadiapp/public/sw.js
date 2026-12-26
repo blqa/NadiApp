@@ -3,12 +3,14 @@
    - La página: primero la red; si tarda o falla, la guardada.
    - El código (carpeta app/): lo guardado, porque cada versión
      trae nombres nuevos.
+   - Los sonidos para dormir (app/*.mp3): se guardan la primera vez
+     que se oyen, en su propia caja, para no bajarlos otra vez.
    - contenido/ (lo que se edita a mano): primero la red.
    Todo lo demás (invite.html, Firebase, fotos…) no se toca.
    publicar.mjs llena la versión y la lista de archivos.
    ========================================================= */
-const VERSION = "__VERSION__", ARCHIVOS = ["__ARCHIVOS__"];
-const CAJA = "nadiapp-" + VERSION, BASE = new URL("./", self.location).pathname;
+const VERSION = "__VERSION__", ARCHIVOS = ["__ARCHIVOS__"], MP3 = ["__SONIDOS__"];
+const CAJA = "nadiapp-" + VERSION, SONIDOS = "nadiapp-sonidos", BASE = new URL("./", self.location).pathname;
 
 async function meter(c, u) {
   const ya = u.startsWith("./app/") ? await caches.match(new URL(u, self.location).href) : null; // lo que no cambió no se baja otra vez
@@ -30,7 +32,13 @@ async function guardarTodo() {
   if (faltan.some(u => u === "./" || u.startsWith("./app/index-"))) throw new Error("Faltó lo principal");
 }
 self.addEventListener("install", e => e.waitUntil(guardarTodo().then(() => self.skipWaiting())));
-self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("nadiapp-") && k !== CAJA).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("nadiapp-") && k !== CAJA && k !== SONIDOS).map(k => caches.delete(k)))).then(limpiarSonidos).then(() => self.clients.claim())));
+/** Se quitan los sonidos que ya no usa esta versión */
+async function limpiarSonidos() { const c = await caches.open(SONIDOS); await Promise.all((await c.keys()).filter(r => !MP3.some(m => r.url.endsWith(m.slice(1)))).map(r => c.delete(r))).catch(() => {}); }
+async function sonido(e, r, p) {
+  const c = await caches.open(SONIDOS), ya = await c.match(r, { ignoreSearch: true }); if (ya) return ya;
+  const n = await fetch(r); if (n.status === 200) e.waitUntil(c.put(BASE + p, n.clone()).catch(() => {})); return n;
+}
 
 /** Primero la red. Si en 3.5 segundos no contesta y hay algo guardado, eso. */
 async function red(req, clave, guardar) {
@@ -45,7 +53,8 @@ self.addEventListener("fetch", e => {
   if (r.method !== "GET" || u.origin !== self.location.origin || !u.pathname.startsWith(BASE)) return;
   const p = u.pathname.slice(BASE.length);
   if (r.mode === "navigate") { if (p === "" || p === "index.html") e.respondWith(red(r, BASE, false)); return; }
-  if (p.startsWith("app/")) e.respondWith(caches.match(r, { ignoreSearch: true }).then(x => x || fetch(r).then(n => {
+  if (/^app\/[\w.-]+\.mp3$/.test(p)) e.respondWith(sonido(e, r, p));
+  else if (p.startsWith("app/")) e.respondWith(caches.match(r, { ignoreSearch: true }).then(x => x || fetch(r).then(n => {
     if (n.ok) { const copia = n.clone(); e.waitUntil(caches.open(CAJA).then(c => c.put(BASE + p, copia))); }
     return n;
   })));

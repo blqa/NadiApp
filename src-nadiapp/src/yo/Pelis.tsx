@@ -11,6 +11,7 @@ import { avisar, intentar } from "@/piezas/avisos";
 import { chispasEn } from "@/piezas/chispas";
 import { alguno } from "@/util/azar";
 import { toque } from "@/util/toque";
+import { suena } from "@/util/suena";
 import { Flechas } from "@/piezas/corre";
 import { marcarMatch } from "@/corazon/novedades";
 import { fiesta } from "@/piezas/chispas";
@@ -60,7 +61,7 @@ export default function Pelis() {
 
 function UnaPeli({ m, notas, listo }: { m: Peli; notas: Record<string, Nota>; listo: () => void }) {
   const yo = useYo(), mia = notas[yo.nombre], suya = notas[yo.otro], [r, setR] = useState(mia?.rating ?? 0), [t, setT] = useState(mia?.review ?? ""), [d, setD] = useState<Awaited<ReturnType<typeof detalle>> | null>(null), [va, setVa] = useState(false), cola = useDoc<PorVer>(`${COLA}/${m.id}`).valor, { mio, porVer, votar, olvidar } = useCorazones(), late = !!mio?.si?.[m.id], enFila = porVer.some(x => x.id === String(m.id));
-  const corazon = (e: React.MouseEvent) => { toque(8); if (late) { intentar(olvidar(m.id), "Se quitó de tus corazones"); return; } const [p, juntos] = votar(m, true); chispasEn(e.currentTarget as HTMLElement, { cuantas: 10 }); if (juntos) fiesta(8); intentar(p, juntos ? `A ${yo.otro} también le late. Ya está en “Por ver”` : "Se guardó en tus corazones"); };
+  const corazon = (e: React.MouseEvent) => { toque(8); if (late) { intentar(olvidar(m.id), "Se quitó de tus corazones"); return; } const [p, juntos] = votar(m, true); suena("corazon"); chispasEn(e.currentTarget as HTMLElement, { cuantas: 10 }); if (juntos) fiesta(8); intentar(p, juntos ? `A ${yo.otro} también le late. Ya está en “Por ver”` : "Se guardó en tus corazones"); };
   useEffect(() => { let v = true; detalle(m.id).then(x => v && setD(x), () => {}); return () => { v = false; }; }, [m.id]);
   async function guardar() {
     setVa(true); let bien = false; const x = { movieId: m.id, title: m.t, posterUrl: m.p.replace("/w342/", "/w200/"), year: m.y, rating: r, review: t.trim(), timestamp: Date.now() };

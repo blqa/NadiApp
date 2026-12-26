@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { AArrowUp, List, X } from "lucide-react";
 import { abrirCapa, cerrarCapa, quitarCapa } from "@/ruta";
 import { trabar, usePC } from "@/util/pc";
+import { suena } from "@/util/suena";
 import "./lector.css";
 
 export const escapar = (t: string) => t.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
@@ -23,7 +24,7 @@ export function Lector({ titulo, sobre, html, clave, noche, tipo = "libro", cerr
   const cuerpo = useMemo(() => (html ? <div className="texto" dangerouslySetInnerHTML={{ __html: html }} /> : null), [html]);
 
   useEffect(() => {
-    const c = abrirCapa(() => cer.current()), suelta = trabar();
+    const c = abrirCapa(() => cer.current()), suelta = trabar(); suena("pagina");
     const t = (e: KeyboardEvent) => { if (e.key === "Escape") cerrarCapa(); }; addEventListener("keydown", t);
     return () => { suelta(); removeEventListener("keydown", t); quitarCapa(c); };
   }, []);

@@ -12,6 +12,7 @@ import { avisar, intentar } from "@/piezas/avisos";
 import { fiesta } from "@/piezas/chispas";
 import { revolver } from "@/util/azar";
 import { sinMovimiento, toque } from "@/util/toque";
+import { suena } from "@/util/suena";
 import { usePC, useTeclas } from "@/util/pc";
 import { useCorazones } from "./corazones";
 import { Corazones } from "./Corazones";
@@ -45,7 +46,7 @@ export default function Match() {
   useEffect(() => { if (listo && mazo.length && mazo.length < 5 && !fin) pedir(g); }, [mazo.length]); // eslint-disable-line
 
   function votar(m: Peli, si: boolean) {
-    const [p, coinciden] = guardar(m, si); intentar(p); setMazo(v => v.filter(x => x.id !== m.id)); setUlt(m); toque(si ? [10, 30, 12] : 6);
+    const [p, coinciden] = guardar(m, si); intentar(p); setMazo(v => v.filter(x => x.id !== m.id)); setUlt(m); toque(si ? [10, 30, 12] : 6); suena(si ? "corazon" : "pasa");
     if (coinciden) { setMatch(m); setTimeout(() => fiesta(10), 250); }
     else if (si) { volar(m.p, document.querySelector(pc === "grande" ? ".coinciden ul, .coinciden p" : ".juntos")); if (!yaDijo && pc !== "grande") { yaDijo = true; avisar("Se guardó en tus corazones", { texto: "Ver", hacer: () => (rutaActual() === "match" ? setLista(true) : ir("pelis")) }); } }
   }
@@ -60,7 +61,7 @@ export default function Match() {
         {!listo || (!mazo.length && !mal && !fin) ? <Cargando /> : mal && !mazo.length ? <div className="vacio"><p>No se pudieron traer las películas. Revisa tu internet.</p><button type="button" className="boton suave" onClick={() => pedir(g)}>Reintentar</button></div> : fin && !mazo.length ? <div className="vacio"><p>Ya viste todas las de este tipo. Prueba con otro.</p></div>
           : <AnimatePresence>{arriba.map((m, i) => <Carta key={m.id} m={m} i={i} votar={votar} />).reverse()}</AnimatePresence>}
       </div>
-      <div className="botones-m"><button type="button" className="no" disabled={!mazo.length} onClick={() => document.dispatchEvent(new CustomEvent("voto", { detail: -1 }))} aria-label="No"><X strokeWidth={2.8} /></button><button type="button" className="otra-vez" disabled={!ult} onClick={deshacer} aria-label="Regresar la última"><Undo2 /></button><button type="button" className="si" disabled={!mazo.length} onClick={() => document.dispatchEvent(new CustomEvent("voto", { detail: 1 }))} aria-label="Sí"><Corazon /></button></div>
+      <div className="botones-m"><button type="button" data-mudo className="no" disabled={!mazo.length} onClick={() => document.dispatchEvent(new CustomEvent("voto", { detail: -1 }))} aria-label="No"><X strokeWidth={2.8} /></button><button type="button" className="otra-vez" disabled={!ult} onClick={deshacer} aria-label="Regresar la última"><Undo2 /></button><button type="button" data-mudo className="si" disabled={!mazo.length} onClick={() => document.dispatchEvent(new CustomEvent("voto", { detail: 1 }))} aria-label="Sí"><Corazon /></button></div>
       {pc === "grande" ? <aside className="coinciden"><h2>Tus corazones{mias.length > 0 && <small>{mias.length}</small>}</h2><Corazones /><p className="tenue chico">También con el teclado: ← es no y → es sí.</p></aside>
         : <Hoja abierta={lista} cerrar={() => setLista(false)} titulo="Tus corazones"><Corazones /></Hoja>}
       <AnimatePresence>{match && (
