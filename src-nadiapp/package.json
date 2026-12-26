@@ -15,10 +15,12 @@
     "@fontsource-variable/alegreya": "^6.0.0",
     "@fontsource-variable/onest": "^6.0.0",
     "@fontsource-variable/sansita-swashed": "^6.0.0",
+    "fflate": "^0.8.4",
     "firebase": "^11.6.1",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.96.0",
     "motion": "^15.0.3",
+    "pdfjs-dist": "^6.5.438",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "suncalc": "^2.1.4"

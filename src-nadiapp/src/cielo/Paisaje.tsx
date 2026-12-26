@@ -1,9 +1,10 @@
 /* El dibujo del mirador: el Izta y el Popo, los cerros, la ciudad,
    el muro y nosotros dos. Los colores llegan por variables CSS (--s-…),
    que cambian con la hora. */
+import type { Figura } from "@/jugar/Mascota";
 import { memo } from "react";
 import { semilla } from "@/util/azar";
-import { dibujo } from "@/jugar/hijito";
+import { dibujoDe } from "@/jugar/hijito";
 import { Macizos } from "./flores";
 import type { Temporada } from "./astro";
 
@@ -88,7 +89,7 @@ export const DefsPaisaje = () => (
   </defs>
 );
 
-export const Paisaje = memo(function Paisaje({ t, mascota }: { t: Temporada; mascota?: { color: string; especie?: string } | null }) {
+export const Paisaje = memo(function Paisaje({ t, mascota }: { t: Temporada; mascota?: Figura | null }) {
   return (
     <svg className="paisaje" viewBox="0 0 390 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <DefsPaisaje />
@@ -118,7 +119,7 @@ export const Paisaje = memo(function Paisaje({ t, mascota }: { t: Temporada; mas
 
       <g className="gente">
         <Nosotros />
-        {mascota && <g className="mascota hj" transform="translate(196 443)" dangerouslySetInnerHTML={{ __html: dibujo(mascota.color, mascota.especie).replace('class="hj-svg"', 'class="hj-svg" width="35" height="36"') }} />}
+        {mascota && <g className="mascota hj" transform="translate(196 443)" dangerouslySetInnerHTML={{ __html: dibujoDe(mascota).replace('class="hj-svg"', 'class="hj-svg" width="35" height="36"') }} />}
       </g>
 
       {t === "nochebuena" && (

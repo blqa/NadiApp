@@ -10,6 +10,8 @@
 .comidas button { display: grid; justify-items: center; gap: .25rem; padding: .75rem .3rem .65rem; border-radius: 20px; background: var(--hoja); font-weight: 600; font-size: .9rem; box-shadow: var(--sombra); transition: transform .18s var(--resorte); }
 .comidas button:active { transform: scale(.93); }
 .comidas svg { width: 3rem; height: 3rem; }
+.comidas .fav { position: relative; box-shadow: inset 0 0 0 2.500px var(--cempa-vivo); } .comidas .fav::after { content: ""; position: absolute; right: .5rem; top: .5rem; width: 1.100rem; height: 1.100rem; background: var(--cempa-vivo); clip-path: polygon(50% 0, 62% 36%, 100% 38%, 70% 60%, 81% 97%, 50% 75%, 19% 97%, 30% 60%, 0 38%, 38% 36%); } .comidas button:disabled { opacity: .6; }
+.corre-c { display: flex; overflow-x: auto; margin: 0 calc(var(--lado) * -1); padding: .2rem var(--lado) .5rem; scrollbar-width: none; scroll-snap-type: x proximity; } .corre-c::-webkit-scrollbar { display: none; } .corre-c button { flex: 0 0 6.100rem; scroll-snap-align: center; }
 
 .paseo { position: fixed; z-index: 41; left: max(0px, calc(50vw - 15rem)); bottom: calc(var(--barra) + var(--seguro-abajo) - 1px); width: 2.9rem; height: 3rem; pointer-events: none; transition: opacity .3s; will-change: transform; }
 .paseo.sin-barra { bottom: var(--seguro-abajo); }
@@ -19,6 +21,7 @@
 .paseo .dice.izq { left: auto; right: 55%; border-radius: 14px 14px 4px 14px; }
 :root[data-escribiendo] .paseo { opacity: 0; } :root[data-escribiendo] .paseo button { pointer-events: none; }
 
+:root[data-pc] .corre-c { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; padding: 0; overflow: visible; }
 :root[data-pc] .cuidado .su-cara { width: 11.500rem; height: 11.900rem; }
 :root[data-pc] .paseo { left: 0; transition: opacity .3s; } :root[data-pc] .paseo button:hover .giro { filter: brightness(1.060); }
 :root[data-pc="media"] .paseo { bottom: .5rem; }

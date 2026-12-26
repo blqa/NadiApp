@@ -9,6 +9,7 @@ import { nuevoId } from "@/util/azar";
 import { idDia } from "@/util/fechas";
 import { achicar } from "@/util/imagen";
 import type { Recuerdo } from "@/hoy/doradas";
+import { buscarLugar } from "./buscarLugar";
 import { ElegirLugar } from "./ElegirLugar";
 
 const TOPE = 6;
@@ -43,6 +44,8 @@ function Forma({ r, cerrar, listo }: { r?: Con<Recuerdo>; cerrar: () => void; li
     try { sessionStorage.removeItem("nadiapp-recuerdo"); } catch { /* nada */ }
     cerrar(); avisar(r ? "Recuerdo cambiado" : "Ya hay una estrella nueva en su cielo"); if (!r) fiesta(5); setTimeout(() => listo(id), 350);
   }
+  /* Al abrir el mapa busca solito el nombre que ya escribieron */
+  const abrirMapa = () => { setMapa(m => !m); const n = lugar?.nombre?.trim(); if (!mapa && n && lugar?.lat == null) buscarLugar(n).then(([h]) => { if (h) setLugar(l => (l?.lat != null ? l : { nombre: l?.nombre || h.nombre, lat: h.lat, lng: h.lng })); }).catch(() => {}); };
   const borrar = () => intentar((async () => { await quitar(`${NUESTRO}/recuerdos/${r!.id}`); for (const f of r!.fotos ?? []) quitar(`${NUESTRO}/fotos/${f}`).catch(() => {}); })(), "Recuerdo quitado").then(cerrar);
 
   return (
@@ -55,7 +58,7 @@ function Forma({ r, cerrar, listo }: { r?: Con<Recuerdo>; cerrar: () => void; li
       <label className="campo"><span>¿Qué pasó?</span><input className="caja" value={t} onChange={e => setT(e.target.value)} maxLength={90} placeholder="Ponle un título" /></label>
       <label className="campo"><span>¿Cuándo?</span><input className="caja" type="date" value={d} max={idDia()} onChange={e => setD(e.target.value)} /></label>
       <label className="campo"><span>Cuéntalo</span><textarea className="caja" value={x} onChange={e => setX(e.target.value)} maxLength={2500} placeholder="Si quieres, con detalles" /></label>
-      <div className="campo"><span>¿Dónde?</span><div className="con-boton"><input className="caja" value={lugar?.nombre ?? ""} onChange={e => setLugar({ ...(lugar ?? {}), nombre: e.target.value } as any)} maxLength={80} placeholder="Opcional" aria-label="Lugar" /><button type="button" className="boton suave" onClick={() => setMapa(m => !m)}><MapPin />{lugar?.lat != null ? "Cambiar" : "Mapa"}</button></div>
+      <div className="campo"><span>¿Dónde?</span><div className="con-boton"><input className="caja" value={lugar?.nombre ?? ""} onChange={e => setLugar({ ...(lugar ?? {}), nombre: e.target.value } as any)} maxLength={80} placeholder="Opcional" aria-label="Lugar" /><button type="button" className="boton suave" onClick={abrirMapa}><MapPin />{lugar?.lat != null ? "Cambiar" : "Mapa"}</button></div>
         {mapa && <ElegirLugar v={lugar?.lat != null ? [lugar.lat, lugar.lng!] : null} elegir={([lat, lng]) => setLugar({ nombre: lugar?.nombre ?? "", lat, lng })} />}</div>
       <button type="button" className="boton ancho" disabled={!!va} onClick={guardar}>{va || "Guardar"}</button>
       {r && <button type="button" className="boton peligro ancho" style={{ marginTop: ".6rem" }} onClick={() => setSeguro(true)}>Quitar este recuerdo</button>}

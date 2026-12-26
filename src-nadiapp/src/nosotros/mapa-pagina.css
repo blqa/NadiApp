@@ -10,6 +10,11 @@
 .sitios img { width: 5rem; height: 5rem; border-radius: 18px; object-fit: cover; }
 .sitios span { display: grid; gap: .15rem; padding: .2rem .3rem; } .sitios strong { font-family: var(--rotulo); font-weight: 600; font-size: 1.250rem; line-height: 1.100; } .sitios small { color: var(--tinta-2); font-size: .89rem; line-height: 1.350; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .sitios .enlace { padding: 0 .3rem; min-height: 2.400rem; margin-top: .15rem; font-size: .95rem; }
+.pie-sitio { display: flex; justify-content: space-between; gap: 1rem; } .pie-sitio .enlace:last-child { color: var(--tinta-2); padding-right: .5rem; } .pie-sitio .enlace svg { width: 1rem; height: 1rem; }
+.botones-m { display: flex; gap: .5rem; }
+.editar-lugar .elegir-lugar { margin: 0 0 1rem; } .editar-lugar .elegir-lugar > div { height: 14rem; }
+.hallados { margin: -.3rem 0 1.100rem; } .hallados .fila { min-height: 3.300rem; } .hallados .fila > svg:first-child { color: var(--yo); }
+.momentos-l { max-height: 11.500rem; overflow-y: auto; scrollbar-width: none; padding: 1px; } .momentos-l .ficha { white-space: normal; text-align: left; } .momentos-l svg { width: 1rem; height: 1rem; flex: none; }
 .mapa-pagina .leaflet-bottom { bottom: 0; }
 
 /* ---------- En la computadora: la lista de lugares a la izquierda ---------- */
@@ -26,7 +31,9 @@
   .sitios article > button:first-child:not(:has(img)) { grid-template-columns: 1fr; }
   .sitios img { width: 3.800rem; height: 3.800rem; border-radius: 15px; }
   .sitios strong { font-size: 1.150rem; }
-  .sitios .enlace { display: none; } .sitios article[aria-current] .enlace { display: inline-flex; margin-left: 4.400rem; }
+  .sitios .pie-sitio { display: none; } .sitios article[aria-current] .pie-sitio { display: flex; margin-left: 4.400rem; }
+  .botones-m { gap: .1rem; }
+  .editar-lugar { display: grid; grid-template-columns: 1.250fr 1fr; gap: 2rem; } .editar-lugar .su-mapa > .elegir-lugar { height: 100%; display: grid; grid-template-rows: 1fr auto; margin: 0; } .editar-lugar .elegir-lugar > div { height: auto; min-height: 25rem; }
   .mapa-pagina .encima::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--hoja); border-radius: 28px 28px 0 0; }
   .leaflet-touch .leaflet-bar, .leaflet-bar { border: 0; border-radius: 18px; overflow: hidden; box-shadow: var(--sombra-alta); margin: 0 1.500rem 2.400rem 0; }
   .leaflet-bar a { width: 2.750rem !important; height: 2.750rem !important; line-height: 2.600rem !important; font-size: 1.400rem !important; background: var(--hoja); color: var(--tinta); border-color: var(--linea); }

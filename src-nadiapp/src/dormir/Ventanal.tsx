@@ -1,9 +1,10 @@
 /* La ventana de noche: lo que suena es lo que se ve. Y la luna es el reloj: sale cuando le pones play
    y se mete detrás de los cerros justo cuando todo se apaga. */
+import type { Figura } from "@/jugar/Mascota";
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { cieloDe, formaLuna } from "@/cielo/astro";
 import { semilla } from "@/util/azar";
-import { dibujo } from "@/jugar/hijito";
+import { dibujoDe } from "@/jugar/hijito";
 import { al } from "./motor";
 import { COLOR } from "./iconos";
 import type { Id, Mezcla } from "./sonidos";
@@ -91,14 +92,14 @@ const Cortina = ({ der }: { der?: boolean }) => (
   <svg className={der ? "cortina-d der" : "cortina-d"} viewBox="0 0 70 400" preserveAspectRatio={der ? "xMaxYMax slice" : "xMinYMax slice"} aria-hidden="true"><g transform={der ? "translate(70 0) scale(-1 1)" : undefined}><path d="M-6 -600H48C52 60 44 150 17 226H-6Z" fill="#a43c6e" /><path d="M-6 230H17C22 270 23 320 20 368H-6Z" fill="#93325f" /><path d="M10 -600C13 60 9 150 3 224M24 -600C27 60 23 140 9 224M37 -600C39 60 33 140 15 222M7 236C9 280 9 320 7 366" stroke="#7d2850" strokeWidth="2.600" fill="none" strokeLinecap="round" opacity=".6" /><path d="M-6 221H16Q21 221 21 227T16 233H-6Z" fill="#ffc555" /></g></svg>
 );
 
-export function Ventanal({ m, suena, p, hijo, children }: { m: Mezcla; suena: boolean; /** de 0 a 1: cuánto lleva de la noche. null: no se apaga */ p: number | null; hijo?: { color: string; especie?: string } | null; children?: ReactNode }) {
+export function Ventanal({ m, suena, p, hijo, children }: { m: Mezcla; suena: boolean; /** de 0 a 1: cuánto lleva de la noche. null: no se apaga */ p: number | null; hijo?: { ropa?: Figura["ropa"]; nacioAt?: number; color: string; especie?: string } | null; children?: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null), [arriba, setArriba] = useState(0), luna = useMemo(() => cieloDe(new Date()).luna, []), [rayo, setRayo] = useState<{ k: number; x: number } | null>(null);
   const ids = (Object.keys(m) as Id[]).filter(k => (m[k] ?? 0) > 0), ruidos = (["blanco", "rosa", "cafe"] as Id[]).filter(k => m[k]).sort((a, b) => m[b]! - m[a]!);
   /* Hasta dónde se alcanza a ver el cielo: en pantallas anchas se recorta por arriba y la luna tiene que caber */
   useLayoutEffect(() => { const e = ref.current!, f = () => { const r = e.getBoundingClientRect(), k = Math.max(r.width / 390, r.height / 400); setArriba(400 - r.height / k); }; f(); const o = new ResizeObserver(f); o.observe(e); return () => o.disconnect(); }, []);
   useEffect(() => al("rayo", () => setRayo({ k: Date.now(), x: 70 + Math.random() * 230 })), []);
   const q = p == null ? .46 : .12 + .9 * p, alto = Math.max(arriba + 96, 86), x = 45 + 300 * q, y = 322 - Math.sin(Math.PI * Math.min(1, q)) * (322 - alto);
-  const svg = useMemo(() => (hijo ? dibujo(hijo.color, hijo.especie ?? "lunito").replace("<svg ", '<svg width="70" height="72" x="66" y="298" ') : ""), [hijo?.color, hijo?.especie]);
+  const svg = useMemo(() => (hijo ? dibujoDe({ ...hijo, ropa: { ...hijo.ropa, cabeza: "dormir" } }).replace("<svg ", '<svg width="70" height="72" x="66" y="298" ') : ""), [hijo?.color, hijo?.especie, JSON.stringify(hijo?.ropa), hijo?.nacioAt]);
   return (
     <div ref={ref} className={`ventanal${suena ? " suena" : ""}${ids.map(i => " con-" + i).join("")}${m.lluvia || m.tormenta ? " con-nubes" : ""}${ruidos.length ? " con-ruido" : ""}`} style={{ ["--aire" as any]: Math.max(m.viento ?? 0, (m.tormenta ?? 0) * .6, .1), ["--agua" as any]: Math.max(m.lluvia ?? 0, m.tormenta ?? 0), ["--ruido" as any]: ruidos.length ? COLOR[ruidos[0]][0] : "#fff" }}>
       <Cielo />

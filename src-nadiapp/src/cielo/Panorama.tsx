@@ -1,9 +1,10 @@
 /* El mirador en la computadora: es el mismo lugar que en el teléfono,
    pero aquí cabe toda la ciudad. El centro (volcanes y nosotros dos) usa los
    mismos trazos del teléfono, corridos  corre(w)  unidades a la derecha. */
+import type { Figura } from "@/jugar/Mascota";
 import { memo, useMemo } from "react";
 import { semilla } from "@/util/azar";
-import { dibujo } from "@/jugar/hijito";
+import { dibujoDe } from "@/jugar/hijito";
 import { Macizos } from "./flores";
 import { DefsPaisaje, fila, Fumarola, Nosotros, ventanas, Volcanes } from "./Paisaje";
 import type { Temporada } from "./astro";
@@ -54,7 +55,7 @@ function hacer(w: number) {
   return { X, centro, atras, frente, va, vf, titila, cerros, claro, mata, casas, cerroD, luces, juntas };
 }
 
-export const Panorama = memo(function Panorama({ w, a, t, mascota }: Medida & { t: Temporada; mascota?: { color: string; especie?: string } | null }) {
+export const Panorama = memo(function Panorama({ w, a, t, mascota }: Medida & { t: Temporada; mascota?: Figura | null }) {
   const { X, centro, atras, frente, va, vf, titila, cerros, claro, mata, casas, cerroD, luces, juntas } = useMemo(() => hacer(w), [w]);
   const rect = (c: { x: number; y: number; w: number; h: number }, i: number) => <rect key={i} x={c.x.toFixed(1)} y={c.y.toFixed(1)} width={c.w.toFixed(1)} height={c.h.toFixed(1)} />;
   /* En tres capas: solo la de enfrente se mueve, así la ciudad se dibuja una sola vez */
@@ -112,7 +113,7 @@ export const Panorama = memo(function Panorama({ w, a, t, mascota }: Medida & { 
 
         <g className="gente" transform={`translate(${X} 0)`}>
           <Nosotros />
-          {mascota && <g className="mascota hj" transform="translate(196 443)" dangerouslySetInnerHTML={{ __html: dibujo(mascota.color, mascota.especie).replace('class="hj-svg"', 'class="hj-svg" width="35" height="36"') }} />}
+          {mascota && <g className="mascota hj" transform="translate(196 443)" dangerouslySetInnerHTML={{ __html: dibujoDe(mascota).replace('class="hj-svg"', 'class="hj-svg" width="35" height="36"') }} />}
           {/* dos cafecitos */}
           {[[322, "#fff6e6"], [333, "#ffc555"]].map(([x, c]) => <g key={x} transform={`translate(${x} 469)`}><path d="M7 1.500H9A2 2 0 0 1 9 5.500H7" fill="none" stroke={c as string} strokeWidth="1.300" /><path d="M0 0H7.600V5.600C7.600 7.400 6.600 8 5.400 8H2.200C1 8 0 7.400 0 5.600Z" fill={c as string} /><path className="vaporcito" d="M2.600 -2C1.400 -4 3.800 -5 2.600 -7M5.200 -2C4 -4 6.400 -5 5.200 -7" fill="none" stroke="#fff" strokeWidth=".9" strokeLinecap="round" /></g>)}
         </g>

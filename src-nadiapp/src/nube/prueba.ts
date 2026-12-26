@@ -136,6 +136,7 @@ window.fetch = async (u: any, o?: any) => {
   const s = String(u?.url ?? u);
   const j = (x: any) => new Response(JSON.stringify(x), { headers: { "content-type": "application/json" } });
   if (s.includes("api.open-meteo.com")) return j({ current: { temperature_2m: 17.4, weather_code: Number(new URLSearchParams(location.search).get("clima") ?? 1), cloud_cover: 30, precipitation: 0 } });
+  if (s.includes("nominatim.openstreetmap.org")) return j([{ name: "Santiago Xonacatlán", display_name: "Santiago Xonacatlán, Cuyoaco, Puebla, México", lat: "19.6227780", lon: "-97.6094440", address: { village: "Santiago Xonacatlán", county: "Cuyoaco", state: "Puebla", country: "México", country_code: "mx" } }, { name: "Xonacatlán", display_name: "Xonacatlán, Estado de México, México", lat: "19.4087", lon: "-99.5298", address: { town: "Xonacatlán", county: "Xonacatlán", state: "Estado de México", country: "México", country_code: "mx" } }]);
   if (s.includes("api.themoviedb.org")) {
     if (/\/movie\/\d+\?/.test(s)) return j({ runtime: 112, genres: [{ name: "Romance" }, { name: "Comedia" }] });
     return j({ total_pages: 3, results: PELIS.map((t, i) => ({ id: 1000 + i, title: t, release_date: `${2004 + i}-05-01`, poster_path: null, _p: poster(i), overview: "Dos personas se encuentran en el momento menos pensado y aprenden a mirar el mundo de otra manera.", vote_average: 7.4 + i / 10 })) });

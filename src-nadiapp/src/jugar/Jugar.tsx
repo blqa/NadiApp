@@ -3,9 +3,8 @@ import { useCol, useDoc, NUESTRO } from "@/nube";
 import { useYo } from "@/nube/sesion";
 import { ir } from "@/ruta";
 import { cabeza } from "@/corazon/flores";
-import { PARES } from "./EstoAquello";
-import { useHijitos } from "./cuidar";
-import { pancita } from "./hijito";
+import { BANCO, lados, pregunta } from "./esto/preguntas";
+import { comoAnda, fuera, urge, useHijitos } from "./cuidar";
 import { Comida, Mascota } from "./Mascota";
 import { Cabana, Gato, Planta } from "./granjita/Sprites";
 import { estaLista } from "./granjita/tiempo";
@@ -18,8 +17,8 @@ const P = ({ t, c, x, y, k = 1 }: { t: number; c: number; x: number; y: number; 
 export default function Jugar() {
   const yo = useYo(), pc = !!usePC(), [ahora, setAhora] = useState(Date.now()), ps = useCol<Parcela>("granjita/estado/parcelas").valor, hj = useHijitos().valor, eo = useDoc<any>(`${NUESTRO}/juegos/estoaquello`).valor, at = useDoc<any>(`${NUESTRO}/juegos/atrapa`).valor, per = useCol<any>("artifacts/personalidad/public/data/resultados").valor, mt = useCol<any>(`${NUESTRO}/pelis_match`).valor;
   useEffect(() => { const t = setInterval(() => setAhora(Date.now()), 30e3); return () => clearInterval(t); }, []);
-  const vivas = (ps ?? []).filter(p => p.cultivo), listas = vivas.filter(p => estaLista(p, ahora)).length, hambre = (hj ?? []).filter(h => pancita(h.comidaAt, ahora) < .5);
-  const sig = useMemo(() => { const m = eo?.[yo.nombre] ?? {}, i = PARES.findIndex((_, k) => m[k] == null); return PARES[i < 0 ? 0 : i]; }, [eo, yo.nombre]);
+  const vivas = (ps ?? []).filter(p => p.cultivo), listas = vivas.filter(p => estaLista(p, ahora)).length, casa = (hj ?? []).filter(h => !fuera(h, ahora)), hambre = casa.filter(h => h.paseo || urge(h, ahora));
+  const sig = useMemo(() => { const m = eo?.[yo.nombre] ?? {}, i = BANCO.findIndex((_, k) => m[k] == null && !pregunta(k)); return lados(i < 0 ? 0 : i, yo.otro); }, [eo, yo.nombre]);
   const tipo = (n: string) => per?.find((x: any) => x.id === n)?.mbti?.tipo ?? (n === "Luis" ? LUIS_INICIAL.mbti.tipo : "¿?");
   const a = mt?.find((x: any) => x.id === "Nadia")?.si ?? {}, b = mt?.find((x: any) => x.id === "Luis")?.si ?? {}, matches = Object.keys(a).filter(k => b[k]).length;
   return (
@@ -32,8 +31,8 @@ export default function Jugar() {
       </button>
 
       <button type="button" className="j-hijitos" onClick={() => ir("hijitos")}>
-        <span className="fila-h">{(hj ?? []).map(h => <i key={h.id}><Mascota color={h.color} especie={h.especie ?? "lunito"} hambre={pancita(h.comidaAt, ahora) < .5} /></i>)}{!hj?.length && <i><Mascota color="rosa" especie="marcianito" /></i>}</span>
-        <span className="texto-j"><strong>Hijitos</strong><small>{hambre.length ? `${hambre.map(h => h.nombre).join(" y ")} ${hambre.length === 1 ? "tiene" : "tienen"} hambre` : hj?.length ? "Todos comidos y contentos" : "Adopten al primero"}</small></span>
+        <span className="fila-h">{casa.slice(0, 4).map(h => <i key={h.id}><Mascota h={h} hambre={!!urge(h, ahora)} /></i>)}{!hj?.length && <i><Mascota color="rosa" especie="marcianito" /></i>}</span>
+        <span className="texto-j"><strong>Hijitos</strong><small>{hambre.length === 1 ? `${hambre[0].nombre}: ${comoAnda(hambre[0], ahora).toLowerCase()}` : hambre.length ? `${hambre.length} te necesitan` : hj?.length ? "Todos contentos en su casita" : "Adopten al primero"}</small></span>
       </button>
 
       <div className="par-j">
@@ -42,7 +41,7 @@ export default function Jugar() {
       </div>
 
       <div className="marco-esto"><button type="button" className="j-esto" onClick={() => ir("esto")}><span>{sig[0]}</span><span>{sig[1]}</span><b>o</b></button>
-      <p className="pie-j"><strong>¿Esto o aquello?</strong><small>Elijan y vean en qué coinciden</small></p></div>
+      <p className="pie-j"><strong>¿Esto o aquello?</strong><small>Diez nuevas cada día y su resumen de pareja</small></p></div>
 
       <button type="button" className="j-match" onClick={() => ir("match")}><span aria-hidden="true"><i /><i /><i><svg viewBox="0 0 24 24"><path d="M12 20.600S3.400 15.600 2.300 9.900C1.600 6.300 4 3.700 7 3.700c2 0 3.800 1.100 5 3 1.200-1.900 3-3 5-3 3 0 5.400 2.600 4.700 6.200C20.600 15.600 12 20.600 12 20.600Z" fill="#fff" /></svg></i></span><span className="texto-j"><strong>Match de pelis</strong><small>{matches ? `${matches} que los dos quieren ver` : "Deslicen hasta que a los dos les guste la misma"}</small></span></button>
 

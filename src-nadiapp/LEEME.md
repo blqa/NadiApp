@@ -30,8 +30,11 @@ clima con `&clima=61`.
 | `cielo/` | El cielo, los volcanes, la ciudad y las flores de temporada |
 | `hoy/` | La pantalla de inicio y la pregunta del día |
 | `corazon/` | Lo que sale del botón del corazón: notas, dibujos, ramos, ánimos, buzón |
+| `nosotros/biblio/` | Subir y leer libros (PDF, Word, EPUB, texto), portadas y cuentos con voz |
 | `nosotros/` | Historia, cartas, biblioteca, mapa, canciones, razones, vales, sueños, números |
 | `jugar/` | Granjita, hijitos, ruleta, esto o aquello, prado, personalidad |
+| `jugar/esto/preguntas.ts` | Las preguntas de esto o aquello. Las nuevas van **al final** de la lista, porque las respuestas se guardan por número |
+| `jugar/hijito.ts`, `ropa.ts`, `Cuartos.tsx`, `tesoros.tsx` | Especies, colores, comida, ropa, lugares y tesoros de los hijitos |
 | `yo/` | El cuarto: LuNad, NaDinero, deseos, películas, diario y ajustes |
 | `dormir/` | Los sonidos para dormir. `motor.ts` explica cómo siguen sonando con el teléfono bloqueado |
 | `util/suena.ts` | Los sonidos de los botones (se prenden en Ajustes) |

@@ -8,8 +8,7 @@ import { suena } from "@/util/suena";
 import { ir, useRuta } from "@/ruta";
 import { anchoMenu, usePC } from "@/util/pc";
 import { useDormir } from "@/dormir/motor";
-import { pancita } from "./hijito";
-import { PASEO, useAcompanante, useGuardado } from "./cuidar";
+import { PASEO, platica, urge, useAcompanante, useGuardado, type Hijo } from "./cuidar";
 import { Mascota, type Modo } from "./Mascota";
 import { Cuidar } from "./Cuidar";
 
@@ -36,8 +35,8 @@ export function Paseo({ enMenu }: { enMenu?: boolean }) {
   const h = useAcompanante(), no = useGuardado(PASEO) === "no", ruta = useRuta(), pc = usePC(), dor = useDormir();
   const [modo, setModo] = useState<Modo>("quieto"), [dice, setDice] = useState(""), [cuidar, setCuidar] = useState(false), [izq, setIzq] = useState(false);
   const caja = useRef<HTMLDivElement>(null), giro = useRef<HTMLDivElement>(null), cuerpo = useRef<HTMLButtonElement>(null), resb = useRef<HTMLDivElement>(null);
-  const e = useRef({ x: 20 + Math.random() * 90, meta: 0, modo: "quieto" as Modo, espera: 0, visto: Date.now(), hambre: false, acto: null as Acto | null, desde: 0, dir: 1, v: 0, va: false });
-  const hambre = !!h && pancita(h.comidaAt) < .5; e.current.hambre = hambre;
+  const e = useRef({ x: 20 + Math.random() * 90, meta: 0, modo: "quieto" as Modo, espera: 0, visto: Date.now(), hambre: false, acto: null as Acto | null, desde: 0, dir: 1, v: 0, va: false, pide: null as Hijo | null });
+  const u = h ? urge(h) : null, hambre = u === "panza"; e.current.hambre = !!u; e.current.pide = h && u ? h : null;
   const arrullado = !pc && dor.suena && !dor.pausa; // con los sonidos para dormir se acuesta en la capsulita
   const visible = !!h && !no && ruta !== "hoy" && !(enMenu && (ruta === "yo" || ruta.startsWith("hijitos")));
 
@@ -97,7 +96,7 @@ export function Paseo({ enMenu }: { enMenu?: boolean }) {
     id = requestAnimationFrame(cuadro);
     const vivo = () => { s.visto = Date.now(); if (s.modo === "duerme" && !arrullado) { poner("feliz"); decir(alguno(["¡Ya volviste!", "¡Holi!", "¿Ya es de día?"])); tR = window.setTimeout(() => poner("quieto"), 1100); } };
     const evs = ["pointerdown", "scroll", "keydown"]; evs.forEach(n => addEventListener(n, vivo, { passive: true }));
-    const pide = () => { if (s.hambre && s.modo !== "duerme" && !s.acto) decir(alguno(["Tengo hambre…", "¿Me das algo de comer?", "Mi pancita hace grrr"]), 3400); };
+    const pide = () => { if (s.pide && s.modo !== "duerme" && !s.acto) decir(platica(s.pide), 3400); };
     const a = setTimeout(pide, 7000), b = setInterval(pide, 90e3);
     return () => { cancelAnimationFrame(id); clearTimeout(a); clearTimeout(tR); clearInterval(b); clearTimeout(hablar); setDice(""); evs.forEach(n => removeEventListener(n, vivo)); };
   }, [visible, pc, enMenu, arrullado]);
@@ -108,7 +107,7 @@ export function Paseo({ enMenu }: { enMenu?: boolean }) {
       {!pc && <div ref={resb} className="resbaladilla"><Resbaladilla /></div>}
       <div ref={caja} className="paseo">
         {dice && !cuidar && <span className={`dice${izq ? " izq" : ""}`}>{dice}</span>}
-        <button ref={cuerpo} type="button" onClick={() => { if (arrullado) { ir("dormir"); return; } suena("marcianito"); setCuidar(true); }} aria-label={arrullado ? `${h.nombre} está dormido. Ir a Para dormir` : `${h.nombre}: tócalo para cuidarlo`}><div ref={giro} className="giro"><Mascota color={h.color} especie={h.especie ?? "lunito"} modo={modo} hambre={hambre} /></div></button>
+        <button ref={cuerpo} type="button" onClick={() => { if (arrullado) { ir("dormir"); return; } suena("marcianito"); setCuidar(true); }} aria-label={arrullado ? `${h.nombre} está dormido. Ir a Para dormir` : `${h.nombre}: tócalo para cuidarlo`}><div ref={giro} className="giro"><Mascota h={h} modo={modo} hambre={!!u} sucio={u === "limpio"} /></div></button>
       </div>
       <Cuidar h={h} abierta={cuidar} cerrar={() => setCuidar(false)} />
     </>

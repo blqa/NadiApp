@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
-import { NUESTRO, cambiar, mas, poner, useDoc } from "@/nube";
+import { NUESTRO, poner, useDoc } from "@/nube";
 import { useYo } from "@/nube/sesion";
 import { abrirCapa, cerrarCapa, quitarCapa } from "@/ruta";
 import { trabar, usePC } from "@/util/pc";
@@ -11,7 +11,7 @@ import { intentar } from "@/piezas/avisos";
 import { toque } from "@/util/toque";
 import { suena } from "@/util/suena";
 import { Comida, Mascota, type Modo } from "./Mascota";
-import type { Hijo } from "./cuidar";
+import { darDeComer, jugo, type Hijo } from "./cuidar";
 import "./atrapa.css";
 
 type Que = "🍓" | "🍪" | "🍙" | "estrella" | "chile";
@@ -49,7 +49,7 @@ export function Atrapa({ h, cerrar }: { h: Hijo; cerrar: () => void }) {
   }, [fase]);
   useEffect(() => {
     if (fase !== "fin") return; const p = s.current.pts, r = p > (rec?.[yo.nombre] ?? 0); setNuevo(r && p > 0); if (r) { fiesta(7); intentar(poner(ruta, { [yo.nombre]: p })); }
-    if (p > 0) intentar(cambiar(`hijitos/${h.id}`, { carino: mas(Math.min(6, 1 + Math.floor(p / 8))), mimoAt: Date.now(), ...(p >= 8 ? { comidaAt: Date.now(), comidaPor: yo.nombre, ultimaComida: "🍓" } : {}) }));
+    if (p > 0) intentar(jugo(h, Math.min(6, 1 + Math.floor(p / 8))).then(() => (p >= 8 ? darDeComer(h, "🍓") : undefined)));
   }, [fase]); // eslint-disable-line
   return createPortal(
     <div ref={caja} className="atrapa" role="dialog" aria-modal="true" aria-label="Atrapa la comida" onPointerMove={e => { s.current.meta = e.clientX - caja.current!.getBoundingClientRect().left; }} onPointerDown={e => { s.current.meta = e.clientX - caja.current!.getBoundingClientRect().left; }}>
@@ -57,7 +57,7 @@ export function Atrapa({ h, cerrar }: { h: Hijo; cerrar: () => void }) {
       <header><button type="button" className="redondo" onClick={() => cerrarCapa()} aria-label="Salir"><X /></button><b>{puntos}</b><span aria-label={`${vidas} vidas`}>{[0, 1, 2].map(i => <svg key={i} viewBox="0 0 24 24" className={i < vidas ? "" : "sin"}><path d="M12 20.600S3.400 15.600 2.300 9.900C1.600 6.300 4 3.700 7 3.700c2 0 3.800 1.100 5 3 1.200-1.900 3-3 5-3 3 0 5.400 2.600 4.700 6.200C20.600 15.600 12 20.600 12 20.600Z" /></svg>)}</span></header>
       {fase === "juego" && <i className="tiempo" style={{ transform: `scaleX(${seg / 40})` }} />}
       {cosas.map(c => <span key={c.id} className="cae" ref={e => { c.e = e; }} style={{ transform: `translate(${c.x - 23}px, ${c.y - 23}px)` }}><Dib q={c.q} /></span>)}
-      <div ref={pet} className="el-que-atrapa" style={fase === "juego" ? undefined : { left: "calc(50% - 44px)" }}><Mascota color={h.color} especie={h.especie ?? "lunito"} modo={modo} /></div>
+      <div ref={pet} className="el-que-atrapa" style={fase === "juego" ? undefined : { left: "calc(50% - 44px)" }}><Mascota h={h} modo={modo} /></div>
       {fase !== "juego" && <div className="cartel"><h2>{fase === "listo" ? "Atrapa la comida" : nuevo ? "¡Récord!" : s.current.vid <= 0 ? "Mucho picante" : "¡Se acabó el tiempo!"}</h2>
         {fase === "listo" ? <p>Mueve a {h.nombre} con {pc ? "el mouse o con las flechas" : "el dedo"}. La estrella vale cinco. Los chiles quitan una vida.</p> : <p className="marcador"><b>{puntos}</b> {puntos === 1 ? "punto" : "puntos"}</p>}
         <p className="records">Récord de {yo.nombre}: {Math.max(rec?.[yo.nombre] ?? 0, fase === "fin" ? puntos : 0)}. De {yo.otro}: {rec?.[yo.otro] ?? 0}.</p>

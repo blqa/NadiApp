@@ -2,6 +2,7 @@
 .regalo svg { width: 100%; } .regalo > span { display: grid; gap: .15rem; padding: 1rem 1.250rem 1.250rem; } .regalo strong { font-family: var(--rotulo); font-weight: 600; font-size: 1.500rem; line-height: 1.080; } .regalo small { color: var(--tinta-2); font-size: .94rem; line-height: 1.4; }
 .regalo.mes { border-radius: 30px 30px 30px 10px; } .regalo.codigo { border-radius: 30px 10px 30px 30px; }
 .regalo pre { margin: 0; padding: 1.300rem 1.250rem; background: #1a1547; color: #e6defb; font: 500 .95rem/1.55 ui-monospace, "SF Mono", Menlo, monospace; }
+.regalo.codigo { position: relative; background: #ffd1e0; color: #5a1030; } .regalo.codigo small { color: #7a2a4c; } .regalo.codigo pre { background: none; color: #5a1030; font-size: 1.150rem; font-weight: 600; padding: 1.600rem 1.400rem .6rem; } .regalo.codigo pre i { font-style: normal; color: #c2255c; } .regalo.codigo .compu-r { position: absolute; right: 1.300rem; top: 1.100rem; width: 7.200rem; height: auto; transform: rotate(6deg); }
 .regalo.mira { background: none; box-shadow: none; border-top: 1px solid var(--linea); border-radius: 0; } .regalo.mira > span { padding: 1.100rem 0; }
 .llamita { animation: llamita .9s ease-in-out infinite alternate; } @keyframes llamita { to { transform: scale(.86, 1.12) skewX(4deg); } }
 
@@ -12,7 +13,7 @@
   .regalo { margin: 0; } .regalo:hover { transform: translateY(-5px) rotate(-.4deg); }
   .regalo svg { height: 17rem; } .regalo > span { padding: 1.200rem 1.500rem 1.500rem; } .regalo strong { font-size: 1.700rem; }
   .regalo.el-prado { grid-column: span 7; } .regalo.mes { grid-column: span 5; }
-  .regalo.codigo { grid-column: span 5; } .regalo.codigo pre { padding: 1.500rem; }
+  .regalo.codigo { grid-column: span 5; } .regalo.codigo pre { padding: 2rem 1.600rem 1rem; font-size: 1.300rem; } .regalo.codigo .compu-r { width: 8.500rem; height: auto; top: 1.500rem; }
   .regalo.mira { grid-column: span 7; display: grid; grid-template-columns: 14rem 1fr; align-items: center; background: var(--cempa-suave); border: 0; border-radius: 30px 30px 10px 30px; box-shadow: var(--sombra-alta); }
   .regalo.mira > span { padding: 1.500rem 1.500rem 1.500rem .5rem; } .regalo.mira svg { height: auto; width: 10.500rem; margin: 1.500rem auto; }
 }

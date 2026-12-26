@@ -5,6 +5,9 @@ const N = "artifacts/nadiapp/public/data";
 
 export function semillaDatos(): Record<string, any> {
   const d: Record<string, any> = {
+    "hijitos/h3": { nombre: "Xolo", color: "menta", especie: "ajolote", creadoAt: Date.now() - 1 * 864e5, creadoPor: "Luis", nacioAt: Date.now() - 1 * 864e5, comidaAt: Date.now() - 1e6, carino: 30, escena: "playa", ropa: { cuello: "paliacate" } },
+    "hijitos/h4": { nombre: "Chispa", color: "coral", especie: "dragon", creadoAt: Date.now() - 40 * 864e5, creadoPor: "Nadia", comidaAt: Date.now() - 1e6, banoAt: Date.now() - 70 * 3600e3, carino: 1600, escena: "bosque", ropa: { cabeza: "corona", cuello: "capa" }, tesoros: { concha: 2, piedra: 1, estrella: 1 }, cuidados: { Nadia: 40, Luis: 31 }, gustos: { "🍓": 3 } },
+    "hijitos/h5": { nombre: "Michi", color: "noche", especie: "gatito", creadoAt: Date.now() - 30 * 864e5, creadoPor: "Nadia", comidaAt: Date.now() - 1e6, carino: 700, escena: "espacio", paseo: { lugar: "Cuetzalan", desde: Date.now() - 1e6, hasta: Date.now() + 5e6, trae: "concha", por: "Luis" } },
     "hijitos/h1": { nombre: "Copito", color: "cielo", especie: "marcianito", creadoAt: Date.now() - 20 * 864e5, creadoPor: "Nadia", comidaAt: Date.now() - 5 * 3600e3, comidaPor: "Luis", ultimaComida: "🍓", carino: 62 },
     "hijitos/h2": { nombre: "Pancha", color: "rosa", especie: "lunito", creadoAt: Date.now() - 9 * 864e5, creadoPor: "Luis", comidaAt: Date.now() - 1 * 3600e3, comidaPor: "Nadia", ultimaComida: "🍪", carino: 34 },
     "buzon/b1": { uid: "uid-luis", nombre: "Luis", texto: "Dejé pan dulce en tu casa. El de concha es tuyo.", creado: ts(3) },
@@ -55,7 +58,9 @@ export function semillaDatos(): Record<string, any> {
     [`${N}/vales/v2`]: { de: "Luis", para: "Nadia", titulo: "Hoy tú eliges la peli", icono: "peli", creado: Date.now() - 8e8, usado: Date.now() - 1e8 },
     [`${N}/vales/v3`]: { de: "Nadia", para: "Luis", titulo: "Desayuno en la cama", icono: "comida", creado: Date.now() - 7e8 },
     [`${N}/recuerdos/r1`]: { fecha: hace(12), titulo: "Tarde de prueba", texto: "Un recuerdo inventado para ver cómo queda en la historia.", por: "Nadia", fotos: [], creado: Date.now() - 1e9 },
-    [`${N}/juegos/estoaquello`]: { Luis: { "0": 0, "1": 1, "2": 0, "3": 1, "4": 0, "5": 0 }, Nadia: { "0": 0, "1": 0, "2": 0 } },
+    [`${N}/juegos/estoaquello`]: { Luis: Object.fromEntries(Array.from({ length: 300 }, (_, i) => [String((i * 2) % 581), (i * 7 % 11) < 6 ? 0 : 1])), Nadia: Object.fromEntries(Array.from({ length: 170 }, (_, i) => [String((i * 3) % 581), (i * 5 % 13) < 8 ? 0 : 1]).concat(Array.from({ length: 41 }, (_, i) => [String(540 + i), i % 3 ? 0 : 1]))) },
+    [`${N}/juegos/esto_dias`]: { [hace(1)]: { q: [0, 6, 12, 18, 24, 30, 36, 42, 48, 54] }, [hace(2)]: { q: [60, 66, 72, 78, 84, 90, 96, 102, 108, 114], m: { i: 66, v: 1, por: "Luis" } } },
+    [`${N}/juegos/esto_adivina`]: { Luis: { "0": 0, "3": 1, "6": 0, "9": 1 } },
     [`${N}/pelis_match/Luis`]: { si: { 1001: { t: "Orgullo y prejuicio", y: "2005" }, 1003: { t: "La La Land", y: "2007" } }, no: { 1002: true } },
     "artifacts/nadiapp-b44ae/users/uid-nadia/ratings/1000": { movieId: 1000, title: "Coco", posterUrl: "", year: "2017", rating: 5, review: "Lloré con la abuelita", timestamp: Date.now() - 4e8 },
     "artifacts/nadiapp-b44ae/public/data/community_ratings/1000_uid-nadia": { movieId: 1000, title: "Coco", posterUrl: "", year: "2017", rating: 5, review: "Lloré con la abuelita", timestamp: Date.now() - 4e8, userId: "uid-nadia", username: "Nadia" },

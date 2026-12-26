@@ -46,6 +46,12 @@ estando dentro de la sesión.
 | Sueños y canciones de antes | `compartido/suenos`, `compartido/dedicadas` | Los dos |
 | Granjita e hijitos | `granjita/…`, `hijitos/{id}` | Los dos |
 | Recuerdos, fotos, cartas, ánimos, vales, razones, canciones, juegos | `artifacts/nadiapp/public/data/…` | Los dos |
+| Cambios a los lugares del mapa | `artifacts/nadiapp/public/data/lugares/historia` (los de un recuerdo, en el propio recuerdo) | Los dos |
+| Libros y cuentos que suben | `…/biblioteca/{id}` (la portada), `…/biblioteca_texto` (el texto, en pedazos) | Los dos; los que tienen fecha se abren ese día |
+| Cuentos grabados con su voz | `…/biblioteca_voces` y `…/biblioteca_voz` (el audio, en pedazos) | Los dos |
+| La carta de Detrás del código | `…/textos/detras` | Los dos |
+| Esto o aquello | `…/juegos/esto_dias` (las 10 de cada día), `…/juegos/estoaquello` (respuestas), `…/juegos/esto_adivina` | Los dos |
+| Diario y tesoros de los hijitos | `…/hijitos_diario/{id}` | Los dos |
 | Invitación (`invite.html`) | Nada, y **no pide sesión** | Quien tenga el enlace |
 
 Las fotos se achican en el teléfono antes de subirse y se guardan en

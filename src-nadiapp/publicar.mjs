@@ -15,7 +15,7 @@ for (const f of ["index.html", "manifest.webmanifest"]) cpSync(join(dist, f), jo
 
 /* 2. Lo que se guarda en el teléfono para abrir sin internet */
 const sirve = f => !/latin-ext|vietnamese|cyrillic|greek/.test(f);
-const todos = readdirSync(join(raiz, "app")).filter(sirve).sort().map(f => `./app/${f}`), sonidos = todos.filter(f => f.endsWith(".mp3")), archivos = todos.filter(f => !f.endsWith(".mp3")); // los sonidos pesan: se bajan solo si se usan
+const todos = readdirSync(join(raiz, "app")).filter(sirve).sort().map(f => `./app/${f}`), sonidos = todos.filter(f => f.endsWith(".mp3")), archivos = todos.filter(f => !f.endsWith(".mp3") && !f.startsWith("./app/pdf")); // los sonidos y el lector de PDF pesan: se bajan solo si se usan
 const contenido = readdirSync(join(raiz, "contenido")).filter(f => f.endsWith(".js")).map(f => `./contenido/${f}`);
 const huella = createHash("sha256"); for (const f of ["./index.html", ...archivos]) huella.update(readFileSync(join(raiz, f)));
 const version = huella.digest("hex").slice(0, 10);

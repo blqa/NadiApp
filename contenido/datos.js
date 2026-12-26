@@ -217,7 +217,7 @@ window.DATOS = {
     {
       fecha: "21 de septiembre de 2026",
       titulo: "El cumpleaños de tu abuelito",
-      lugar: [19.4087, -99.5298, "Xonacatlán, Estado de México"],
+      lugar: [19.6228, -97.6094, "Xonacatlán, Puebla"],
       foto: "https://i.imgur.com/dp8yote.png",
       texto: "En Xonacatlán, con toda tu familia."
     },

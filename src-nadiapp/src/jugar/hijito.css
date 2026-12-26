@@ -43,3 +43,13 @@
 .hj-corazones i { position: absolute; font-style: normal; color: #ff6f9a; font-size: 14px; animation: hj-corazon 1.3s ease-out forwards; }
 @keyframes hj-corazon { from { opacity: 1; transform: translate(0, 0) scale(.6); } to { opacity: 0; transform: translate(var(--x, 0), -34px) scale(1.2); } }
 @media (prefers-reduced-motion: reduce) { .hj *, .hj { animation: none !important; } }
+
+/* Colas, alas, mugre, chupón… (lo que cada especie trae) */
+.hj .hj-mugre { opacity: 0; transition: opacity .8s; } .hj.hj-sucio .hj-mugre { opacity: .42; }
+.hj .hj-cola { transform-origin: 48px 57px; animation: hj-cola 1.9s ease-in-out infinite; } @keyframes hj-cola { 50% { transform: rotate(9deg); } }
+.hj .hj-ala-i { transform-origin: 14px 40px; animation: hj-ala 1.500s ease-in-out infinite; } .hj .hj-ala-d { transform-origin: 50px 40px; animation: hj-ala-d 1.500s ease-in-out infinite; } @keyframes hj-ala { 50% { transform: rotate(16deg) scaleX(.86); } } @keyframes hj-ala-d { 50% { transform: rotate(-16deg) scaleX(.86); } }
+.hj.hj-camina .hj-ala, .hj.hj-feliz .hj-ala { animation-duration: .32s; }
+.hj .hj-flota .hj-cuerpo-todo { animation: hj-flota 3s ease-in-out infinite; } @keyframes hj-flota { 50% { transform: translateY(-3.500px); } } .hj .hj-flota .hj-sombra { animation: hj-sombra 3s ease-in-out infinite; transform-origin: 32px 63px; } @keyframes hj-sombra { 50% { transform: scale(.82); } }
+.hj.hj-feliz .hj-chupon, .hj.hj-come .hj-chupon { display: none; }
+.hj .hj-capa { transform-origin: 32px 42px; animation: hj-capa 2.600s ease-in-out infinite; } @keyframes hj-capa { 50% { transform: scaleX(1.050) skewX(2deg); } }
+.hj .hj-aureola { animation: hj-respira 2.400s ease-in-out infinite; transform-origin: 32px 6px; }

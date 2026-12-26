@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AlarmClock, Bookmark, BookmarkCheck, ChevronLeft, LockKeyhole, Moon, Pause, Play } from "lucide-react";
 import { agregar, ahora, mio, quitar, useCol } from "@/nube";
 import { useYo } from "@/nube/sesion";
+import { ir } from "@/ruta";
 import { atras } from "@/ruta";
 import { avisar, intentar } from "@/piezas/avisos";
 import { Hoja, Seguro } from "@/piezas/Hoja";
@@ -59,6 +60,7 @@ export default function Dormir() {
         <section><h2>Mezclas</h2>
           <div className="d-mezclas">{hechas.map(x => <button key={x.id} type="button" aria-pressed={iguales(x.m, d.mezcla)} onClick={() => { toque(8); cambia(x.m); }}><Racimo ids={(Object.entries(x.m) as [Id, number][]).sort((a, b) => b[1] - a[1]).map(([k]) => k)} /><span>{x.n}</span></button>)}</div>
         </section>
+        <button type="button" className="d-cuento" onClick={() => ir("biblioteca/cuentos")}><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 18C24 11 13 10 5 12V50C13 48 24 49 32 56C40 49 51 48 59 50V12C51 10 40 11 32 18Z" fill="#fff6dc" /><path d="M32 18V56" stroke="#c9b48a" strokeWidth="2.500" /><path d="M46 21A8 8 0 1 0 51 34A7 7 0 0 1 46 21Z" fill="#ffb62e" /><path d="M12 24H24M12 31H24M12 38H20" stroke="#c9b48a" strokeWidth="2.500" strokeLinecap="round" /></svg><span><b>¿Un cuento antes?</b><small>Que te lo lean con sonidos de fondo</small></span></button>
         <section className="d-hazla"><h2>Haz la tuya</h2><p className="tenue">Toca un sonido para prenderlo. Deslízalo para subirle o bajarle.</p>
           {GRUPOS.map(g => <div key={g.n} className="d-grupo"><h3>{g.n}</h3><div className="d-sonidos">{g.ids.map(id => <Sonido key={id} id={id} v={d.mezcla[id] ?? 0} baja={d.bajando.includes(id)} />)}</div></div>)}
         </section>

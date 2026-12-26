@@ -1,3 +1,4 @@
+import type { Figura } from "@/jugar/Mascota";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { cieloDe, formaLuna, temporada, type Cielo } from "./astro";
@@ -22,7 +23,7 @@ function enCorazon(i: number, n: number) {
 }
 
 export function Mirador({ dias, doradas = [], mascota, children, alto, quieto, fiesta, alTocarMascota }: {
-  dias: number; doradas?: Dorada[]; mascota?: { color: string; especie?: string } | null; children?: ReactNode; alto?: string; quieto?: boolean; fiesta?: boolean; alTocarMascota?: () => void;
+  dias: number; doradas?: Dorada[]; mascota?: Figura | null; children?: ReactNode; alto?: string; quieto?: boolean; fiesta?: boolean; alTocarMascota?: () => void;
 }) {
   const caja = useRef<HTMLDivElement>(null), lienzo = useRef<HTMLCanvasElement>(null), frente = useRef<HTMLCanvasElement>(null);
   const sol = useRef<HTMLDivElement>(null), luna = useRef<HTMLDivElement>(null), sombraLuna = useRef<SVGPathElement>(null), horaEl = useRef<HTMLDivElement>(null);

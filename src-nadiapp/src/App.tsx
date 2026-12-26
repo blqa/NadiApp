@@ -36,6 +36,7 @@ const LUGARES: Record<string, Lugar> = {
   canciones: { traer: () => import("./nosotros/Canciones") },
   vales: { traer: () => import("./nosotros/Vales") },
   codigo: { traer: () => import("./nosotros/Codigo") },
+  detras: { traer: () => import("./nosotros/Detras") },
   buzon: { traer: () => import("./corazon/Buzon") },
   pregunta: { traer: () => import("./hoy/Pregunta") },
   animos: { traer: () => import("./corazon/Animos") },
@@ -64,7 +65,7 @@ alPreparar(ruta => traer(ruta.split("/")[0]));
 /** A qué pestaña pertenece cada pantalla */
 const TAB: Record<string, string> = {
   hoy: "hoy", pregunta: "hoy", animos: "hoy",
-  nosotros: "nosotros", historia: "nosotros", mapa: "nosotros", numeros: "nosotros", suenos: "nosotros", cartas: "nosotros", biblioteca: "nosotros", razones: "nosotros", canciones: "nosotros", vales: "nosotros", codigo: "nosotros", cumple: "nosotros",
+  nosotros: "nosotros", historia: "nosotros", mapa: "nosotros", numeros: "nosotros", suenos: "nosotros", cartas: "nosotros", biblioteca: "nosotros", razones: "nosotros", canciones: "nosotros", vales: "nosotros", codigo: "nosotros", detras: "nosotros", cumple: "nosotros",
   jugar: "jugar", hijitos: "jugar", ruleta: "jugar", esto: "jugar", personalidad: "jugar", granjita: "jugar", prado: "jugar", match: "jugar",
   yo: "yo", ajustes: "yo", diario: "yo", deseos: "yo", pelis: "yo", luna: "yo", nadinero: "yo", dormir: "yo",
 };
