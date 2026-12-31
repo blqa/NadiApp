@@ -39,3 +39,6 @@
 .sh-botones { display: flex; gap: .4rem; margin-top: .35rem; }
 .sh-botones button { padding: .4rem .8rem; border-radius: 999px; font-size: .85rem; font-weight: 700; background: #fff9; color: inherit; } :root[data-tema=noche] .sh-botones button { background: #ffffff1a; }
 .sh-botones button:active { transform: scale(.94); }
+.ln-cuantos { margin: -.3rem 0 .9rem; color: var(--tinta-2); font-size: .92rem; }
+.ln-grupo { margin-bottom: 1.100rem; } .ln-grupo h4 { margin: 0 0 .5rem; font-size: .82rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--yo); }
+.sh-botones { flex-wrap: wrap; }

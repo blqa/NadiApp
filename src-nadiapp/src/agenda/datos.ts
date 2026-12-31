@@ -37,7 +37,7 @@ export const R = {
   reinicio: () => `${mio()}/planReinicio`,
 };
 
-export const CATS: [string, string, string][] = [["yo", "Para mí", "🌷"], ["salud", "Salud", "💪"], ["dinero", "Dinero", "🪙"], ["estudio", "Estudio", "📚"], ["trabajo", "Trabajo", "💼"], ["nosotros", "Nosotros", "💞"], ["casa", "Casa", "🏡"]];
+export const CATS: [string, string, string][] = [["yo", "Para mí", "🌷"], ["salud", "Salud", "💪"], ["dinero", "Dinero", "🪙"], ["estudio", "Estudio", "📚"], ["trabajo", "Trabajo", "💼"], ["casa", "Casa", "🏡"]];
 export const catDe = (k: string) => CATS.find(c => c[0] === k) ?? CATS[0];
 export const COLORES_NOTA = ["#ffd6e5", "#e4d8fd", "#d2f4e8", "#fdeac0", "#d5e8f8", "#ffe1cf"];
 export const EMOJIS = ["✨", "🌸", "🏡", "✈️", "📚", "💪", "🪙", "🎓", "💞", "🐾", "🌙", "☀️", "🎨", "🍓", "🌊", "🏆"];

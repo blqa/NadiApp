@@ -98,7 +98,7 @@ export function DelDia({ plan, dia }: { plan: P; dia: string }) {
 }
 
 function Palabra({ antes, listo }: { antes?: string; listo: (p: string) => void }) {
-  const [t, setT] = useState(antes ?? ""), ideas = ["calma", "valiente", "crecer", "juntos", "luz", "constancia", "disfrutar", "libre"];
+  const [t, setT] = useState(antes ?? ""), ideas = ["calma", "valiente", "crecer", "paz", "luz", "constancia", "disfrutar", "libre"];
   return (
     <form onSubmit={e => { e.preventDefault(); listo(t.trim().slice(0, 24)); toque([10, 40, 14]); }}>
       <label className="campo"><span>Una palabra que te guíe este año</span><input className="caja" value={t} maxLength={24} onChange={e => setT(e.target.value)} placeholder="Por ejemplo: calma" autoComplete="off" enterKeyHint="done" /></label>
