@@ -1,0 +1,41 @@
+/* Lo nuevo (botones en el cielo) y los "¿Sabías que…?" */
+.cielo-botones { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .85rem; pointer-events: auto; text-shadow: none; }
+.cielo-boton { position: relative; display: inline-flex; align-items: center; gap: .42rem; min-height: 2.700rem; padding: .5rem 1rem .5rem .8rem; border-radius: 999px; font-size: .95rem; font-weight: 700; text-decoration: none; color: var(--tinta); background: color-mix(in srgb, #fff 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 8px 22px -10px #0007; transition: transform .2s var(--resorte); }
+.cielo-boton svg { width: 1.150rem; height: 1.150rem; color: var(--yo); }
+.cielo-boton:active { transform: scale(.93); }
+.cielo-boton.nuevo { color: #fff; background: linear-gradient(120deg, #ff6fa5, #b56cff); }
+.cielo-boton.nuevo svg { color: #fff; }
+.cielo-boton.nuevo.sin-ver { animation: ln-late 2.4s ease-in-out infinite; }
+.cielo-boton i { position: absolute; top: -.15rem; right: -.1rem; width: .8rem; height: .8rem; border-radius: 50%; background: #ffd23f; box-shadow: 0 0 0 2.5px #fff; }
+@keyframes ln-late { 0%, 100% { box-shadow: 0 8px 22px -10px #0007, 0 0 0 0 #ff6fa580; } 50% { box-shadow: 0 8px 22px -10px #0007, 0 0 0 .5rem #ff6fa500; } }
+:root[data-tema=noche] .cielo-boton:not(.nuevo) { color: #fff; background: color-mix(in srgb, #1d1636 70%, transparent); }
+:root[data-tema=noche] .cielo-boton:not(.nuevo) svg { color: #ffb3cf; }
+@media (hover: hover) { .cielo-boton:hover { transform: translateY(-2px); } }
+@media (prefers-reduced-motion: reduce) { .cielo-boton.nuevo.sin-ver { animation: none; } }
+
+/* La hoja de Lo nuevo */
+.ln-lista { display: grid; gap: .75rem; margin: 0 0 1.400rem; padding: 0; list-style: none; }
+.ln-lista li { display: flex; gap: .85rem; padding: .95rem 1rem; border-radius: 22px; background: var(--hoja-2); }
+.ln-icono { flex: none; display: grid; place-items: center; width: 2.700rem; height: 2.700rem; border-radius: 16px; color: #fff; background: linear-gradient(140deg, #ff6fa5, #b56cff); }
+.ln-icono svg { width: 1.350rem; height: 1.350rem; }
+.ln-texto { display: grid; gap: .25rem; } .ln-texto b { font-family: var(--rotulo); font-size: 1.180rem; font-weight: 600; } .ln-texto small { color: var(--tinta-2); font-size: .92rem; line-height: 1.4; }
+.ln-ir { justify-self: start; display: inline-flex; align-items: center; gap: .15rem; margin-top: .3rem; padding: .35rem .2rem; font-size: .9rem; font-weight: 700; color: var(--yo); }
+.ln-ir svg { width: 1rem; height: 1rem; }
+.ln-sabias-t { display: flex; align-items: center; gap: .45rem; margin: 0 0 .7rem; font-size: 1.250rem; scroll-margin-top: 1rem; } .ln-sabias-t svg { width: 1.300rem; color: #e8a10c; }
+.ln-sabias { display: grid; gap: .55rem; margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.ln-sabias li { counter-increment: s; position: relative; padding: .75rem .95rem .75rem 2.650rem; border-radius: 18px; background: var(--hoja-2); line-height: 1.42; font-size: .95rem; }
+.ln-sabias li::before { content: counter(s); position: absolute; left: .8rem; top: .78rem; display: grid; place-items: center; width: 1.350rem; height: 1.350rem; border-radius: 50%; font-size: .72rem; font-weight: 800; color: #7a4a00; background: #ffe28a; }
+.ln-sabias .ln-ir { display: flex; margin-top: .2rem; }
+
+/* La tarjeta de Hoy */
+.sabias-hoy { display: flex; gap: .85rem; align-items: flex-start; padding: 1.050rem 1.100rem; border-radius: 26px; background: linear-gradient(135deg, #fff7d6, #ffe9f2); color: #3a2a1a; box-shadow: var(--sombra); }
+:root[data-tema=noche] .sabias-hoy { background: linear-gradient(135deg, #3a2f5c, #2b2148); color: var(--tinta); }
+.sh-foco { flex: none; display: grid; place-items: center; width: 2.800rem; height: 2.800rem; border-radius: 50%; background: #ffd23f; color: #6b4300; box-shadow: 0 0 18px #ffd23f88; }
+.sh-foco svg { width: 1.400rem; height: 1.400rem; }
+.sh-texto { display: grid; gap: .3rem; min-width: 0; }
+.sh-texto small { font-size: .8rem; font-weight: 800; letter-spacing: .03em; color: #b06a00; } :root[data-tema=noche] .sh-texto small { color: #ffd23f; }
+.sh-texto p { margin: 0; font-size: 1rem; line-height: 1.42; animation: ln-entra .35s var(--resorte); }
+@keyframes ln-entra { from { opacity: 0; transform: translateY(4px); } }
+.sh-botones { display: flex; gap: .4rem; margin-top: .35rem; }
+.sh-botones button { padding: .4rem .8rem; border-radius: 999px; font-size: .85rem; font-weight: 700; background: #fff9; color: inherit; } :root[data-tema=noche] .sh-botones button { background: #ffffff1a; }
+.sh-botones button:active { transform: scale(.94); }

@@ -1,1 +1,0 @@
-import{t}from"./createLucideIcon-CIjdtEJ7.js";var e={name:`chevron-right`,size:24,node:[[`path`,{d:`m9 18 6-6-6-6`,key:`mthhwq`}]]};e.node;var n=t(e);export{n as t};

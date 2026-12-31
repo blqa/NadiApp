@@ -19,7 +19,9 @@ import { useMedia, usePC } from "@/util/pc";
 import { YaDormir } from "@/dormir/YaDormir";
 import { doradasDe, linea, type Punto, type Recuerdo } from "./doradas";
 import { preguntaDe, useRespuestas } from "./pregunta";
+import { BotonesDelCielo, SabiasHoy } from "./LoNuevo";
 import "./hoy.css";
+import "./lo-nuevo.css";
 
 const MiLuna = lazy(() => import("@/yo/luna/Mini"));
 const MiDinero = lazy(() => import("@/yo/nadinero/Mini"));
@@ -29,9 +31,9 @@ const Patio = lazy(() => import("./Patio"));
 
 /* En qué orden va cada cosa: en el teléfono una debajo de otra, en la computadora por columnas */
 const COLUMNAS: Record<string, string[][]> = {
-  enorme: [["pregunta", "esto", "razon"], ["recuerdo"], ["viene"], ["avisos", "dormir", "plan", "animos", "minis", "patio"]],
-  grande: [["pregunta", "esto", "viene"], ["recuerdo", "razon"], ["avisos", "dormir", "plan", "animos", "minis", "patio"]],
-  media: [["pregunta", "esto", "recuerdo", "razon"], ["avisos", "dormir", "plan", "animos", "minis", "patio", "viene"]],
+  enorme: [["pregunta", "sabias", "esto", "razon"], ["recuerdo"], ["viene"], ["avisos", "dormir", "plan", "animos", "minis", "patio"]],
+  grande: [["pregunta", "sabias", "esto", "viene"], ["recuerdo", "razon"], ["avisos", "dormir", "plan", "animos", "minis", "patio"]],
+  media: [["pregunta", "sabias", "esto", "recuerdo", "razon"], ["avisos", "dormir", "plan", "animos", "minis", "patio", "viene"]],
 };
 
 /** La frase debajo del saludo: lo más importante de este momento */
@@ -63,6 +65,7 @@ export default function Hoy() {
     plan: !yo.esLuis && <a key="plan" className="ir-agenda" href="./agenda2027/"><svg viewBox="0 0 64 50" aria-hidden="true"><path d="M2 48L32 4L62 48Z" fill="#f6b4cf" /><path d="M32 4L25 14Q28 12 30 15Q32 12 34 15Q36 12 39 14Z" fill="#fff" /><path d="M12 46Q24 40 22 32T34 22" fill="none" stroke="#fff" strokeWidth="2" strokeDasharray=".1 5" strokeLinecap="round" /></svg><span><b>Tu agenda 2027</b><small>Tus metas, tu calendario y tus sueños</small></span></a>,
     minis: !yo.esLuis && <Suspense key="minis" fallback={<div className="minis" />}><div className="minis"><MiLuna /><MiDinero /></div></Suspense>,
     pregunta: <PreguntaDeHoy key="pregunta" />,
+    sabias: <SabiasHoy key="sabias" />,
     esto: <Suspense key="esto" fallback={null}><EstoHoy /></Suspense>,
     recuerdo: <RecuerdoDeHoy key="recuerdo" puntos={puntos} />,
     patio: <Suspense key="patio" fallback={<div style={{ height: "17rem" }} />}><Patio /></Suspense>,
@@ -74,9 +77,10 @@ export default function Hoy() {
       <Mirador dias={diasJuntos().total} doradas={doradas} mascota={h} fiesta={fr.fiesta} alTocarMascota={() => setCuidar(true)}>
         <h1>{saludo()}, {yo.nombre}</h1>
         <p>{fr.f} {fr.cielo}</p>
+        <BotonesDelCielo />
       </Mirador>
       <div className="hoy-abajo">
-        {columnas ? columnas.map((c, i) => <div key={i} className="col">{c.map(k => P[k])}</div>) : ["avisos", "animos", "dormir", "plan", "minis", "pregunta", "esto", "recuerdo", "patio", "viene", "razon"].map(k => P[k])}
+        {columnas ? columnas.map((c, i) => <div key={i} className="col">{c.map(k => P[k])}</div>) : ["avisos", "animos", "dormir", "plan", "minis", "pregunta", "sabias", "esto", "recuerdo", "patio", "viene", "razon"].map(k => P[k])}
       </div>
       <Cuidar h={h ?? null} abierta={cuidar} cerrar={() => setCuidar(false)} />
     </main>
