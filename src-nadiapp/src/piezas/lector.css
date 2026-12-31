@@ -62,3 +62,4 @@
   .lector .indice.fijo button:hover { background: color-mix(in srgb, var(--letra-c) 7%, transparent); color: var(--letra-c); }
   .lector .indice.fijo button[aria-current] { background: color-mix(in srgb, var(--cempa-vivo) 26%, transparent); color: var(--letra-c); font-weight: 640; }
 }
+.lector footer.con-barra { padding-bottom: .45rem; padding-top: .45rem; font-size: .8rem; }

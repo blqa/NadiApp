@@ -61,8 +61,8 @@ export function Lector({ titulo, sobre, html, clave, noche, tipo = "libro", cerr
           {pie && <div className="al-pie">{pie}</div>}
         </div>
       </div>
+      {tipo === "libro" && html && <footer className={barra ? "con-barra" : undefined}><i style={{ transform: `scaleX(${r})` }} /><span>{r >= .995 ? "Terminaste" : (min > 90 ? `Faltan como ${Math.round(min / 60)} horas` : `Faltan como ${min} min`)}</span></footer>}
       {barra}
-      {tipo === "libro" && html && !barra && <footer><i style={{ transform: `scaleX(${r})` }} /><span>{r >= .995 ? "Terminaste" : (min > 90 ? `Faltan como ${Math.round(min / 60)} horas` : `Faltan como ${min} min`)}</span></footer>}
       {fijo && <nav className="indice fijo" aria-label="Capítulos">{caps.map((c, i) => <button key={i} type="button" aria-current={voy === i || undefined} onClick={() => capitulo(i)}>{c}</button>)}</nav>}
       <AnimatePresence>{indice && !fijo && <motion.nav className="indice" initial={{ opacity: 0, y: -10, scale: .97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .18 }}>{caps.map((c, i) => <button key={i} type="button" onClick={() => { setIndice(false); capitulo(i); }}>{c}</button>)}</motion.nav>}</AnimatePresence>
     </motion.div></>, document.body);

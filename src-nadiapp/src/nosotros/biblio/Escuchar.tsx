@@ -1,7 +1,9 @@
-/* La barrita de abajo de un cuento: oírlo (con la voz de alguno de los dos o que lo lea el teléfono),
-   ponerle sonidos de fondo y grabarlo. */
+/* La barrita de abajo de un libro o un cuento: oírlo (con la voz de alguno de los dos o con el narrador),
+   escoger la voz del narrador, ponerle sonidos de fondo y, en los cuentos, grabarlo. */
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AudioLines, CloudRain, FileAudio, Mic, Pause, Play, RotateCcw, Square, Trash2, X } from "lucide-react";
+import { AudioLines, Check, CloudRain, FileAudio, Mic, Pause, Play, RotateCcw, Sparkles, Square, Trash2, Volume2, X } from "lucide-react";
+import { Hoja } from "@/piezas/Hoja";
+import { comoMejorar, esBonita, nombreVoz, ponGusto, probar, useLeer, useNarrador, VELOCIDADES } from "./narrador";
 import { useYo } from "@/nube/sesion";
 import { avisar, intentar } from "@/piezas/avisos";
 import { fiesta } from "@/piezas/chispas";
@@ -12,21 +14,6 @@ import { contarle } from "@/avisos/cartero";
 
 const reloj = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const TOPE_MIN = 15, TOPE_MB = 7;
-
-/* ---------- Que lo lea el teléfono ---------- */
-const mejorVoz = () => { const v = speechSynthesis.getVoices().filter(x => /^es/i.test(x.lang)), de = (r: RegExp) => v.find(x => r.test(x.name + " " + x.lang)); return de(/(natural|premium|mejorada|enhanced).*es-MX/i) ?? de(/paulina|dalia|sabina|google.*es-US/i) ?? de(/es[-_]MX/i) ?? de(/es[-_](US|419)/i) ?? v[0]; };
-function useLeer(texto: string) {
-  const hay = "speechSynthesis" in window, frases = useMemo(() => texto.replace(/^# /gm, "").replace(/\*/g, "").split(/\n+/).flatMap(p => (p.match(/[^.!?…]+[.!?…]*["”»)]*\s*/g) ?? [p]).reduce<string[]>((r, x) => { const u = r[r.length - 1]; if (u && (u + x).length < 190) r[r.length - 1] = u + x; else r.push(x); return r; }, [])).map(x => x.trim()).filter(Boolean), [texto]);
-  const [i, setI] = useState(0), [va, setVa] = useState(false), turno = useRef(0);
-  const para = () => { turno.current++; speechSynthesis.cancel(); setVa(false); };
-  const lee = (de: number) => {
-    const t = ++turno.current; speechSynthesis.cancel(); if (de >= frases.length) { setVa(false); setI(0); return; } setVa(true); setI(de);
-    const u = new SpeechSynthesisUtterance(frases[de]), v = mejorVoz(); if (v) u.voice = v; u.lang = v?.lang ?? "es-MX"; u.rate = .9;
-    u.onend = () => { if (t === turno.current) lee(de + 1); }; u.onerror = () => { if (t === turno.current) setVa(false); }; speechSynthesis.speak(u);
-  };
-  useEffect(() => { if (hay) speechSynthesis.getVoices(); return () => { turno.current++; if (hay) speechSynthesis.cancel(); }; }, []); // eslint-disable-line
-  return { hay, va, p: frases.length ? i / frases.length : 0, toca: () => (va ? para() : lee(i)) };
-}
 
 /* ---------- Con su voz ---------- */
 function useVoz(clave: string, voz: Voz | undefined, titulo: string) {
@@ -46,21 +33,42 @@ function useVoz(clave: string, voz: Voz | undefined, titulo: string) {
   return { ...e, toca, ir: (p: number) => { if (a.current && voz) a.current.currentTime = p * voz.seg; } };
 }
 
-export function Escuchar({ clave, titulo, texto, voz }: { clave: string; titulo: string; texto: string; voz?: Voz }) {
-  const yo = useYo(), l = useLeer(texto), v = useVoz(clave, voz, titulo), d = useDormir(), [graba, setGraba] = useState(false), fondo = d.suena && !d.pausa;
+export function Escuchar({ clave, titulo, texto, voz, grabar = true }: { clave: string; titulo: string; texto: string; voz?: Voz; grabar?: boolean }) {
+  const yo = useYo(), l = useLeer(texto, clave), v = useVoz(clave, voz, titulo), d = useDormir(), [graba, setGraba] = useState(false), [voces, setVoces] = useState(false), { elegida } = useNarrador(), fondo = d.suena && !d.pausa;
   if (graba) return <Grabadora clave={clave} vieja={voz} cerrar={() => setGraba(false)} />;
-  const va = voz ? v.va : l.va, p = voz ? v.t / Math.max(1, voz.seg) : l.p;
+  const va = voz ? v.va : l.va, p = voz ? v.t / Math.max(1, voz.seg) : l.p, quien = elegida ? nombreVoz(elegida).n : "el teléfono";
   return (
     <div className="oir">
-      {(voz || l.hay) && <button type="button" className="oir-toca" data-mudo disabled={!!voz && !v.listo} onClick={() => { toque(8); voz ? v.toca() : l.toca(); }} aria-label={va ? "Pausa" : "Oír el cuento"}>{va ? <Pause fill="currentColor" /> : <Play fill="currentColor" />}</button>}
+      {(voz || l.hay) && <button type="button" className="oir-toca" data-mudo disabled={!!voz && !v.listo} onClick={() => { toque(8); voz ? v.toca() : l.toca(); }} aria-label={va ? "Pausa" : grabar ? "Oír el cuento" : "Oír el libro"}>{va ? <Pause fill="currentColor" /> : <Play fill="currentColor" />}</button>}
       <div className="oir-medio">
-        <b>{voz ? (voz.por === yo.nombre ? "Con tu voz" : `Con la voz de ${voz.por}`) : l.hay ? "Que me lo lea" : "Grábalo con tu voz"}</b>
-        {voz ? <input type="range" className="oir-barra" min={0} max={1000} value={Math.round(Math.min(1, p) * 1000)} style={{ ["--p" as any]: Math.min(1, p) }} onChange={e => v.ir(Number(e.target.value) / 1000)} aria-label="Avance" /> : <i className="oir-barra" style={{ ["--p" as any]: p }} />}
-        <small>{voz ? (v.mal ? "No cargó. Revisa tu internet" : v.listo ? `${reloj(v.t)} de ${reloj(voz.seg)}` : "Cargando…") : l.va ? "Leyendo…" : `O grábalo para que ${yo.otro} lo oiga con tu voz`}</small>
+        <b>{voz ? (voz.por === yo.nombre ? "Con tu voz" : `Con la voz de ${voz.por}`) : l.hay ? (l.va ? `Te lo lee ${quien}` : l.empezado ? "Seguir donde ibas" : grabar ? "Que me lo lea" : "Que me lo lean") : "Grábalo con tu voz"}</b>
+        {voz ? <input type="range" className="oir-barra" min={0} max={1000} value={Math.round(Math.min(1, p) * 1000)} style={{ ["--p" as any]: Math.min(1, p) }} onChange={e => v.ir(Number(e.target.value) / 1000)} aria-label="Avance" />
+          : l.hay ? <input type="range" className="oir-barra" min={0} max={1000} value={Math.round(Math.min(1, p) * 1000)} style={{ ["--p" as any]: Math.min(1, p) }} onChange={e => l.ir(Number(e.target.value) / 1000)} aria-label="Avance" /> : <i className="oir-barra" style={{ ["--p" as any]: p }} />}
+        <small>{voz ? (v.mal ? "No cargó. Revisa tu internet" : v.listo ? `${reloj(v.t)} de ${reloj(voz.seg)}` : "Cargando…") : l.hay ? (l.va ? `Va en ${Math.round(p * 100)}%` : `Con la voz de ${quien}${grabar ? `, o grábalo para ${yo.otro}` : ""}`) : `O grábalo para que ${yo.otro} lo oiga con tu voz`}</small>
       </div>
+      {!voz && l.hay && <button type="button" className="redondo" onClick={() => { toque(5); setVoces(true); }} aria-label="Escoger la voz del narrador"><Volume2 /></button>}
       <button type="button" className="redondo" data-mudo aria-pressed={fondo} onClick={() => { if (fondo) pausa(); else if (Object.keys(d.mezcla).length) toca(); else cambia({ lluvia: .5 }); }} aria-label={fondo ? "Quitar el sonido de fondo" : "Poner sonido de fondo"}><CloudRain /></button>
-      <button type="button" className="redondo" onClick={() => { if (l.va) l.toca(); if (v.va) v.toca(); setGraba(true); }} aria-label={voz ? "Cambiar la grabación" : "Grabarlo con tu voz"}><Mic /></button>
+      {grabar && <button type="button" className="redondo" onClick={() => { if (l.va) l.toca(); if (v.va) v.toca(); setGraba(true); }} aria-label={voz ? "Cambiar la grabación" : "Grabarlo con tu voz"}><Mic /></button>}
+      <Voces abierta={voces} cerrar={() => setVoces(false)} />
     </div>
+  );
+}
+
+/** Escoger la voz del narrador y qué tan rápido lee */
+function Voces({ abierta, cerrar }: { abierta: boolean; cerrar: () => void }) {
+  const { gusto, voces, elegida } = useNarrador(), bonitas = voces.filter(esBonita).length;
+  return (
+    <Hoja abierta={abierta} cerrar={cerrar} titulo="La voz del narrador">
+      <div className="fichas" role="radiogroup" aria-label="Velocidad" style={{ marginBottom: "1rem" }}>{VELOCIDADES.map(([n], i) => <button key={n} type="button" role="radio" className="ficha" aria-checked={gusto.vel === i} onClick={() => { toque(5); ponGusto({ vel: i }); }}>{n}</button>)}</div>
+      {voces.length ? <ul className="narra-voces">{voces.map(v => { const { n, lugar } = nombreVoz(v), si = v.name === elegida?.name; return (
+        <li key={v.name + v.lang}><button type="button" className="narra-voz" aria-pressed={si} onClick={() => { toque(6); ponGusto({ voz: v.name }); probar(v); }}>
+          <span className="narra-palomita">{si && <Check strokeWidth={3} />}</span>
+          <span className="narra-n"><b>{n}</b><small>{lugar}{esBonita(v) && <em><Sparkles />Muy natural</em>}</small></span>
+          <Play className="narra-oir" fill="currentColor" />
+        </button></li>); })}</ul>
+        : <p className="tenue">Este aparato no tiene voces en español.</p>}
+      <p className="tenue narra-tip">{bonitas ? "Toca una para oírla. Las que dicen Muy natural son las más bonitas. " : ""}{comoMejorar()}</p>
+    </Hoja>
   );
 }
 

@@ -48,3 +48,12 @@ button:active > .portada { transform: perspective(700px) rotateY(-16deg); }
   .forma-tomo { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 2.600rem; align-items: start; } .su-portada { grid-template-columns: 1fr; margin: 0; gap: 1.200rem; } .su-portada .previa { width: 13rem; margin: 0 auto; } .su-portada .previa .portada strong { font-size: 1.420rem !important; } .su-portada .boton { justify-self: center; } .motivos { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; } .motivos button { width: 3.500rem; } .motivos button:hover { background: var(--hoja-2); } .motivos [aria-checked="true"]:hover { background: var(--tinta); }
   .forma-tomo textarea { min-height: 17rem; } .oir { border-radius: 0; padding-inline: 1.600rem; } .oir-toca:not(:disabled):hover { transform: scale(1.050); } .mas-libro:hover .portada { transform: none; background: var(--yo-suave); }
 }
+/* El narrador: escoger la voz */
+.narra-voces { list-style: none; display: grid; gap: .4rem; max-height: 48dvh; overflow-y: auto; margin: 0 -.2rem; padding: 0 .2rem; }
+.narra-voz { display: flex; align-items: center; gap: .7rem; width: 100%; min-height: 3.300rem; padding: .55rem .8rem; border-radius: 18px; background: var(--hoja-2); text-align: left; transition: box-shadow .2s, background .2s; }
+.narra-voz[aria-pressed=true] { background: color-mix(in srgb, var(--yo) 14%, var(--hoja)); box-shadow: inset 0 0 0 2px var(--yo); }
+.narra-palomita { flex: none; width: 1.500rem; height: 1.500rem; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--linea); color: #fff; } .narra-voz[aria-pressed=true] .narra-palomita { background: var(--yo); box-shadow: none; } .narra-palomita svg { width: .9rem; height: .9rem; }
+.narra-n { flex: 1; min-width: 0; display: grid; line-height: 1.250; } .narra-n b { font-weight: 640; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .narra-n small { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; color: var(--tinta-2); font-size: .82rem; }
+.narra-n em { display: inline-flex; align-items: center; gap: .2rem; font-style: normal; font-weight: 640; color: var(--cempa); } .narra-n em svg { width: .85rem; height: .85rem; }
+.narra-oir { flex: none; width: 1rem; height: 1rem; color: var(--tinta-3); }
+.narra-tip { font-size: .86rem; margin-top: 1rem; line-height: 1.450; }
