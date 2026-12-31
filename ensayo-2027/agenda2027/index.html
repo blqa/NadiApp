@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es" data-tema="dia" data-yo="nadia">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Agenda 2027</title>
+  <meta name="description" content="La agenda de Nadia para su 2027.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f6c4d8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Agenda 2027">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icono-192.png">
+  <link rel="apple-touch-icon" href="./icono-180.png">
+  <script>
+    (function () {
+      try {
+        var m = localStorage.getItem("agenda-tema") || "dia", d = new Date(), h = d.getHours() + d.getMinutes() / 60;
+        document.documentElement.dataset.tema = m === "auto" ? (h >= 19 || h < 6.5 ? "noche" : "dia") : m;
+        var c = localStorage.getItem("agenda-color"); if (c) document.documentElement.dataset.color = c;
+      } catch (e) {}
+    })();
+  </script>
+  <style>html{background:#fff1f6}html[data-tema=noche]{background:#1d1636}#arranque{background:linear-gradient(#ffd0e3,#fff1f6);place-items:center;display:grid;position:fixed;inset:0}html[data-tema=noche] #arranque{background:linear-gradient(#2a2160,#5a4592)}#arranque svg{width:72px;animation:1.4s ease-in-out infinite late}@keyframes late{50%{transform:translateY(-6px)}}</style>
+  <script type="module" crossorigin src="../app/agenda-DTe9jNEU.js"></script>
+  <link rel="modulepreload" crossorigin href="../app/rolldown-runtime-BLXQ4ufn.js">
+  <link rel="modulepreload" crossorigin href="../app/motion-Dv8VeoUC.js">
+  <link rel="modulepreload" crossorigin href="../app/react-C96bqq6F.js">
+  <link rel="modulepreload" crossorigin href="../app/createLucideIcon-CIjdtEJ7.js">
+  <link rel="modulepreload" crossorigin href="../app/base-B4wau0ia.js">
+  <link rel="modulepreload" crossorigin href="../app/calendar-days-DTzFuBvz.js">
+  <link rel="modulepreload" crossorigin href="../app/check-CsAAC3u_.js">
+  <link rel="modulepreload" crossorigin href="../app/chevron-right-CC5sMSH6.js">
+  <link rel="modulepreload" crossorigin href="../app/pencil-7NUHW_R9.js">
+  <link rel="modulepreload" crossorigin href="../app/plus-B4rD__oB.js">
+  <link rel="modulepreload" crossorigin href="../app/sparkles-Be-nRbS0.js">
+  <link rel="modulepreload" crossorigin href="../app/trash-CXz7k5oj.js">
+  <link rel="modulepreload" crossorigin href="../app/log-out-Cz7jiST4.js">
+  <link rel="modulepreload" crossorigin href="../app/moon-BNVDglYZ.js">
+  <link rel="modulepreload" crossorigin href="../app/sun-CI9E_o30.js">
+  <link rel="modulepreload" crossorigin href="../app/square-plus-CrSKO99l.js">
+  <link rel="stylesheet" crossorigin href="../app/base-DnzcYdAr.css">
+  <link rel="stylesheet" crossorigin href="../app/agenda-m9SXjMEX.css">
+</head>
+<body>
+  <div id="app"><div id="arranque"><svg viewBox="0 0 64 64" aria-label="Abriendo tu agenda"><path d="M4 58L32 10L60 58Z" fill="#f08db4"/><path d="M32 10L27 20Q30 18 31 21Q33 18 35 21Q37 19 38 20Z" fill="#fff"/><path d="M32 10V2" stroke="#7a3a5e" stroke-width="2"/><path d="M32 2L40 5L32 8Z" fill="#c2255c"/></svg></div></div>
+  <noscript>Tu agenda necesita JavaScript para funcionar.</noscript>
+</body>
+</html>
