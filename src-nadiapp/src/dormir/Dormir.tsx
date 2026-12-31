@@ -15,6 +15,7 @@ import { COLOR, Icono, Racimo } from "./iconos";
 import { CREDITOS, deLaCasa, GRUPOS, iguales, nombreDe, SONIDOS, type Hecha, type Id, type Mezcla } from "./sonidos";
 import { aLas, cuanto, useCadaSegundo } from "./tiempo";
 import { Ventanal } from "./Ventanal";
+import { Juntos } from "./Juntos";
 import "./dormir.css";
 
 const TIEMPOS = [15, 30, 45, 60, 90, 120, 240, 480];
@@ -46,6 +47,7 @@ export default function Dormir() {
         </Ventanal>
         <div className="d-dice"><h1>{vacia ? "Para dormir" : nombre}</h1><p>{estado}</p>
           {TACTIL && !pc && va && <p className="d-candado" data-listo={d.fase === "listo" || undefined}><LockKeyhole />{d.fase === "listo" ? "Ya puedes bloquear el teléfono" : "Espera tantito para bloquear el teléfono"}</p>}
+          <Juntos />
         </div>
         {pc && mando}
       </div>

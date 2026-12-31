@@ -15,6 +15,7 @@ import { Paseo } from "./jugar/Paseo";
 import { Capsula } from "./dormir/Capsula";
 import { Novedades } from "./piezas/Novedades";
 import { useCartero } from "./avisos/useCartero";
+import { useEscribirJuntos } from "./dormir/juntos";
 import Hoy from "./hoy/Hoy";
 
 type Pantalla = ComponentType<{ partes: string[] }>;
@@ -59,6 +60,7 @@ const LUGARES: Record<string, Lugar> = {
   match: { traer: () => import("./yo/Match"), barra: false, paseo: false },
   luna: { traer: () => import("./yo/luna/Luna"), barra: false, paseo: false },
   nadinero: { traer: () => import("./yo/nadinero/NaDinero"), barra: false, paseo: false },
+  plan: { traer: () => import("./yo/plan/Plan"), paseo: false },
 };
 const listas = new Map<string, Pantalla>([["hoy", Hoy]]);
 const traer = async (n: string) => { if (!listas.has(n) && LUGARES[n]) listas.set(n, (await LUGARES[n].traer()).default); };
@@ -69,7 +71,7 @@ const TAB: Record<string, string> = {
   hoy: "hoy", pregunta: "hoy", animos: "hoy",
   nosotros: "nosotros", historia: "nosotros", mapa: "nosotros", numeros: "nosotros", suenos: "nosotros", cartas: "nosotros", biblioteca: "nosotros", razones: "nosotros", canciones: "nosotros", vales: "nosotros", codigo: "nosotros", detras: "nosotros", cumple: "nosotros",
   jugar: "jugar", hijitos: "jugar", ruleta: "jugar", esto: "jugar", personalidad: "jugar", granjita: "jugar", prado: "jugar", match: "jugar",
-  yo: "yo", ajustes: "yo", avisos: "yo", diario: "yo", deseos: "yo", pelis: "yo", luna: "yo", nadinero: "yo", dormir: "yo",
+  yo: "yo", ajustes: "yo", avisos: "yo", diario: "yo", deseos: "yo", pelis: "yo", luna: "yo", nadinero: "yo", dormir: "yo", plan: "yo",
 };
 
 /** Si se publicó una versión nueva mientras la app estaba abierta, el código viejo ya no existe: se recarga una vez */
@@ -102,6 +104,8 @@ function Vista({ ruta }: { ruta: string }) {
 
 /** Los avisos del teléfono: solo con la sesión abierta */
 function Cartero() { useCartero(); return null; }
+/** Escuchar juntos: dice si estoy escuchando para dormir, para que el otro se pueda unir */
+function Juntos() { useEscribirJuntos(); return null; }
 
 export function App() {
   const { fase } = useSesion(), ruta = useRuta(), n = ruta.split("/")[0], lugar = LUGARES[n] ?? LUGARES.hoy, pc = usePC();
@@ -137,6 +141,7 @@ export function App() {
       {n !== "dormir" && (pc === "media" ? <Capsula donde="riel" /> : !pc && lugar.barra !== false && <Capsula donde="barra" />)}
       {pc !== "grande" && lugar.paseo !== false && <Paseo />}
       <Cartero />
+      <Juntos />
       <Novedades />
       <Avisos />
     </MotionConfig>

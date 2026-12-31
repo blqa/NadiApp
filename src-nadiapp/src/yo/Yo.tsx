@@ -44,7 +44,7 @@ export default function Yo() {
       <div className="pared-a" aria-hidden="true" /><div className="zoclo-a" aria-hidden="true" />
       <svg className="piso-a" aria-hidden="true"><defs><pattern id="duela" width="420" height="96" patternUnits="userSpaceOnUse"><path d="M0 47H420M0 95H420M120 0V47M330 47V95" stroke="var(--piso-2)" strokeWidth="3" /></pattern></defs><rect width="100%" height="100%" fill="var(--piso)" /><rect width="100%" height="100%" fill="url(#duela)" /></svg>
       <div className="luces-a" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map(k => <svg key={k} viewBox="0 0 390 56" style={{ ["--k" as any]: k }}><path d="M0 8Q65 52 130 8Q195 52 260 8Q325 52 390 8" fill="none" stroke="var(--zoclo)" strokeWidth="2.200" />{[[22, 22], [54, 29], [87, 26], [152, 22], [184, 29], [217, 26], [282, 22], [314, 29], [347, 26]].map(([x, y], i) => <g key={i} className="foquito" style={{ animationDelay: `${(i + k * 4) * -.37}s` }}><path d={`M${x} ${y - 3}V${y + 3}`} stroke="var(--zoclo)" strokeWidth="3" /><circle cx={x} cy={y + 8} r="5" fill={["#ffc555", "#ff8fb4", "#8fd8b8", "#8cc4ff", "#c3a6f0"][(i + k) % 5]} /></g>)}</svg>)}</div>
-      <header><h1>Tu cuarto</h1><button type="button" className="redondo" onClick={() => ir("ajustes")} aria-label="Ajustes"><Settings2 /></button></header>
+      <header><h1>Tu cuarto</h1><div style={{ display: "flex", gap: ".5rem", alignItems: "center" }}><button type="button" className="boton chiquito" onClick={() => ir("plan")}>Mi 2027</button><button type="button" className="redondo" onClick={() => ir("ajustes")} aria-label="Ajustes"><Settings2 /></button></div></header>
       <svg className="tapete-a" viewBox="0 0 400 96" aria-hidden="true"><ellipse cx="200" cy="48" rx="198" ry="46" fill="var(--tapete)" /><ellipse cx="200" cy="48" rx="166" ry="35" fill="none" stroke="var(--tapete-2)" strokeWidth="5" strokeDasharray="2 14" strokeLinecap="round" /></svg>
       {O.ventana}{O.luna}{O.espejo}
       <div className="g-escritorio"><svg viewBox="4 318 210 194" aria-hidden="true">{ESCRITORIO}{LAMPARA}</svg>{O.libreta}</div>
@@ -73,6 +73,7 @@ export default function Yo() {
         {O.ventana}{O.espejo}{O.luna}{O.frasco}{O.libreta}{O.tele}{O.bolsa}{O.hijo}
       </div></div>
       <div className="lista bajo-cuarto">
+        <button type="button" className="fila" onClick={() => ir("plan")}><span className="medio"><b>Mi 2027</b><small>Tus metas, lo de hoy y tu tablero de sueños</small></span><ChevronRight /></button>
         <button type="button" className="fila" onClick={() => ir("personalidad")}><span className="medio"><b>Quién eres</b><small>{quien}</small></span><ChevronRight /></button>
         <button type="button" className="fila" onClick={() => ir("ajustes")}><span className="medio"><b>Ajustes</b><small>Avisos, sonidos, día o noche y tu cuenta</small></span><ChevronRight /></button>
       </div>

@@ -1,0 +1,22 @@
+/* Escuchar juntos */
+.juntos { display: flex; align-items: center; gap: .75rem; width: min(100%, 24rem); margin: .95rem auto 0; padding: .6rem .9rem .6rem .65rem; border-radius: 1.400rem; text-align: left; color: #f3eeff; background: #ffffff12; box-shadow: inset 0 0 0 1px #ffffff1f; }
+.juntos .j-texto { flex: 1; min-width: 0; display: grid; gap: .1rem; line-height: 1.250; }
+.juntos .j-texto b { font-weight: 680; font-size: 1rem; }
+.juntos .j-texto small { font-size: .84rem; color: #bdb2de; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.juntos .j-caras { position: relative; display: flex; flex: none; }
+.juntos .j-caras .quien + .quien { margin-left: -.55rem; box-shadow: 0 0 0 2.500px #2b2258; }
+.juntos .racimo { display: flex; flex: none; } .juntos .racimo i { width: 1.700rem; height: 1.700rem; } .juntos .racimo i + i { margin-left: -.4rem; } .juntos .racimo svg { width: 100%; height: 100%; }
+button.juntos { transition: transform .2s var(--resorte), background .2s; } button.juntos:active { transform: scale(.97); }
+.juntos.unirse { background: linear-gradient(100deg, #ffe08a, #ffc7d9); color: #2b1d10; box-shadow: 0 10px 30px -14px #ffd98a; animation: j-entra .5s var(--resorte); }
+.juntos.unirse .j-texto small { color: #6b4a2a; }
+.juntos.unirse .quien { box-shadow: 0 0 0 2.500px #fff3cf; }
+.j-ondas { position: absolute; inset: -5px; border-radius: 50%; border: 2px solid #c2255c66; animation: j-onda 2.400s ease-out infinite; }
+@keyframes j-onda { from { transform: scale(.9); opacity: 1; } to { transform: scale(1.45); opacity: 0; } }
+@keyframes j-entra { from { transform: translateY(8px) scale(.96); opacity: 0; } }
+.juntos.empezar .j-play { flex: none; width: 2.300rem; height: 2.300rem; border-radius: 50%; display: grid; place-items: center; background: var(--lampara-d, #ffd98a); color: #2b1d10; } .juntos.empezar .j-play svg { width: 1.050rem; height: 1.050rem; }
+.juntos.empezar:disabled { opacity: .55; }
+.juntos.uno { background: #ffd98a1f; box-shadow: inset 0 0 0 1px #ffd98a55; animation: j-entra .5s var(--resorte); }
+.juntos.uno .j-texto b { color: #ffe3a1; }
+.juntos.solo { justify-content: center; gap: .45rem; background: none; box-shadow: none; padding: 0; font-size: .86rem; color: #8f85b8; }
+.juntos.solo svg { width: 1rem; height: 1rem; flex: none; }
+@media (prefers-reduced-motion: reduce) { .j-ondas { animation: none; } }

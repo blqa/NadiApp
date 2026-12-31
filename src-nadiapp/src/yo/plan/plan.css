@@ -1,0 +1,124 @@
+/* Mi 2027 · rosita y suave, con el color de quien lo usa (--yo) */
+.plan { --p-rosa: color-mix(in srgb, var(--yo) 14%, #fff); --p-borde: color-mix(in srgb, var(--yo) 22%, var(--linea)); background: linear-gradient(180deg, color-mix(in srgb, var(--yo) 9%, var(--fondo)) 0, var(--fondo) 26rem); }
+.plan .cabeza { margin-bottom: .6rem; }
+.p-logo { display: block; text-align: center; font-family: var(--rotulo); font-size: 1.400rem; color: var(--yo); letter-spacing: .02em; }
+.p-marcas { display: flex; gap: .3rem; }
+.p-marcas span { display: inline-flex; align-items: center; gap: .2rem; height: 2rem; padding: 0 .55rem; border-radius: 999px; background: var(--hoja); box-shadow: inset 0 0 0 1.5px var(--p-borde); font-size: .82rem; font-weight: 680; font-variant-numeric: tabular-nums; color: var(--tinta); }
+.p-marcas svg { width: .95rem; height: .95rem; color: var(--yo); } .p-marcas span:first-child svg { color: #f26a3d; } .p-marcas span:nth-child(2) svg { color: var(--cempa); fill: currentColor; }
+.p-nivel { position: relative; overflow: hidden; isolation: isolate; } .p-nivel::before { content: ""; position: absolute; z-index: -1; inset: 0; width: calc(var(--n) * 100%); background: var(--p-rosa); }
+@media (max-width: 23rem) { .p-marcas span:nth-child(2) { display: none; } }
+.p-tabs { margin-bottom: 1.100rem; } .p-tabs .ficha[aria-selected=true] { background: var(--yo); color: #fff; box-shadow: none; }
+
+/* De noche el rosita se oscurece */
+:root[data-tema=noche] .plan { --p-rosa: color-mix(in srgb, var(--yo) 24%, var(--hoja)); --p-borde: color-mix(in srgb, var(--yo) 30%, var(--linea)); }
+:root[data-tema=noche] .p-nota-t { color: #3a1d38; }
+
+/* La cabecera: la montaña con el saludo encima */
+.p-cabecera { position: relative; border-radius: 30px; overflow: hidden; box-shadow: var(--sombra-alta); background: var(--p-rosa); isolation: isolate; }
+.p-monte { position: relative; aspect-ratio: 400 / 380; }
+.p-monte svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pm-quien { position: absolute; width: 17%; transform: translate(-50%, -92%); display: grid; justify-items: center; transition: left 1.200s var(--suave), top 1.200s var(--suave); pointer-events: none; }
+.pm-figura { width: 100%; aspect-ratio: 1; filter: drop-shadow(0 4px 4px #6a2b4a33); }
+.pm-pct { margin-bottom: .1rem; padding: .05rem .45rem; border-radius: 999px; background: #fff; color: var(--yo); font-size: .72rem; font-weight: 720; box-shadow: 0 2px 6px -2px #6a2b4a55; }
+.pm-nubes path { animation: pm-nube 38s linear infinite alternate; } .pm-nubes .b { animation-duration: 46s; } .pm-nubes .c { animation-duration: 30s; }
+@keyframes pm-nube { to { transform: translateX(26px); } }
+.pm-tela { transform-origin: 0 -27px; animation: pm-ondea 2.600s ease-in-out infinite; } @keyframes pm-ondea { 50% { transform: scaleX(.82); } }
+.pm-lista path:last-child { animation: pm-ondea 2.600s ease-in-out infinite; transform-origin: 0 -12px; }
+.pm-tita { animation: pm-tita 3s ease-in-out infinite; } @keyframes pm-tita { 50% { opacity: .2; } }
+.p-saludo { position: absolute; left: 0; right: 0; top: 0; padding: .7rem 1rem 0 1.150rem; color: #3a1d38; pointer-events: none; }
+.p-saludo > * { pointer-events: auto; }
+.p-monte[data-hora=noche] ~ .p-saludo, .p-cabecera:has([data-hora=noche]) .p-saludo { color: #fff; }
+.p-fecha { display: flex; align-items: center; gap: .1rem; margin-left: -.5rem; }
+.p-fecha .redondo { margin: 0; width: 2rem; height: 2rem; background: transparent; color: inherit; } .p-fecha .redondo svg { width: 1.150rem; height: 1.150rem; }
+.p-fecha-t { font-size: .86rem; font-weight: 600; opacity: .85; padding: .3rem .1rem; }
+.p-saludo h1 { font-size: clamp(2rem, 9vw, 2.900rem); line-height: .98; margin-top: .1rem; }
+.p-palabra { display: inline-flex; align-items: center; gap: .3rem; margin-top: .55rem; font-size: .9rem; font-weight: 520; text-align: left; }
+.p-palabra em { font-family: var(--lectura); font-style: italic; font-weight: 700; font-size: 1.080rem; color: var(--yo); }
+.p-cabecera:has([data-hora=noche]) .p-palabra em { color: #ffd0e2; }
+.p-palabra svg { width: .9rem; height: .9rem; opacity: .6; }
+.p-anillo { position: absolute; right: .8rem; bottom: .8rem; display: flex; align-items: center; gap: .55rem; padding: .45rem .8rem .45rem .45rem; border-radius: 18px; background: #ffffffd9; backdrop-filter: blur(8px); box-shadow: 0 8px 20px -12px #6a2b4a88; color: var(--tinta); }
+.p-anillo > i { width: 2.600rem; height: 2.600rem; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--yo) calc(var(--p) * 360deg), var(--p-rosa) 0); transition: --p .6s; } .p-anillo > i b { display: grid; place-items: center; width: 2.050rem; height: 2.050rem; border-radius: 50%; background: #fff; font-size: .7rem; font-weight: 760; font-style: normal; }
+.p-anillo > span { display: grid; line-height: 1.200; } .p-anillo > span b { font-size: .9rem; font-weight: 680; } .p-anillo > span small { font-size: .76rem; color: var(--tinta-2); }
+:root[data-tema=noche] .p-anillo { background: #211c45d9; } :root[data-tema=noche] .p-anillo > i b { background: var(--hoja); }
+.p-ajustar.redondo { position: absolute; right: .7rem; top: .7rem; margin: 0; width: 2.200rem; height: 2.200rem; background: #ffffffb3; color: var(--tinta); backdrop-filter: blur(6px); } .p-ajustar svg { width: 1rem !important; height: 1rem !important; }
+
+/* Las tarjetas */
+.p-pila, .p-cols > div { display: grid; gap: .85rem; align-content: start; }
+.p-pila { margin-top: .9rem; }
+.p-cols { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin-top: .9rem; }
+.p-tarjeta { background: var(--hoja); border-radius: 24px; padding: 1rem 1.050rem 1.100rem; box-shadow: var(--sombra), inset 0 0 0 1.5px var(--p-borde); }
+.p-tarjeta > h2 { font-size: 1.250rem; margin-bottom: .7rem; }
+.p-fila { display: flex; gap: .45rem; align-items: center; } .p-fila .caja { flex: 1; min-height: 2.750rem; } .p-fila .boton { flex: none; min-height: 2.750rem; }
+.p-fila + .p-fila { margin-top: .45rem; }
+.p-cuando.caja { flex: 0 0 auto; width: 7.100rem; padding-left: .7rem; font-size: .9rem; }
+@media (max-width: 24rem) { .p-cuando.caja { width: 5.900rem; font-size: .84rem; } }
+.p-rein { display: flex; align-items: center; gap: .8rem; background: linear-gradient(110deg, var(--hoja), var(--p-rosa)); } .p-rein > div { flex: 1; } .p-rein h2 { font-size: 1.200rem; } .p-rein p { font-size: .88rem; color: var(--tinta-2); margin-top: .2rem; } .p-rein.listo .boton { background: var(--hoja-2); color: var(--tinta); }
+
+/* Los renglones con palomita */
+.p-tareas { list-style: none; display: grid; gap: .15rem; }
+.p-tareas li { display: flex; align-items: center; gap: .65rem; min-height: 2.700rem; }
+.p-tareas li > span { flex: 1; min-width: 0; line-height: 1.350; overflow-wrap: anywhere; transition: color .25s, opacity .25s; }
+.p-tareas li > span small { color: var(--tinta-3); font-size: .8rem; }
+.p-tareas li.hecha > span { color: var(--tinta-3); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--yo) 50%, transparent); }
+.p-caja { flex: none; width: 1.650rem; height: 1.650rem; border-radius: 9px; display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--p-borde); color: transparent; background: var(--hoja); transition: background .2s, transform .25s var(--resorte), box-shadow .2s; }
+.p-caja svg { width: 1rem; height: 1rem; }
+.p-caja[aria-checked=true] { background: var(--yo); box-shadow: none; color: #fff; animation: p-pop .35s var(--resorte); }
+.p-caja:active { transform: scale(.85); }
+@keyframes p-pop { 40% { transform: scale(1.200); } }
+.p-quita.redondo { margin: 0; width: 2rem; height: 2rem; background: transparent; color: var(--tinta-3); opacity: 0; } .p-quita svg { width: 1rem !important; height: 1rem !important; }
+.p-tareas li:hover .p-quita, .p-quita:focus-visible { opacity: 1; } @media (pointer: coarse) { .p-quita.redondo { opacity: .7; } }
+.p-antes { font-family: var(--letra); font-size: .82rem; font-weight: 680; text-transform: uppercase; letter-spacing: .05em; color: var(--tinta-3); margin: 1rem 0 .3rem; }
+.p-nada { font-size: .92rem; }
+.p-prio-una { display: flex; align-items: center; gap: .7rem; } .p-prio-una p { flex: 1; font-family: var(--lectura); font-size: 1.200rem; font-weight: 600; line-height: 1.300; }
+.p-prio-una .p-caja { width: 2rem; height: 2rem; border-radius: 11px; } .p-prio-una .redondo { margin: 0; width: 2.200rem; height: 2.200rem; background: transparent; } .p-prio-una .redondo svg { width: 1.050rem; height: 1.050rem; color: var(--tinta-3); }
+.p-prio.hecha .p-prio-una p { color: var(--tinta-3); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--yo) 50%, transparent); }
+.p-atajos > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.200rem, 1fr)); gap: .5rem; }
+.p-atajos button { display: grid; justify-items: center; gap: .25rem; padding: .7rem .3rem; border-radius: 18px; background: var(--p-rosa); font-size: .86rem; font-weight: 620; } .p-atajos button span { font-size: 1.450rem; line-height: 1; } .p-atajos button:active { transform: scale(.95); }
+
+/* Hojas */
+.p-sub { font-family: var(--letra); font-size: .95rem; font-weight: 680; margin: .3rem 0 .6rem; } .p-sub ~ .p-sub { margin-top: 1.200rem; }
+.p-sub + .fichas .ficha svg { width: 1.050rem; height: 1.050rem; }
+.p-compas { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.800rem, 1fr)); gap: .55rem; }
+.p-compas button { display: grid; justify-items: center; gap: .25rem; padding: .6rem .3rem .7rem; border-radius: 20px; background: var(--hoja-2); font-size: .86rem; font-weight: 600; transition: box-shadow .2s; } .p-compas button > span { width: 3.600rem; height: 3.600rem; }
+.p-compas button[aria-pressed=true] { background: var(--p-rosa); box-shadow: inset 0 0 0 2px var(--yo); }
+.p-nota { font-size: .86rem; margin-top: 1rem; }
+.ficha[aria-pressed=true] { background: var(--yo); color: #fff; box-shadow: none; }
+
+/* Metas */
+.p-lista-metas { display: grid; gap: .85rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.p-meta header { display: flex; align-items: center; gap: .7rem; } .p-meta header > div { flex: 1; min-width: 0; } .p-meta h3 { font-size: 1.180rem; overflow-wrap: anywhere; } .p-meta header small { color: var(--tinta-2); font-size: .82rem; }
+.p-meta header .redondo { margin: 0; width: 2.200rem; height: 2.200rem; background: transparent; } .p-meta header .redondo svg { width: 1.050rem; height: 1.050rem; color: var(--tinta-3); }
+.p-cat { flex: none; width: 2.600rem; height: 2.600rem; border-radius: 15px; display: grid; place-items: center; font-size: 1.300rem; background: var(--p-rosa); }
+.p-barra { display: block; height: .55rem; border-radius: 999px; margin: .8rem 0 .5rem; background: linear-gradient(90deg, var(--yo) calc(var(--p) * 100%), var(--p-rosa) 0); transition: background .4s; }
+.p-meta.lista { background: linear-gradient(140deg, var(--hoja), var(--p-rosa)); } .p-meta.lista h3::after { content: " 🚩"; }
+.p-meta > .boton { margin-top: .3rem; }
+
+/* El año */
+.p-ano-arriba { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-bottom: .4rem; } .p-ano-arriba .redondo { margin: 0; }
+.p-ano > .tenue { font-size: .9rem; margin-bottom: 1rem; }
+.p-meses { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.600rem), 1fr)); }
+@media (max-width: 30rem) { .p-meses { grid-template-columns: 1fr 1fr; gap: .6rem; } }
+.p-mes { background: var(--hoja); border-radius: 20px; padding: .7rem .7rem .75rem; box-shadow: var(--sombra), inset 0 0 0 1.5px var(--p-borde); }
+.p-mes h3 { font-size: 1.020rem; margin: 0 0 .45rem .15rem; }
+.p-cuadros { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.p-cuadros b { font-size: .58rem; font-weight: 700; color: var(--tinta-3); text-align: center; }
+.p-cuadros button { aspect-ratio: 1; border-radius: 5px; font-size: .58rem; font-weight: 600; color: var(--tinta-3); background: var(--hoja-2); display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.p-cuadros button[data-n="1"], .p-leyenda i[data-n="1"] { background: color-mix(in srgb, var(--yo) 30%, var(--hoja)); color: var(--tinta); }
+.p-cuadros button[data-n="2"], .p-leyenda i[data-n="2"] { background: color-mix(in srgb, var(--yo) 60%, var(--hoja)); color: #fff; }
+.p-cuadros button[data-n="3"], .p-leyenda i[data-n="3"] { background: var(--yo); color: #fff; }
+.p-cuadros button[data-hoy] { box-shadow: 0 0 0 2px var(--hoja), 0 0 0 3.500px var(--cempa-vivo); }
+.p-leyenda { display: flex; align-items: center; justify-content: center; gap: .3rem; margin-top: 1rem; font-size: .8rem; color: var(--tinta-2); } .p-leyenda i { width: .95rem; height: .95rem; border-radius: 4px; background: var(--hoja-2); } .p-leyenda span:first-child { margin-right: .2rem; } .p-leyenda span:last-child { margin-left: .2rem; }
+
+/* El tablero de sueños */
+.p-notas { columns: 2 10rem; column-gap: .75rem; }
+.p-nota-t { display: grid; gap: .35rem; width: 100%; break-inside: avoid; margin-bottom: .75rem; padding: 1rem .95rem 1.050rem; border-radius: 20px 20px 20px 8px; text-align: left; color: #3a1d38; font-family: var(--lectura); font-size: 1.120rem; font-weight: 600; line-height: 1.300; box-shadow: 0 12px 22px -18px #6a2b4a; transform: rotate(var(--g, 0deg)); transition: transform .3s var(--resorte); overflow-wrap: anywhere; }
+.p-nota-t:active { transform: rotate(0) scale(.97); }
+.p-nota-t .p-emoji { font-size: 1.900rem; line-height: 1; }
+.p-nota-t.grande { margin: 0 auto 1.100rem; max-width: 16rem; --g: -2deg; }
+.p-emojis { display: grid; grid-template-columns: repeat(8, 1fr); gap: .3rem; } .p-emojis button { aspect-ratio: 1; border-radius: 12px; font-size: 1.300rem; background: var(--hoja-2); } .p-emojis button[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--yo); background: var(--p-rosa); }
+.p-colores { display: flex; gap: .5rem; flex-wrap: wrap; } .p-colores button { width: 2.400rem; height: 2.400rem; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #0000001a; } .p-colores button[aria-pressed=true] { box-shadow: 0 0 0 2.500px var(--hoja), 0 0 0 4.500px var(--yo); }
+
+/* En la computadora la montaña es más ancha */
+@media (min-width: 56rem) { .p-hoy { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 1rem; align-items: start; } .p-cabecera { position: sticky; top: 1rem; } .p-hoy .p-pila { margin-top: 0; } }
+@media (prefers-reduced-motion: reduce) { .pm-nubes path, .pm-tela, .pm-lista path, .pm-tita { animation: none; } .pm-quien { transition: none; } }
+.p-pila .p-pila { margin-top: 0; }

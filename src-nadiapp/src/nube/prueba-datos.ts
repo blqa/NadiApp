@@ -4,7 +4,28 @@ const hace = (d: number) => { const x = new Date(Date.now() - d * 864e5); return
 const N = "artifacts/nadiapp/public/data";
 
 export function semillaDatos(): Record<string, any> {
+  const P = "artifacts/nadiapp/users/uid-nadia", hoyP = hace(0);
+  const plan: Record<string, any> = {
+    [`${P}/plan/ajustes`]: { palabra: "calma", compa: "ajolote", hora: "auto" },
+    [`${P}/planMetas/m1`]: { t: "Terminar la prepa", cat: "estudio", pasos: [{ t: "Inscribirme", si: true }, { t: "Pasar el módulo 1", si: true }, { t: "Pasar el módulo 2", si: false }, { t: "Examen final", si: false }], at: ts(200) },
+    [`${P}/planMetas/m2`]: { t: "Ahorrar para la cabaña", cat: "dinero", pasos: [{ t: "Juntar $1,000", si: true }, { t: "Juntar $2,800", si: false }], at: ts(150) },
+    [`${P}/planMetas/m3`]: { t: "Caminar 3 veces por semana", cat: "salud", pasos: [], hecha: true, at: ts(100) },
+    [`${P}/planTareas/t1`]: { t: "Llamar a mi abuelita", dia: hoyP, hecha: true, hechaDia: hoyP, at: ts(5) },
+    [`${P}/planTareas/t2`]: { t: "Comprar uvas para las 12", dia: hoyP, hecha: false, at: ts(4) },
+    [`${P}/planTareas/t3`]: { t: "Lavar la ropa", dia: hace(2), hecha: false, at: ts(50) },
+    [`${P}/planTareas/t4`]: { t: "Leer 20 páginas", dia: hace(1), hecha: true, hechaDia: hace(1), at: ts(30) },
+    [`${P}/planTareas/t5`]: { t: "Tarea de mate", dia: hace(3), hecha: true, hechaDia: hace(3), at: ts(80) },
+    [`${P}/planDias/${hoyP}`]: { prio: "Escribir mi carta de fin de año", prioHecha: false },
+    [`${P}/planTablero/v1`]: { t: "Viajar a la playa juntos", e: "🌊", c: 4, at: ts(10) },
+    [`${P}/planTablero/v2`]: { t: "Sentirme en calma", e: "🌸", c: 0, at: ts(9) },
+    [`${P}/planTablero/v3`]: { t: "Mi propio cuartito con plantas", e: "🏡", c: 2, at: ts(8) },
+    [`${P}/planTablero/v4`]: { t: "Graduarme", e: "🎓", c: 3, at: ts(7) },
+  };
+  /* ?juntos=1: Luis está escuchando para dormir */
+  if (/juntos=1/.test(location.search)) plan[`${N}/juntos/dormir`] = { Luis: { m: { lluvia: .65, cafe: .3 }, n: "Lluvia en la ventana", desde: Date.now() - 6e5, fin: Date.now() + 40 * 6e4, latido: Date.now() - 6e4, con: null } };
+  if (/plan=vacio/.test(location.search)) Object.keys(plan).forEach(k => { if (k.includes("/plan")) delete plan[k]; });
   const d: Record<string, any> = {
+    ...plan,
     "hijitos/h3": { nombre: "Xolo", color: "menta", especie: "ajolote", creadoAt: Date.now() - 1 * 864e5, creadoPor: "Luis", nacioAt: Date.now() - 1 * 864e5, comidaAt: Date.now() - 1e6, carino: 30, escena: "playa", ropa: { cuello: "paliacate" } },
     "hijitos/h4": { nombre: "Chispa", color: "coral", especie: "dragon", creadoAt: Date.now() - 40 * 864e5, creadoPor: "Nadia", comidaAt: Date.now() - 1e6, banoAt: Date.now() - 70 * 3600e3, carino: 1600, escena: "bosque", ropa: { cabeza: "corona", cuello: "capa" }, tesoros: { concha: 2, piedra: 1, estrella: 1 }, cuidados: { Nadia: 40, Luis: 31 }, gustos: { "🍓": 3 } },
     "hijitos/h5": { nombre: "Michi", color: "noche", especie: "gatito", creadoAt: Date.now() - 30 * 864e5, creadoPor: "Nadia", comidaAt: Date.now() - 1e6, carino: 700, escena: "espacio", paseo: { lugar: "Cuetzalan", desde: Date.now() - 1e6, hasta: Date.now() + 5e6, trae: "concha", por: "Luis" } },

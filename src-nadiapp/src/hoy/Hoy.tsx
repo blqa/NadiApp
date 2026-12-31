@@ -26,12 +26,13 @@ const MiDinero = lazy(() => import("@/yo/nadinero/Mini"));
 const EstoHoy = lazy(() => import("@/jugar/esto/Hoy"));
 const Invita = lazy(() => import("@/avisos/Tarjeta"));
 const Patio = lazy(() => import("./Patio"));
+const MiPlan = lazy(() => import("@/yo/plan/Mini"));
 
 /* En qué orden va cada cosa: en el teléfono una debajo de otra, en la computadora por columnas */
 const COLUMNAS: Record<string, string[][]> = {
-  enorme: [["pregunta", "esto", "razon"], ["recuerdo"], ["viene"], ["avisos", "dormir", "animos", "minis", "patio"]],
-  grande: [["pregunta", "esto", "viene"], ["recuerdo", "razon"], ["avisos", "dormir", "animos", "minis", "patio"]],
-  media: [["pregunta", "esto", "recuerdo", "razon"], ["avisos", "dormir", "animos", "minis", "patio", "viene"]],
+  enorme: [["pregunta", "esto", "razon"], ["recuerdo"], ["viene"], ["avisos", "dormir", "plan", "animos", "minis", "patio"]],
+  grande: [["pregunta", "esto", "viene"], ["recuerdo", "razon"], ["avisos", "dormir", "plan", "animos", "minis", "patio"]],
+  media: [["pregunta", "esto", "recuerdo", "razon"], ["avisos", "dormir", "plan", "animos", "minis", "patio", "viene"]],
 };
 
 /** La frase debajo del saludo: lo más importante de este momento */
@@ -60,6 +61,7 @@ export default function Hoy() {
     avisos: <Suspense key="avisos" fallback={null}><Invita /></Suspense>,
     animos: <Animos key="animos" />,
     dormir: <YaDormir key="dormir" />,
+    plan: <Suspense key="plan" fallback={null}><MiPlan /></Suspense>,
     minis: !yo.esLuis && <Suspense key="minis" fallback={<div className="minis" />}><div className="minis"><MiLuna /><MiDinero /></div></Suspense>,
     pregunta: <PreguntaDeHoy key="pregunta" />,
     esto: <Suspense key="esto" fallback={null}><EstoHoy /></Suspense>,
@@ -75,7 +77,7 @@ export default function Hoy() {
         <p>{fr.f} {fr.cielo}</p>
       </Mirador>
       <div className="hoy-abajo">
-        {columnas ? columnas.map((c, i) => <div key={i} className="col">{c.map(k => P[k])}</div>) : ["avisos", "animos", "dormir", "minis", "pregunta", "esto", "recuerdo", "patio", "viene", "razon"].map(k => P[k])}
+        {columnas ? columnas.map((c, i) => <div key={i} className="col">{c.map(k => P[k])}</div>) : ["avisos", "animos", "dormir", "plan", "minis", "pregunta", "esto", "recuerdo", "patio", "viene", "razon"].map(k => P[k])}
       </div>
       <Cuidar h={h ?? null} abierta={cuidar} cerrar={() => setCuidar(false)} />
     </main>
