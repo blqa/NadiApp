@@ -1,67 +1,70 @@
-/* Mi 2027: un planeador para el año. La montaña de tus metas, lo de hoy, el año en cuadritos
-   y un tablero de sueños. Es solo de quien lo usa. */
+/* La agenda 2027 de Nadia: su montaña de metas, su calendario con quien la acompaña,
+   lo de cada día y su tablero de sueños. Es solo de ella: nada se comparte. */
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Check, ChevronLeft, ChevronRight, Flame, Moon, Pencil, Plus, Star, Sun, Sunrise, Sunset, Trash2, X } from "lucide-react";
+import { CalendarDays, Check, ChevronLeft, ChevronRight, Flag, Flame, Mountain, Pencil, Plus, Sparkles, Star, Trash2, UserRound, X } from "lucide-react";
 import { agregar, ahora, cambiar, poner, quitar, useCol, type Con } from "@/nube";
 import { useYo } from "@/nube/sesion";
-import { ir } from "@/ruta";
-import { Cabeza, Cargando } from "@/piezas/comunes";
+import { Cargando } from "@/piezas/comunes";
 import { Hoja, Seguro } from "@/piezas/Hoja";
 import { avisar, intentar } from "@/piezas/avisos";
 import { chispasEn, fiesta } from "@/piezas/chispas";
-import { useAcompanante } from "@/jugar/cuidar";
-import { Mascota } from "@/jugar/Mascota";
 import { DIAS, MESES, deId, fechaLarga, idDia, mayus, miles, saludo } from "@/util/fechas";
 import { toque } from "@/util/toque";
-import { usePC } from "@/util/pc";
-import { CATS, COLORES_NOTA, EMOJIS, R, avance, catDe, enDias, horaDe, usePlan, type Ajustes, type Hora, type Meta, type Nota, type Plan as P, type Reinicio, type Tarea } from "./datos";
-import { COMPAS, Monte } from "./Monte";
-import "./plan.css";
+import { CATS, COLORES_NOTA, EMOJIS, R, avance, catDe, compaDe, enDias, horaDe, usePlan, type Ajustes, type Meta, type Nota, type Plan as P, type Reinicio, type Tarea } from "./datos";
+import { Monte } from "./Monte";
+import { Calendario } from "./Calendario";
+import { Tu } from "./Tu";
+import { Tour } from "./Tour";
+import "./agenda.css";
 
-type Tab = "hoy" | "metas" | "ano" | "tablero";
-const TABS: [Tab, string][] = [["hoy", "Hoy"], ["metas", "Metas"], ["ano", "El año"], ["tablero", "Tablero de sueños"]];
-const HORAS: [Hora, string, React.ReactNode][] = [["auto", "Auto", null], ["alba", "Amanecer", <Sunrise key="a" />], ["dia", "Día", <Sun key="d" />], ["tarde", "Atardecer", <Sunset key="t" />], ["noche", "Noche", <Moon key="n" />]];
-const ANO = new Date().getMonth() === 11 && new Date().getDate() >= 20 ? new Date().getFullYear() + 1 : new Date().getFullYear();
+export type Tab = "hoy" | "calendario" | "metas" | "suenos" | "tu";
+const TABS: [Tab, string, React.ReactNode][] = [["hoy", "Hoy", <Mountain key="h" />], ["calendario", "Calendario", <CalendarDays key="c" />], ["metas", "Metas", <Flag key="m" />], ["suenos", "Sueños", <Sparkles key="s" />], ["tu", "Tú", <UserRound key="t" />]];
+export const ANO = new Date().getMonth() === 11 && new Date().getDate() >= 20 ? new Date().getFullYear() + 1 : new Date().getFullYear();
+const LEER = () => (decodeURI(location.hash.replace(/^#\/?/, "")) as Tab) || "hoy";
 
-export default function Plan({ partes }: { partes: string[] }) {
-  const [tab, setTab] = useState<Tab>(TABS.some(t => t[0] === partes[0]) ? (partes[0] as Tab) : "hoy"), [dia, setDia] = useState(idDia()), plan = usePlan(), pc = usePC();
-  const cambiaTab = (t: Tab) => { toque(5); setTab(t); history.replaceState(history.state, "", `#/plan${t === "hoy" ? "" : "/" + t}`); };
+export default function Agenda() {
+  const [tab, setTab] = useState<Tab>(() => (TABS.some(t => t[0] === LEER()) ? LEER() : "hoy")), [dia, setDia] = useState(idDia()), plan = usePlan(), [tour, setTour] = useState(false);
+  const cambiaTab = (t: Tab) => { toque(5); setTab(t); history.replaceState(history.state, "", t === "hoy" ? location.pathname : `#${t}`); scrollTo({ top: 0 }); };
+  /* La primera vez que entra, el tour */
+  useEffect(() => { if (!plan.cargando && !plan.aj.tour && localStorage.getItem("agenda-tour") !== "1") { const t = setTimeout(() => setTour(true), 700); return () => clearTimeout(t); } }, [plan.cargando]); // eslint-disable-line
   return (
-    <main className="pagina plan">
-      <Cabeza casa="yo" centro={<span className="p-logo">Mi {ANO}</span>} derecha={<Marcas plan={plan} />} />
-      <div className="p-tabs fichas corre" role="tablist" aria-label="Partes del planeador">{TABS.map(([k, n]) => <button key={k} type="button" role="tab" className="ficha" aria-selected={tab === k} onClick={() => cambiaTab(k)}>{n}</button>)}</div>
-      {plan.cargando ? <Cargando /> : tab === "hoy" ? <Hoy plan={plan} dia={dia} setDia={setDia} pc={!!pc} /> : tab === "metas" ? <Metas plan={plan} /> : tab === "ano" ? <ElAno plan={plan} abrir={d => { setDia(d); cambiaTab("hoy"); scrollTo({ top: 0 }); }} /> : <Tablero />}
-    </main>
+    <div className="agenda">
+      <main className="pagina plan">
+        <header className="a-cabeza"><span className="p-logo">Agenda {ANO}</span><Marcas plan={plan} /></header>
+        <nav className="a-tabs" role="tablist" aria-label="Partes de tu agenda">{TABS.map(([k, n, i]) => <button key={k} type="button" role="tab" data-tour={"tab-" + k} aria-selected={tab === k} onClick={() => cambiaTab(k)}>{i}<span>{n}</span></button>)}</nav>
+        {plan.cargando ? <Cargando /> : tab === "hoy" ? <Hoy plan={plan} dia={dia} setDia={setDia} aTu={() => cambiaTab("tu")} /> : tab === "calendario" ? <Calendario plan={plan} dia={dia} setDia={setDia} /> : tab === "metas" ? <Metas plan={plan} /> : tab === "suenos" ? <Tablero /> : <Tu plan={plan} tour={() => { cambiaTab("hoy"); setTimeout(() => setTour(true), 400); }} />}
+      </main>
+      {tour && <Tour plan={plan} ir={cambiaTab} cerrar={() => { setTour(false); cambiaTab("hoy"); try { localStorage.setItem("agenda-tour", "1"); } catch { /* nada */ } intentar(poner(R.ajustes(), { tour: true })); }} />}
+    </div>
   );
 }
 
 /** Racha, puntos y nivel */
 function Marcas({ plan }: { plan: P }) {
-  return <div className="p-marcas" aria-label={`Racha de ${plan.racha} días, ${plan.puntos} puntos, nivel ${plan.nivel}`}><span><Flame />{plan.racha}</span><span><Star />{miles(plan.puntos)}</span><span className="p-nivel" style={{ ["--n" as any]: plan.enNivel }}>Nivel {plan.nivel}</span></div>;
+  return <div className="p-marcas" data-tour="marcas" aria-label={`Racha de ${plan.racha} días, ${plan.puntos} puntos, nivel ${plan.nivel}`}><span><Flame />{plan.racha}</span><span><Star />{miles(plan.puntos)}</span><span className="p-nivel" style={{ ["--n" as any]: plan.enNivel }}>Nivel {plan.nivel}</span></div>;
 }
 
 /* ===================== Hoy ===================== */
-function Hoy({ plan, dia, setDia, pc }: { plan: P; dia: string; setDia: (d: string) => void; pc: boolean }) {
-  const yo = useYo(), hijo = useAcompanante(), [palabra, setPalabra] = useState(false), [ajustes, setAjustes] = useState(false), [rein, setRein] = useState(false), [, mover] = useState(0);
+function Hoy({ plan, dia, setDia, aTu }: { plan: P; dia: string; setDia: (d: string) => void; aTu: () => void }) {
+  const yo = useYo(), [palabra, setPalabra] = useState(false), [rein, setRein] = useState(false), [, mover] = useState(0);
   useEffect(() => { const t = setInterval(() => mover(n => n + 1), 60e3); return () => clearInterval(t); }, []);
-  const hoy = idDia(), esHoy = dia === hoy, d = deId(dia), del = plan.dias.find(x => x.id === dia), mias = plan.tareas.filter(t => t.dia === dia).sort((a, b) => Number(!!a.hecha) - Number(!!b.hecha) || String(a.id).localeCompare(String(b.id)));
-  const antes = esHoy ? plan.tareas.filter(t => !t.hecha && t.dia < hoy) : [], total = mias.length + (del?.prio ? 1 : 0), hechas = mias.filter(t => t.hecha).length + (del?.prioHecha ? 1 : 0), pct = total ? hechas / total : 0;
+  const hoy = idDia(), esHoy = dia === hoy, d = deId(dia), del = plan.dias.find(x => x.id === dia);
+  const total = plan.tareas.filter(t => t.dia === dia).length + (del?.prio ? 1 : 0), hechas = plan.tareas.filter(t => t.dia === dia && t.hecha).length + (del?.prioHecha ? 1 : 0), pct = total ? hechas / total : 0;
   const mes = new Date(), idMes = `${mes.getFullYear()}-${String(mes.getMonth() + 1).padStart(2, "0")}`, yaRein = plan.rein.some(r => r.id === idMes), siguiente = MESES[(mes.getMonth() + 1) % 12];
-  const hora = horaDe(plan.aj.hora), feliz = plan.metas.some(m => avance(m) >= 1) && plan.monte >= 1;
+  const hora = horaDe(plan.aj.hora), feliz = plan.metas.some(m => avance(m) >= 1) && plan.monte >= 1, compa = compaDe(plan.aj);
   const ponAj = (a: Partial<Ajustes>) => intentar(poner(R.ajustes(), a));
   return (
     <div className="p-hoy">
-      <section className="p-cabecera">
-        <Monte hora={hora} metas={plan.metas} p={plan.monte} compa={plan.aj.compa} hijo={hijo} feliz={feliz} />
+      <section className="p-cabecera" data-tour="monte">
+        <Monte hora={hora} metas={plan.metas} p={plan.monte} compa={compa} feliz={feliz} />
         <div className="p-saludo">
           <div className="p-fecha"><button type="button" className="redondo" onClick={() => { toque(4); setDia(enDias(dia, -1)); }} aria-label="Día anterior"><ChevronLeft /></button><button type="button" className="p-fecha-t" onClick={() => setDia(hoy)} aria-label="Ir a hoy">{esHoy ? "Hoy, " : ""}{DIAS[d.getDay()]} {fechaLarga(d, d.getFullYear() !== new Date().getFullYear())}</button><button type="button" className="redondo" onClick={() => { toque(4); setDia(enDias(dia, 1)); }} aria-label="Día siguiente"><ChevronRight /></button></div>
-          <h1>{saludo()},<br />{yo.nombre}</h1>
+          <h1>{saludo()},<br />{plan.aj.apodo || yo.nombre}</h1>
           <button type="button" className="p-palabra" onClick={() => setPalabra(true)}>Mi palabra para {ANO} es <em>{plan.aj.palabra || "tú decides"}</em><Pencil /></button>
         </div>
         <div className="p-anillo" style={{ ["--p" as any]: pct }} role="img" aria-label={`Llevas ${Math.round(pct * 100)} por ciento del día`}><i><b>{Math.round(pct * 100)}%</b></i><span><b>{total ? (pct >= 1 ? "¡Día completo!" : `${hechas} de ${total}`) : "Nada planeado"}</b><small>{total ? (esHoy ? "de lo de hoy" : "de ese día") : "Agrega un primer paso"}</small></span></div>
-        <button type="button" className="p-ajustar redondo" onClick={() => setAjustes(true)} aria-label="Cambiar la hora del dibujo y quién te acompaña"><Pencil /></button>
+        <button type="button" className="p-ajustar redondo" onClick={aTu} aria-label="Personalizar tu agenda"><Pencil /></button>
       </section>
-
       <div className="p-pila">
         <div className="p-pila">
           {(!yaRein || new Date().getDate() >= 24) && esHoy && (
@@ -73,37 +76,24 @@ function Hoy({ plan, dia, setDia, pc }: { plan: P; dia: string; setDia: (d: stri
           <Prioridad dia={dia} del={del} esHoy={esHoy} />
           <Rapido dia={dia} />
         </div>
-        <div className="p-pila">
-          <section className="p-tarjeta">
-            <h2>{esHoy ? "Lo de hoy" : `Lo del ${d.getDate()} de ${MESES[d.getMonth()]}`}</h2>
-            {mias.length ? <ul className="p-tareas">{mias.map(t => <Renglon key={t.id} t={t} />)}</ul> : <p className="tenue p-nada">{esHoy ? "Nada todavía. Lo que agregues aquí suma puntos al hacerlo." : "Nada para ese día."}</p>}
-            {antes.length > 0 && <><h3 className="p-antes">Se quedaron de antes</h3><ul className="p-tareas">{antes.slice(0, 8).map(t => <Renglon key={t.id} t={t} pasar />)}</ul></>}
-          </section>
-          <section className="p-tarjeta p-atajos">
-            <h2>Lo demás de tu año</h2>
-            <div>
-              {!yo.esLuis && <button type="button" onClick={() => ir("luna")}><span>🌙</span>Ciclo</button>}
-              <button type="button" onClick={() => ir("nadinero")}><span>🪙</span>Dinero</button>
-              <button type="button" onClick={() => ir("diario")}><span>📔</span>Diario</button>
-              <button type="button" onClick={() => ir("animos")}><span>💗</span>Ánimos</button>
-            </div>
-          </section>
-        </div>
+        <div className="p-pila"><DelDia plan={plan} dia={dia} /></div>
       </div>
-
       <Hoja abierta={palabra} cerrar={() => setPalabra(false)} titulo={`Tu palabra para ${ANO}`}><Palabra antes={plan.aj.palabra} listo={p => { ponAj({ palabra: p }); setPalabra(false); }} /></Hoja>
-      <Hoja abierta={ajustes} cerrar={() => setAjustes(false)} titulo="Tu montaña">
-        <h3 className="p-sub">La hora del dibujo</h3>
-        <div className="fichas">{HORAS.map(([k, n, i]) => <button key={k} type="button" className="ficha" aria-pressed={(plan.aj.hora ?? "auto") === k} onClick={() => { toque(5); ponAj({ hora: k }); }}>{i}{n}</button>)}</div>
-        <h3 className="p-sub">Quién sube contigo</h3>
-        <div className="p-compas">
-          {COMPAS.map(c => <button key={c.id} type="button" aria-pressed={(plan.aj.compa ?? "ajolote") === c.id} onClick={() => { toque(6); ponAj({ compa: c.id }); }}><span><Mascota color={c.c} especie={c.e} /></span>{c.n}</button>)}
-          {hijo && <button type="button" aria-pressed={plan.aj.compa === "hijo"} onClick={() => { toque(6); ponAj({ compa: "hijo" }); }}><span><Mascota h={hijo} /></span>{hijo.nombre}</button>}
-        </div>
-        <p className="tenue p-nota">Sube por el caminito según lo que llevas de tus metas. Cada banderita es una meta.</p>
-      </Hoja>
       <Hoja abierta={rein} cerrar={() => setRein(false)} titulo={`Reinicio de ${MESES[mes.getMonth()]}`}><Reiniciar id={idMes} antes={plan.rein.find(r => r.id === idMes)} siguiente={siguiente} listo={() => setRein(false)} /></Hoja>
     </div>
+  );
+}
+
+/** Lo de un día, con lo que se quedó de antes si es hoy */
+export function DelDia({ plan, dia }: { plan: P; dia: string }) {
+  const hoy = idDia(), esHoy = dia === hoy, d = deId(dia);
+  const mias = plan.tareas.filter(t => t.dia === dia).sort((a, b) => Number(!!a.hecha) - Number(!!b.hecha) || String(a.id).localeCompare(String(b.id))), antes = esHoy ? plan.tareas.filter(t => !t.hecha && t.dia < hoy) : [];
+  return (
+    <section className="p-tarjeta" data-tour="lista">
+      <h2>{esHoy ? "Lo de hoy" : `Lo del ${d.getDate()} de ${MESES[d.getMonth()]}`}</h2>
+      {mias.length ? <ul className="p-tareas">{mias.map(t => <Renglon key={t.id} t={t} />)}</ul> : <p className="tenue p-nada">{esHoy ? "Nada todavía. Lo que agregues aquí suma puntos al hacerlo." : "Nada para ese día."}</p>}
+      {antes.length > 0 && <><h3 className="p-antes">Se quedaron de antes</h3><ul className="p-tareas">{antes.slice(0, 8).map(t => <Renglon key={t.id} t={t} pasar />)}</ul></>}
+    </section>
   );
 }
 
@@ -119,12 +109,12 @@ function Palabra({ antes, listo }: { antes?: string; listo: (p: string) => void 
 }
 
 /** Lo más importante del día */
-function Prioridad({ dia, del, esHoy }: { dia: string; del?: { prio?: string; prioHecha?: boolean }; esHoy: boolean }) {
+export function Prioridad({ dia, del, esHoy }: { dia: string; del?: { prio?: string; prioHecha?: boolean }; esHoy: boolean }) {
   const [t, setT] = useState(""), [cambia, setCambia] = useState(false), ref = useRef<HTMLDivElement>(null);
   useEffect(() => { setT(""); setCambia(false); }, [dia]);
   const ruta = `${R.dias()}/${dia}`;
   if (del?.prio && !cambia) return (
-    <section className={`p-tarjeta p-prio${del.prioHecha ? " hecha" : ""}`} ref={ref}>
+    <section className={`p-tarjeta p-prio${del.prioHecha ? " hecha" : ""}`} ref={ref} data-tour="prioridad">
       <h2>{esHoy ? "Mi prioridad de hoy" : "La prioridad de ese día"}</h2>
       <div className="p-prio-una">
         <button type="button" className="p-caja" role="checkbox" aria-checked={!!del.prioHecha} aria-label={del.prio} onClick={() => { const si = !del.prioHecha; toque(si ? [10, 40, 14] : 5); intentar(poner(ruta, { prioHecha: si })); if (si) { chispasEn(ref.current); avisar("¡Lo más importante, hecho! +25"); } }}><Check strokeWidth={3} /></button>
@@ -134,7 +124,7 @@ function Prioridad({ dia, del, esHoy }: { dia: string; del?: { prio?: string; pr
     </section>
   );
   return (
-    <section className="p-tarjeta">
+    <section className="p-tarjeta" data-tour="prioridad">
       <h2>{esHoy ? "Mi prioridad de hoy" : "La prioridad de ese día"}</h2>
       <form className="p-fila" onSubmit={e => { e.preventDefault(); const x = t.trim(); if (!x) return; toque(8); intentar(poner(ruta, { prio: x.slice(0, 140), prioHecha: false })); setCambia(false); }}>
         <input className="caja" value={t} onChange={e => setT(e.target.value)} placeholder="Lo único que más importa" maxLength={140} enterKeyHint="done" aria-label="La prioridad" />
@@ -145,11 +135,11 @@ function Prioridad({ dia, del, esHoy }: { dia: string; del?: { prio?: string; pr
 }
 
 /** Agregar algo rápido */
-function Rapido({ dia }: { dia: string }) {
+export function Rapido({ dia }: { dia: string }) {
   const [t, setT] = useState(""), [cuando, setCuando] = useState<"este" | "manana" | "semana">("este");
   const destino = cuando === "este" ? dia : enDias(idDia(), cuando === "manana" ? 1 : 7);
   return (
-    <section className="p-tarjeta">
+    <section className="p-tarjeta" data-tour="agregar">
       <h2>Agregar algo</h2>
       <form className="p-fila" onSubmit={e => { e.preventDefault(); const x = t.trim(); if (!x) return; toque(8); intentar(agregar(R.tareas(), { t: x.slice(0, 160), dia: destino, hecha: false, at: ahora() } satisfies Tarea)); setT(""); if (destino !== dia) avisar(cuando === "manana" ? "Quedó para mañana" : "Quedó para dentro de una semana"); }}>
         <input className="caja" value={t} onChange={e => setT(e.target.value)} placeholder="Una cosa por hacer" maxLength={160} enterKeyHint="done" aria-label="Una cosa por hacer" />
@@ -228,7 +218,7 @@ function FormaMeta({ m, listo, borrar }: { m?: Con<Meta>; listo: () => void; bor
 }
 
 /* ===================== El año en cuadritos ===================== */
-function ElAno({ plan, abrir }: { plan: P; abrir: (d: string) => void }) {
+export function ElAno({ plan, abrir }: { plan: P; abrir: (d: string) => void }) {
   const hoy = idDia(), [ano, setAno] = useState(new Date().getFullYear());
   const dias = useMemo(() => Array.from({ length: 12 }, (_, m) => { const n = new Date(ano, m + 1, 0).getDate(), ini = (new Date(ano, m, 1).getDay() + 6) % 7; return { m, ini, dias: Array.from({ length: n }, (_, i) => idDia(new Date(ano, m, i + 1))) }; }), [ano]);
   const nivel = (d: string) => Math.min(3, plan.hechasPorDia.get(d) ?? 0), conAlgo = [...plan.hechasPorDia.keys()].filter(k => k.startsWith(String(ano))).length;
@@ -265,7 +255,7 @@ function FormaNota({ n, listo }: { n?: Con<Nota>; listo: () => void }) {
   return (
     <form onSubmit={ev => { ev.preventDefault(); if (!t.trim()) return; const d = { t: t.trim().slice(0, 140), e, c }; toque(8); intentar<unknown>(n ? cambiar(`${R.tablero()}/${n.id}`, d) : agregar(R.tablero(), { ...d, at: ahora() })); listo(); }}>
       <div className="p-nota-t grande" style={{ background: COLORES_NOTA[c] }}><span className="p-emoji">{e}</span><span>{t || "Así se va a ver"}</span></div>
-      <label className="campo"><span>¿Qué sueñas?</span><textarea className="caja" rows={2} value={t} maxLength={140} onChange={x => setT(x.target.value)} placeholder="Por ejemplo: viajar a la playa con Luis" /></label>
+      <label className="campo"><span>¿Qué sueñas?</span><textarea className="caja" rows={2} value={t} maxLength={140} onChange={x => setT(x.target.value)} placeholder="Por ejemplo: viajar a la playa" /></label>
       <div className="campo"><span>Un dibujito</span><div className="p-emojis">{EMOJIS.map(x => <button key={x} type="button" aria-pressed={e === x} onClick={() => setE(x)}>{x}</button>)}</div></div>
       <div className="campo"><span>El color</span><div className="p-colores">{COLORES_NOTA.map((x, i) => <button key={x} type="button" aria-pressed={c === i} style={{ background: x }} onClick={() => setC(i)} aria-label={`Color ${i + 1}`} />)}</div></div>
       <button type="submit" className="boton ancho" disabled={!t.trim()}>Guardar</button>

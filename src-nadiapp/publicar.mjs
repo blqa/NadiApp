@@ -12,12 +12,15 @@ if (!existsSync(join(dist, "index.html"))) throw new Error("Falta dist/: corre  
 rmSync(join(raiz, "app"), { recursive: true, force: true });
 cpSync(join(dist, "app"), join(raiz, "app"), { recursive: true });
 for (const f of ["index.html", "manifest.webmanifest"]) cpSync(join(dist, f), join(raiz, f));
+/* La agenda de Nadia: su propia app en /agenda2027/, con su ícono para la pantalla de inicio */
+rmSync(join(raiz, "agenda2027"), { recursive: true, force: true });
+cpSync(join(dist, "agenda2027"), join(raiz, "agenda2027"), { recursive: true });
 
 /* 2. Lo que se guarda en el teléfono para abrir sin internet */
 const sirve = f => !/latin-ext|vietnamese|cyrillic|greek/.test(f);
 const todos = readdirSync(join(raiz, "app")).filter(sirve).sort().map(f => `./app/${f}`), sonidos = todos.filter(f => f.endsWith(".mp3")), archivos = todos.filter(f => !f.endsWith(".mp3") && !f.startsWith("./app/pdf")); // los sonidos y el lector de PDF pesan: se bajan solo si se usan
 const contenido = readdirSync(join(raiz, "contenido")).filter(f => f.endsWith(".js")).map(f => `./contenido/${f}`);
-const huella = createHash("sha256"); for (const f of ["./index.html", ...archivos]) huella.update(readFileSync(join(raiz, f)));
+const huella = createHash("sha256"); for (const f of ["./index.html", "./agenda2027/index.html", ...archivos]) huella.update(readFileSync(join(raiz, f)));
 const version = huella.digest("hex").slice(0, 10);
 writeFileSync(join(raiz, "sw.js"), readFileSync(join(dist, "sw.js"), "utf8").replace("__VERSION__", version).replace('["__ARCHIVOS__"]', JSON.stringify([...archivos, ...contenido, "./manifest.webmanifest"])).replace('["__SONIDOS__"]', JSON.stringify(sonidos)));
 

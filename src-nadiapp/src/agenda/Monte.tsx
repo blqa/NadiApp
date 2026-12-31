@@ -2,7 +2,6 @@
    Quien te acompaña va subiendo según lo que llevas de tus metas. */
 import { memo, useMemo } from "react";
 import { Mascota } from "@/jugar/Mascota";
-import type { Hijo } from "@/jugar/cuidar";
 import type { Con } from "@/nube";
 import { avance, type Meta } from "./datos";
 
@@ -24,11 +23,9 @@ const HORAS = {
   noche: { c1: "#2a2160", c2: "#5a4592", sol: "#fff1c9", m: ["#6e5aa8", "#5f4c9b", "#4f408c", "#43397d"], pasto: "#3d3175", nube: "#7b6bb5" },
 } as const;
 
-export const COMPAS: { id: string; n: string; c: string; e: string }[] = [{ id: "ajolote", n: "Ajolotito", c: "rosa", e: "ajolote" }, { id: "gatito", n: "Gatito", c: "lila", e: "gatito" }, { id: "osito", n: "Osito", c: "menta", e: "osito" }];
 
-export const Monte = memo(function Monte({ hora, metas, p, compa, hijo, feliz }: { hora: keyof typeof HORAS; metas: Con<Meta>[]; p: number; compa?: string; hijo?: Hijo | null; feliz?: boolean }) {
+export const Monte = memo(function Monte({ hora, metas, p, compa, feliz }: { hora: keyof typeof HORAS; metas: Con<Meta>[]; p: number; compa: { e: string; c: string; n: string }; feliz?: boolean }) {
   const k = HORAS[hora], noche = hora === "noche", [sx, sy] = { alba: [64, 236], dia: [340, 118], tarde: [342, 232], noche: [338, 112] }[hora], [x, y] = punto(p), banderas = useMemo(() => metas.slice(0, 8).map((m, i, l) => ({ m, en: punto((i + 1) / (l.length + 1)), lista: avance(m) >= 1 })), [metas]);
-  const c = compa === "hijo" && hijo ? null : COMPAS.find(z => z.id === compa) ?? COMPAS[0];
   return (
     <div className="p-monte" data-hora={hora}>
       <svg viewBox="0 0 400 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -57,8 +54,8 @@ export const Monte = memo(function Monte({ hora, metas, p, compa, hijo, feliz }:
         <g transform="translate(300 316)"><path d="M0 18V-2L22 -18L44 -2V18Z" fill="#fff6fa" /><path d="M-5 0L22 -22L49 0" fill="none" stroke="#f08db4" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" /><rect x="7" y="2" width="12" height="16" rx="5" fill="#d9779f" /><rect x="26" y="1" width="11" height="9" rx="2" fill={noche ? "#ffd98a" : "#ffe8a8"} /><path d="M33 -22c-2-3 1-6 3-4c2-2 5 1 3 4l-3 3Z" fill="#ff7aa8" /></g>
       </svg>
       <div className="pm-quien" style={{ left: `${(x / 400) * 100}%`, top: `${(y / 380) * 100}%` }}>
-        <span className="pm-pct">{Math.round(p * 100)}%</span>
-        <div className="pm-figura">{c ? <Mascota color={c.c} especie={c.e} modo={feliz ? "feliz" : "quieto"} /> : <Mascota h={hijo} modo={feliz ? "feliz" : "quieto"} />}</div>
+        <span className="pm-pct">{compa.n} · {Math.round(p * 100)}%</span>
+        <div className="pm-figura"><Mascota color={compa.c} especie={compa.e} modo={feliz ? "feliz" : "quieto"} /></div>
       </div>
     </div>
   );

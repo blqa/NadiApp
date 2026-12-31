@@ -38,6 +38,7 @@ export default defineConfig(({ mode }) => ({
     target: ["safari16", "chrome105"],
     chunkSizeWarningLimit: 900,
     rollupOptions: {
+      input: { nadiapp: ruta("./index.html"), agenda: ruta("./agenda2027/index.html") },
       output: {
         manualChunks(id: string) {
           if (id.includes("node_modules/@firebase") || id.includes("node_modules/firebase")) return "firebase";

@@ -26,7 +26,6 @@ const MiDinero = lazy(() => import("@/yo/nadinero/Mini"));
 const EstoHoy = lazy(() => import("@/jugar/esto/Hoy"));
 const Invita = lazy(() => import("@/avisos/Tarjeta"));
 const Patio = lazy(() => import("./Patio"));
-const MiPlan = lazy(() => import("@/yo/plan/Mini"));
 
 /* En qué orden va cada cosa: en el teléfono una debajo de otra, en la computadora por columnas */
 const COLUMNAS: Record<string, string[][]> = {
@@ -61,7 +60,7 @@ export default function Hoy() {
     avisos: <Suspense key="avisos" fallback={null}><Invita /></Suspense>,
     animos: <Animos key="animos" />,
     dormir: <YaDormir key="dormir" />,
-    plan: <Suspense key="plan" fallback={null}><MiPlan /></Suspense>,
+    plan: !yo.esLuis && <a key="plan" className="ir-agenda" href="./agenda2027/"><svg viewBox="0 0 64 50" aria-hidden="true"><path d="M2 48L32 4L62 48Z" fill="#f6b4cf" /><path d="M32 4L25 14Q28 12 30 15Q32 12 34 15Q36 12 39 14Z" fill="#fff" /><path d="M12 46Q24 40 22 32T34 22" fill="none" stroke="#fff" strokeWidth="2" strokeDasharray=".1 5" strokeLinecap="round" /></svg><span><b>Tu agenda 2027</b><small>Tus metas, tu calendario y tus sueños</small></span></a>,
     minis: !yo.esLuis && <Suspense key="minis" fallback={<div className="minis" />}><div className="minis"><MiLuna /><MiDinero /></div></Suspense>,
     pregunta: <PreguntaDeHoy key="pregunta" />,
     esto: <Suspense key="esto" fallback={null}><EstoHoy /></Suspense>,

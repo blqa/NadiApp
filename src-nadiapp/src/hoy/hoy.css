@@ -84,3 +84,5 @@
 }
 @media (min-width: 78rem) { :root[data-pc="grande"] .hoy-abajo { grid-template-columns: minmax(0, 1.120fr) minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; max-width: 92rem; } }
 @media (min-width: 150rem) { :root[data-pc="grande"] .hoy-abajo { grid-template-columns: minmax(0, 1.100fr) repeat(3, minmax(0, 1fr)); max-width: 112rem; } }
+.ir-agenda { display: flex; align-items: center; gap: .85rem; min-height: 4.800rem; padding: .8rem 1.050rem; border-radius: 26px 26px 10px 26px; text-decoration: none; color: var(--tinta); background: linear-gradient(120deg, #fff1f6, #ffd6e7); box-shadow: var(--sombra); } :root[data-tema=noche] .ir-agenda { background: linear-gradient(120deg, var(--hoja), color-mix(in srgb, #f08db4 30%, var(--hoja))); }
+.ir-agenda svg { flex: none; width: 3.200rem; } .ir-agenda span { display: grid; gap: .1rem; } .ir-agenda b { font-family: var(--rotulo); font-weight: 600; font-size: 1.250rem; color: #c2255c; } :root[data-tema=noche] .ir-agenda b { color: #ffb3cf; } .ir-agenda small { color: var(--tinta-2); font-size: .88rem; } .ir-agenda:active { transform: scale(.98); }

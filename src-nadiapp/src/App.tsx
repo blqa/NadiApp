@@ -60,8 +60,10 @@ const LUGARES: Record<string, Lugar> = {
   match: { traer: () => import("./yo/Match"), barra: false, paseo: false },
   luna: { traer: () => import("./yo/luna/Luna"), barra: false, paseo: false },
   nadinero: { traer: () => import("./yo/nadinero/NaDinero"), barra: false, paseo: false },
-  plan: { traer: () => import("./yo/plan/Plan"), paseo: false },
+  plan: { traer: async () => ({ default: AAgenda }), paseo: false },
 };
+/** Mi 2027 ahora es su propia app: la agenda de Nadia */
+function AAgenda() { useEffect(() => { location.replace("./agenda2027/"); }, []); return <Cargando />; }
 const listas = new Map<string, Pantalla>([["hoy", Hoy]]);
 const traer = async (n: string) => { if (!listas.has(n) && LUGARES[n]) listas.set(n, (await LUGARES[n].traer()).default); };
 alPreparar(ruta => traer(ruta.split("/")[0]));
